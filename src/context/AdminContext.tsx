@@ -1191,7 +1191,41 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
         const { generate10kLexicon } = await import('../data/lexiconGenerator');
         if (!isMounted) return;
-        const baseLexicon = generate10kLexicon();
+        const curated = generate10kLexicon();
+        // Real SantalSabad dictionary (28k+ real entries) loaded from a separate static file
+        let baseLexicon = curated;
+        try {
+          const res = await fetch('/lexicon/santalsabad-v1.json');
+          if (res.ok) {
+            const data = await res.json();
+            if (!isMounted) return;
+            const seen = new Set(curated.map((w) => w.wordRoman.trim().toLowerCase()));
+            const extra: SantaliWord[] = [];
+            const rows: string[][] = Array.isArray(data?.rows) ? data.rows : [];
+            for (let i = 0; i < rows.length; i++) {
+              const [w, dv, ipa, pos, hi, en, exS, exH] = rows[i];
+              const k = (w || '').trim().toLowerCase();
+              if (!k || seen.has(k)) continue;
+              seen.add(k);
+              extra.push({
+                id: 'ss_' + i,
+                wordRoman: w,
+                wordDevanagari: dv || w,
+                phonetic: ipa || '',
+                partOfSpeech: pos || '',
+                meaningHindi: hi || '',
+                meaningEnglish: en || '',
+                exampleSantali: exS || '',
+                exampleHindi: exH && /[\u0900-\u097F]/.test(exH) ? exH : '',
+                exampleEnglish: exH && !/[\u0900-\u097F]/.test(exH) ? exH : '',
+                category: 'others'
+              });
+            }
+            baseLexicon = [...curated, ...extra];
+          }
+        } catch {
+          // offline / file missing: keep curated words only
+        }
         const customWords = safeLoadFromStorage<SantaliWord[]>('hor_katha_custom_words', []);
         const fullWords = customWords.length > 0 ? [...customWords, ...baseLexicon] : baseLexicon;
         if (!isMounted) return;

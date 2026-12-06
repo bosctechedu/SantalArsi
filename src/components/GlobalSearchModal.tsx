@@ -2246,7 +2246,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             placeholder={
               isListening
                 ? 'सुन रहे हैं... बोलिए (बोलें: "जोहार", "सारना", "मातकोम", "बापला")...'
-                : `Search ${words.length.toLocaleString()}+ Santali words, Devanagari, culture... (Ctrl+K)`
+                : `Search ${words.length.toLocaleString()} Santali words, Devanagari, culture... (Ctrl+K)`
             }
             className="flex-1 bg-transparent text-slate-900 placeholder:text-slate-400 font-semibold text-base sm:text-lg focus:outline-none"
           />

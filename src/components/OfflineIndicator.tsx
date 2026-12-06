@@ -32,7 +32,7 @@ export const OfflineIndicator: React.FC = () => {
             <span>
               <strong>ऑफ़लाइन मोड सक्रिय (Offline Active):</strong> बिना इंटरनेट के भी{' '}
               <strong className="text-emerald-800">
-                {cachedWordsCount > 0 ? `${cachedWordsCount.toLocaleString()}+ शब्द` : 'सभी मॉड्यूल'}
+                {cachedWordsCount > 0 ? `${cachedWordsCount.toLocaleString()} शब्द` : 'सभी मॉड्यूल'}
               </strong>{' '}
               व कीबोर्ड लोकल IndexedDB व Service Worker से सुचारु चल रहे हैं।
             </span>

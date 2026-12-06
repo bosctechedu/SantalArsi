@@ -244,7 +244,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
       id: 'dashboard',
       targetTab: 'dashboard',
       title: 'संताली शब्दकोश (Dictionary)',
-      subtitle: `${lexiconCount.toLocaleString()}+ शब्द, ऑडियो उच्चारण व त्रैभाषिक अर्थ`,
+      subtitle: `${lexiconCount.toLocaleString()} शब्द, ऑडियो उच्चारण व त्रैभाषिक अर्थ`,
       icon: BookOpen,
       gradient: 'from-amber-500 to-orange-600',
       actionText: 'Explore Words',
@@ -2008,7 +2008,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
             type="text"
             readOnly
             onClick={onOpenSearch}
-            placeholder={`Search ${lexiconCount.toLocaleString()}+ words, Santali Devanagari, grammar, tools... (Ctrl+K)`}
+            placeholder={`Search ${lexiconCount.toLocaleString()} words, Santali Devanagari, grammar, tools... (Ctrl+K)`}
             className="w-full pl-10 pr-20 py-2.5 text-xs md:text-sm text-slate-800 placeholder-slate-400 bg-slate-50/80 hover:bg-slate-100 border border-slate-200/90 rounded-xl focus:outline-none transition-all cursor-pointer"
           />
           <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -2341,7 +2341,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
           {[
-            { num: '01', tab: 'dashboard' as ActiveDesktopTab, title: `${lexiconCount.toLocaleString()}+ शब्दकोश`, sub: 'संताली-हिन्दी-अंग्रेज़ी शब्द व उच्चारण', icon: BookOpen, color: 'bg-amber-600' },
+            { num: '01', tab: 'dashboard' as ActiveDesktopTab, title: `${lexiconCount.toLocaleString()} शब्दकोश`, sub: 'संताली-हिन्दी-अंग्रेज़ी शब्द व उच्चारण', icon: BookOpen, color: 'bg-amber-600' },
             { num: '02', tab: 'keyboard' as ActiveDesktopTab, title: 'संताली कीबोर्ड व स्पीड', sub: 'देवनागरी, रोमन व ओल चिकी टाइपिंग', icon: Keyboard, color: 'bg-sky-600' },
             { num: '03', tab: 'santali_exam_prep_jpsc' as ActiveDesktopTab, title: 'रियल CBT परीक्षा हब', sub: 'लाइव टाइमर, OMR व ज़ीरो-रिपीट टेस्ट', icon: GraduationCap, color: 'bg-emerald-600' },
             { num: '04', tab: 'universal_text_reader' as ActiveDesktopTab, title: 'सर्व-भाषा ऑडियो रीडर', sub: '10 महिला-पुरुष आवाज़ें व पूर्ण वाचन', icon: Volume2, color: 'bg-indigo-600' },
@@ -2684,7 +2684,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
                 onClick={() => onNavigate('dashboard')}
                 className="text-[11px] text-sky-600 hover:underline font-semibold"
               >
-                View all ({Math.max(words.length, 50000).toLocaleString()}+) →
+                View all ({words.length.toLocaleString()}) →
               </button>
             </div>
 

@@ -314,7 +314,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
               <span>Santali Comprehensive Lexicon</span>
             </h2>
             <span className="text-xs font-semibold text-amber-900 tabular-nums">
-              {words.length.toLocaleString()}+ Words
+              {words.length.toLocaleString()} Words
             </span>
             <span className="text-xs text-slate-400" aria-hidden="true">·</span>
             <span className="text-xs text-emerald-700 font-medium" title="All words stored in browser IndexedDB for offline access">
@@ -584,7 +584,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                         </span>
                       </div>
                       <p className="text-xs text-slate-600 truncate">
-                        {word.meaningHindi} • <span className="text-slate-500">{word.meaningEnglish}</span>
+                        {word.meaningHindi ? <>{word.meaningHindi} • </> : null}<span className="text-slate-500">{word.meaningEnglish}</span>
                       </p>
                     </div>
 
@@ -731,12 +731,13 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                     Hindi Meaning (हिन्दी अर्थ)
                   </span>
                   <p className="text-sm font-semibold text-slate-800">
-                    {selectedWord.meaningHindi}
+                    {selectedWord.meaningHindi || <span className="text-slate-400 font-normal">अभी हिन्दी अर्थ नहीं जोड़ा गया</span>}
                   </p>
                 </div>
               </div>
 
               {/* Example Sentences */}
+              {selectedWord.exampleSantali ? (
               <div className="bg-amber-100/40 p-4 rounded-xl border border-amber-200/60 space-y-2">
                 <span className="text-[10px] font-bold text-amber-900 uppercase tracking-wider block">
                   Example Usage in Santali (संताली देवनागरी व ओल चिकी वाक्य)
@@ -752,13 +753,18 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                     Roman: {selectedWord.exampleSantali}
                   </p>
                 )}
+                {selectedWord.exampleHindi && (
                 <p className="text-xs text-slate-600 pt-1 border-t border-amber-200/40">
                   Hindi: {selectedWord.exampleHindi}
                 </p>
+                )}
+                {selectedWord.exampleEnglish && (
                 <p className="text-xs text-slate-500">
                   English: {selectedWord.exampleEnglish}
                 </p>
+                )}
               </div>
+              ) : null}
             </div>
           ) : (
             <div className="h-full flex items-center justify-center text-slate-400 text-xs">
