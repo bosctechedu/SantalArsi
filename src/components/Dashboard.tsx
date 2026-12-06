@@ -129,7 +129,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
   }, []);
 
   const recentWords = useMemo(() => words.slice(0, 5), [words]);
-  const lexiconCount = words.length >= 10000 ? words.length : 50000;
+  const lexiconCount = words.length;
   const [wotdCopied, setWotdCopied] = useState(false);
 
   const wordOfTheDay = useMemo(() => {
@@ -243,7 +243,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
     {
       id: 'dashboard',
       targetTab: 'dashboard',
-      title: '५०,०००+ संताली शब्दकोश (Dictionary)',
+      title: 'संताली शब्दकोश (Dictionary)',
       subtitle: `${lexiconCount.toLocaleString()}+ शब्द, ऑडियो उच्चारण व त्रैभाषिक अर्थ`,
       icon: BookOpen,
       gradient: 'from-amber-500 to-orange-600',
@@ -2329,7 +2329,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
           <button
             onClick={() =>
               handleSpeak(
-                'Santal आ़रसी की शीर्ष १० विशेषताएँ: ५०,०००+ शब्दकोश, वर्चुअल कीबोर्ड, रियल सीबीटी परीक्षा हब, सर्व-भाषा ऑडियो रीडर, त्रि-लिपि कनवर्टर, संताली अनुवादक, नृत्य अखड़ा व वाद्ययंत्र ऑर्केस्ट्रा, मांझी परगना न्याय, गाँव का मानचित्र, और इंटरैक्टिव शैक्षिक खेल।'
+                'Santal आ़रसी की शीर्ष १० विशेषताएँ: शब्दकोश, वर्चुअल कीबोर्ड, रियल सीबीटी परीक्षा हब, सर्व-भाषा ऑडियो रीडर, त्रि-लिपि कनवर्टर, संताली अनुवादक, नृत्य अखड़ा व वाद्ययंत्र ऑर्केस्ट्रा, मांझी परगना न्याय, गाँव का मानचित्र, और इंटरैक्टिव शैक्षिक खेल।'
               )
             }
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold cursor-pointer self-start sm:self-auto shrink-0"

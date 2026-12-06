@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 setlocal EnableDelayedExpansion
 title Santalarsi - GitHub 1-Click Push System
 
@@ -43,13 +44,9 @@ for /f "delims=" %%a in ('git remote get-url origin 2^>nul') do set "REMOTE_URL=
 if "%REMOTE_URL%"=="" (
     echo.
     echo [2/5] Connect your GitHub Repository (First-time setup only):
-    echo Example: https://github.com/YOUR-USERNAME/santalarsi.git
-    set /p "NEW_REMOTE=Paste GitHub Repository URL: "
-    if "!NEW_REMOTE!"=="" (
-        echo [ERROR] Repository URL cannot be empty.
-        pause
-        exit /b 1
-    )
+    echo Default: https://github.com/bosctechedu/SantalArsi.git
+    set /p "NEW_REMOTE=Paste GitHub Repository URL (or press Enter for default): "
+    if "!NEW_REMOTE!"=="" set "NEW_REMOTE=https://github.com/bosctechedu/SantalArsi.git"
     git remote add origin "!NEW_REMOTE!"
     set "REMOTE_URL=!NEW_REMOTE!"
 ) else (
@@ -72,6 +69,7 @@ if "%COMMIT_MSG%"=="" (
 echo.
 echo [4/5] Staging and committing files...
 git add -A
+git reset -q -- .env .env.local .env.production node_modules dist 2>nul
 git diff --cached --quiet
 if errorlevel 1 (
     git commit -m "%COMMIT_MSG%"

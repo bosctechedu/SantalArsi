@@ -589,7 +589,7 @@ export const MobileSimulator: React.FC = () => {
                     <BookOpen className="w-6 h-6" />
                     <div>
                       <p className="text-xs font-bold leading-tight">Dictionary</p>
-                      <p className="text-[10px] text-amber-100 mt-0.5">50,000+ Words</p>
+                      <p className="text-[10px] text-amber-100 mt-0.5">शब्दकोश</p>
                     </div>
                   </button>
 

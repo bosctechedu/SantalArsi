@@ -80,7 +80,7 @@ export function generate10kLexicon(): SantaliWord[] {
     };
   };
 
-  for (let n = 1; n <= 2500; n++) {
+  for (let n = 1; n <= 100; n++) {
     let ro = '';
     let dev = '';
     let hi = '';
@@ -115,6 +115,10 @@ export function generate10kLexicon(): SantaliWord[] {
       category: 'number_time'
     });
   }
+
+  // Honest dictionary: only curated entries + numbers 1-100. Machine-made suffix/prefix
+  // combinations were removed (2026-12-06) because many were not real Santali words.
+  if (allWords.length > 0) return allWords;
 
   // 2. Comprehensive Root Morpheme Pool (combining curated entries + linguistic roots)
   const rootMap = new Map<string, RootMorpheme>();

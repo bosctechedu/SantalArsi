@@ -87,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 hover:text-amber-800 border border-slate-200 hover:border-amber-300 font-semibold transition-all shadow-2xs group cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5 text-amber-600 group-hover:scale-110 transition-transform" />
-                <span>50,000+ Dictionary</span>
+                <span>Santali Dictionary</span>
               </button>
 
               <button
@@ -199,7 +199,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="flex items-center gap-2 hover:text-slate-900 cursor-pointer transition-colors"
                 >
                   <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-                  <span>50,000+ Dictionary</span>
+                  <span>Santali Dictionary</span>
                 </li>
                 <li
                   onClick={() => onNavigateTab && onNavigateTab('calendar')}

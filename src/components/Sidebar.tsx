@@ -144,7 +144,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
     { id: 'social_cards' as ActiveDesktopTab, label: 'सोशल मीडिया कार्ड व पोस्टर', icon: Sparkles, badge: 'HD' },
     { id: 'lunar_calendar' as ActiveDesktopTab, label: 'चंद्र पंचांग व पर्व टाइमर', icon: Moon, badge: 'लाइव' },
     { id: 'keyboard' as ActiveDesktopTab, label: 'संताली कीबोर्ड (Keyboard)', icon: KeyboardIcon },
-    { id: 'dashboard' as ActiveDesktopTab, label: '50,000+ डिक्शनरी (शब्दकोश)', icon: LayoutDashboard },
+    { id: 'dashboard' as ActiveDesktopTab, label: 'संताली डिक्शनरी (शब्दकोश)', icon: LayoutDashboard },
     { id: 'learn' as ActiveDesktopTab, label: 'संताली देवनागरी सीखें', icon: GraduationCap },
     { id: 'favorites_notebook' as ActiveDesktopTab, label: 'इञाक् साकाम (मेरी डायरी)', icon: Bookmark, badge: '⭐' },
     { id: 'script_converter' as ActiveDesktopTab, label: 'त्रि-लिपि कनवर्टर (3-Script)', icon: ArrowRightLeft, badge: 'कनवर्टर' },

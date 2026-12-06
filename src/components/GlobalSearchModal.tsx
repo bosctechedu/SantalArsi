@@ -180,7 +180,7 @@ const APP_MODULES: SearchItem[] = [
   {
     id: 'mod-dict',
     type: 'module',
-    title: 'Santali Dictionary (50,000+ Words)',
+    title: 'Santali Dictionary',
     subtitle: 'Multilingual vocabulary with female voice pronunciation and sentence examples',
     targetTab: 'dashboard',
     icon: BookOpen,

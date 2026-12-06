@@ -1745,7 +1745,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
         {[
           { id: 'hero', label: '🏠 मुख्य बैनर', icon: Layout },
           { id: 'find_replace', label: '🔍 खोजें व बदलें (Find & Replace All)', icon: Replace },
-          { id: 'dictionary', label: '📖 शब्दकोश (50k+)', icon: BookOpen },
+          { id: 'dictionary', label: '📖 शब्दकोश', icon: BookOpen },
           { id: 'cultural_modules', label: '🎨 ३६ सांस्कृतिक मॉड्यूल्स (All 36)', icon: Sparkles },
           { id: 'creation', label: '🌍 धरती की सृष्टि', icon: Globe },
           { id: 'dances', label: '💃 शीर्ष १० नृत्य', icon: Music },
@@ -2658,7 +2658,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
         <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
-              <h2 className="text-xl font-black text-slate-900">५०,०००+ शब्दकोश संपादक (Dictionary CMS)</h2>
+              <h2 className="text-xl font-black text-slate-900">शब्दकोश संपादक (Dictionary CMS)</h2>
               <p className="text-xs text-slate-500">नया शब्द जोड़ें (Add), पुराना शब्द खोजकर सुधारें (Edit/Update) या हटाएं (Delete)।</p>
             </div>
             <div className="flex items-center gap-2">

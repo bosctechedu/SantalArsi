@@ -512,7 +512,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
           </div>
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-amber-600" />
-            <span>Dictionary (50,000+ Words)</span>
+            <span>Santali Dictionary</span>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4 text-orange-600" />
