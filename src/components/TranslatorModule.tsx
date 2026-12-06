@@ -208,7 +208,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
       if (singleMatch) {
         setSantaliDevText(toDevanagariAuto(singleMatch.wordDevanagari || singleMatch.wordRoman));
         if (mode === 'santali_roman_to_hindi' || mode === 'santali_dev_to_hindi') {
-          setTranslatedText(singleMatch.meaningHindi);
+          setTranslatedText(singleMatch.meaningHindi || singleMatch.meaningEnglish);
           setSecondaryText(`English: ${singleMatch.meaningEnglish} · Devanagari: ${singleMatch.wordDevanagari}`);
         } else if (mode === 'santali_to_english' || mode === 'hindi_to_english') {
           setTranslatedText(singleMatch.meaningEnglish);
@@ -220,7 +220,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
           setTranslatedText(singleMatch.wordDevanagari);
           setSecondaryText(`Roman: ${singleMatch.wordRoman} · English: ${singleMatch.meaningEnglish}`);
         } else {
-          setTranslatedText(singleMatch.meaningHindi);
+          setTranslatedText(singleMatch.meaningHindi || singleMatch.meaningEnglish);
           setSecondaryText(`Santali: ${singleMatch.wordDevanagari} (${singleMatch.wordRoman})`);
         }
         setIsTranslating(false);
@@ -239,10 +239,10 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
           hitCount++;
           devParts.push(toDevanagariAuto(hit.wordDevanagari || hit.wordRoman));
           if (mode === 'santali_roman_to_hindi' || mode === 'santali_dev_to_hindi' || mode === 'english_to_hindi') {
-            return hit.meaningHindi.split(/[,·]/)[0].trim();
+            return (hit.meaningHindi || hit.meaningEnglish).split(/[,·;]/)[0].replace(/^\s*\d+\.\s*/, '').trim();
           }
           if (mode === 'santali_to_english' || mode === 'hindi_to_english') {
-            return hit.meaningEnglish.split(/[,·]/)[0].trim();
+            return hit.meaningEnglish.split(/[,·;]/)[0].replace(/^\s*\d+\.\s*/, '').trim();
           }
           if (mode === 'hindi_to_santali_dev') {
             return hit.wordDevanagari.split('/')[0].trim();
