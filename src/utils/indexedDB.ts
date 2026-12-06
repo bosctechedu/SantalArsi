@@ -81,6 +81,19 @@ export const saveWordsToIndexedDB = async (words: SantaliWord[]): Promise<boolea
     const db = await getOfflineDB();
     if (!db || words.length === 0) return false;
 
+    // Clear old entries first so the stale 50,000 machine-made list doesn't linger
+    await new Promise<void>((resolve) => {
+      try {
+        const clearTx = db.transaction([STORE_WORDS], 'readwrite');
+        clearTx.objectStore(STORE_WORDS).clear();
+        clearTx.oncomplete = () => resolve();
+        clearTx.onerror = () => resolve();
+        clearTx.onabort = () => resolve();
+      } catch {
+        resolve();
+      }
+    });
+
     const CHUNK_SIZE = 2000;
     for (let start = 0; start < words.length; start += CHUNK_SIZE) {
       const end = Math.min(start + CHUNK_SIZE, words.length);

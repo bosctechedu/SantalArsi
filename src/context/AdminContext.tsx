@@ -1174,7 +1174,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (!isMounted) return;
 
         if (stats.wordCount >= 10000 && stats.lexiconVersion === LEXICON_CACHE_VERSION) {
-          const cached = await getWordsFromIndexedDB();
+          const cachedRaw = await getWordsFromIndexedDB();
+          const cached = cachedRaw ? cachedRaw.filter((w) => !w.id.startsWith('w_gen_')) : cachedRaw;
           if (cached && cached.length >= 10000 && isMounted) {
             setWords((current) => {
               const customIds = new Set(current.filter((w) => w.id.startsWith('word_')).map((w) => w.id));
