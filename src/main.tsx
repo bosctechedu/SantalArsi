@@ -3,6 +3,16 @@ import App from './App.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import './index.css';
 import { registerSW } from 'virtual:pwa-register';
+import { isChunkLoadError, recoverFromChunkError } from './utils/chunkRecovery';
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('vite:preloadError', (event) => {
+    if (recoverFromChunkError()) event.preventDefault();
+  });
+  window.addEventListener('unhandledrejection', (event) => {
+    if (isChunkLoadError(event.reason) && recoverFromChunkError()) event.preventDefault();
+  });
+}
 
 if (import.meta.env.PROD) {
   // Register Service Worker in production (Cloudflare Pages / PWA)

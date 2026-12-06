@@ -1,5 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RotateCcw, Home } from 'lucide-react';
+import { isChunkLoadError, recoverFromChunkError } from '../utils/chunkRecovery';
 
 interface Props {
   children: ReactNode;
@@ -8,6 +9,7 @@ interface Props {
 interface State {
   hasError: boolean;
   error: Error | null;
+  updating?: boolean;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
@@ -17,7 +19,11 @@ export class ErrorBoundary extends Component<Props, State> {
   };
 
   public static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error };
+    if (isChunkLoadError(error)) {
+      // New version was deployed: refresh quietly instead of showing the recovery card
+      if (recoverFromChunkError()) return { hasError: true, error, updating: true };
+    }
+    return { hasError: true, error, updating: false };
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
@@ -68,6 +74,13 @@ export class ErrorBoundary extends Component<Props, State> {
   };
 
   public render() {
+    if (this.state.hasError && this.state.updating) {
+      return (
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full border-2 border-sky-500 border-t-transparent animate-spin" aria-label="Loading" />
+        </div>
+      );
+    }
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-4 font-sans">
