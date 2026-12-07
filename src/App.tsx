@@ -234,6 +234,23 @@ function AppContent() {
   const [sidebarOpen, setSidebarOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
+  // Render only one Sidebar at a time (mobile drawer OR desktop panel) so the menu mounts once
+  const [isDesktopWidth, setIsDesktopWidth] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(min-width: 768px)').matches
+      : true
+  );
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktopWidth(e.matches);
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else mq.addListener(onChange);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener('change', onChange);
+      else mq.removeListener(onChange);
+    };
+  }, []);
   const [translatorInitialText, setTranslatorInitialText] = useState('');
   const [adminInitialTab, setAdminInitialTab] = useState<AdminTab>('hero');
   const [activeVoiceId, setActiveVoiceId] = useState<string>(() => getActiveVoiceProfile().id);
@@ -601,7 +618,7 @@ function AppContent() {
         {viewMode === 'desktop' && (
           <div className="flex-1 flex w-full relative">
             {/* Responsive Slide-Over Sidebar Drawer for Mobile/Tablet */}
-            {sidebarOpen && (
+            {sidebarOpen && !isDesktopWidth && (
               <div
                 className="fixed inset-0 z-50 md:hidden bg-slate-900/45 backdrop-blur-xs flex print:hidden"
                 onClick={() => setSidebarOpen(false)}
@@ -636,7 +653,7 @@ function AppContent() {
             )}
 
             {/* Desktop Left Sidebar (Hideable / Toggleable) */}
-            {sidebarOpen && (
+            {sidebarOpen && isDesktopWidth && (
               <div className="hidden md:block shrink-0">
                 <Sidebar
                   activeTab={activeTab}
