@@ -90,6 +90,7 @@ interface DashboardProps {
   onScriptChange: (script: ScriptType) => void;
   onOpenSearch?: () => void;
   onOpenAdmin?: () => void;
+  onOpenFeedback?: () => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = React.memo(({
@@ -97,7 +98,8 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
   activeScript,
   onScriptChange,
   onOpenSearch,
-  onOpenAdmin
+  onOpenAdmin,
+  onOpenFeedback
 }) => {
   const { isAdmin, heroConfig, updateHeroConfig, resetHeroConfig, words } = useAdmin();
   const [isEditingHero, setIsEditingHero] = useState(false);
@@ -1997,6 +1999,30 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
 
   return (
     <div className="space-y-5 animate-in fade-in duration-200">
+      {/* सूचना ticker: news की तरह चलती पट्टी */}
+      <div className="flex items-stretch overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50 shadow-xs">
+        <span className="shrink-0 flex items-center gap-1 px-3 bg-emerald-700 text-white text-[11px] md:text-xs font-black tracking-wider">
+          सूचना <span className="px-1.5 py-0.5 rounded bg-amber-400 text-slate-900 text-[10px] animate-pulse">NEW</span>
+        </span>
+        <div
+          className="sa-ticker relative flex-1 overflow-hidden py-2 cursor-pointer"
+          onClick={onOpenFeedback}
+          title="सुझाव / फ़ीडबैक भेजें"
+        >
+          <div className="sa-ticker-track whitespace-nowrap text-xs md:text-sm text-emerald-900 font-semibold">
+            {[0, 1].map((i) => (
+              <span key={i} className="inline-block pr-16" aria-hidden={i === 1}>
+                🌿 Santal आ़रसी आपका अपना है। 🆕 कोई नया शब्द, जानकारी या content जुड़वाना है? ✏️ Santal आ़रसी के किसी भी content में गलती दिखी? 🗑️ कुछ हटवाना है? हमें बताइए: ✍ यहाँ क्लिक कर सुझाव भेजें या ✉ bosctechedu@gmail.com पर ईमेल करें। आपका एक सुझाव आने वाली पीढ़ियों के लिए संताली भाषा और संस्कृति सहेजता है। 🙏
+              </span>
+            ))}
+          </div>
+        </div>
+        <a
+          href={`mailto:bosctechedu@gmail.com?subject=${encodeURIComponent('Santal आ़रसी: सुझाव')}`}
+          className="shrink-0 flex items-center px-3 text-xs font-bold text-emerald-800 hover:bg-emerald-100 border-l border-emerald-200"
+          title="ईमेल करें"
+        >✉</a>
+      </div>
       {/* Top Search Bar & Script Selector (No Bengali) */}
       <div className="flex flex-col sm:flex-row items-center gap-3 bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-xs">
         <div

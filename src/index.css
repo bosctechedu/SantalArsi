@@ -482,3 +482,8 @@ main[data-workspace-main="true"] input::placeholder,
 main[data-workspace-main="true"] textarea::placeholder {
   color: #64748b !important;
 }
+
+/* सूचना ticker */
+@keyframes sa-ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.sa-ticker-track { display: inline-flex; animation: sa-ticker-scroll 45s linear infinite; }
+.sa-ticker:hover .sa-ticker-track { animation-play-state: paused; }

@@ -872,6 +872,7 @@ function AppContent() {
                   onScriptChange={setActiveScript}
                   onOpenSearch={() => setSearchModalOpen(true)}
                   onOpenAdmin={() => setAdminModalOpen(true)}
+                  onOpenFeedback={() => setFeedbackModalOpen(true)}
                 />
               )}
 
