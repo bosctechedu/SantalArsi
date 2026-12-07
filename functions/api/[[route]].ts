@@ -118,6 +118,48 @@ const SUPER_ADMIN_EMAIL = 'bosctechedu@gmail.com';
 const KV_STORE_KEY = 'hor_katha_suite_store_v1';
 const HERO_SLIDES_INDEX_KEY = 'hero_slides_index_v1';
 const HERO_SLIDE_IMG_PREFIX = 'hero_slide_img:';
+const SHARED_INDEX_KEY = 'shared_content_index_v1';
+const SHARED_CONTENT_PREFIX = 'shared_content:';
+const CONTENT_IMG_PREFIX = 'content_img:';
+
+// Only admin-editable content datasets may be shared (never personal progress/drafts)
+function isSharedContentKey(key: string): boolean {
+  if (!/^hor_katha_[a-z0-9_]{2,60}$/.test(key)) return false;
+  if (key === 'hor_katha_custom_hero_slides') return false;
+  if (/_db$/.test(key) || /^hor_katha_cms_/.test(key)) return true;
+  return [
+    'hor_katha_inline_overrides',
+    'hor_katha_custom_blocks',
+    'hor_katha_hidden_blocks',
+    'hor_katha_image_overrides',
+    'hor_katha_hero_config',
+    'hor_katha_quiz_db',
+    'hor_katha_word_patches_v1',
+    'hor_katha_learn_chars_v1',
+    'hor_katha_learn_quiz_v1',
+    'hor_katha_grammar_subjects_v1',
+    'hor_katha_grammar_objects_v1',
+    'hor_katha_grammar_verbs_v1',
+    'hor_katha_custom_clans_v1',
+    'hor_katha_custom_festivals_v2'
+  ].includes(key);
+}
+
+async function loadSharedIndex(env: CloudflareEnv): Promise<{ version: number; keys: Record<string, number> }> {
+  if (!env.HOR_KATHA_KV) return { version: 0, keys: {} };
+  try {
+    const raw = await env.HOR_KATHA_KV.get(SHARED_INDEX_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && parsed.keys && typeof parsed.keys === 'object') {
+        return { version: Number(parsed.version) || 0, keys: parsed.keys };
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return { version: 0, keys: {} };
+}
 
 let isolateMemoryStore: PersistentStore = {
   adminGlobalState: {},
@@ -605,6 +647,84 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
     };
     await saveStore(env, next);
     return jsonResponse({ success: true, adminGlobalState: next.adminGlobalState });
+  }
+
+  // ═══ Shared admin content: every admin/operator edit saved for all visitors ═══
+  // Index (tiny): GET /api/shared-content  -> { version, keys: { key: updatedAt } }
+  // One key:      GET /api/shared-content/<key>?v=<updatedAt> -> raw JSON value (cacheable by version)
+  // Save:         POST /api/admin/shared-content { key, value }   (admin/operator token)
+  // Images:       POST /api/admin/content-img { dataUrl } -> { url }; GET /api/content-img/<id>
+  if (path === '/api/shared-content' && method === 'GET') {
+    const index = await loadSharedIndex(env);
+    return new Response(JSON.stringify({ success: true, ...index }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' }
+    });
+  }
+
+  if (path.startsWith('/api/shared-content/') && method === 'GET') {
+    const key = decodeURIComponent(path.slice('/api/shared-content/'.length));
+    if (!isSharedContentKey(key) || !env.HOR_KATHA_KV) return new Response('Not found', { status: 404 });
+    const raw = await env.HOR_KATHA_KV.get(SHARED_CONTENT_PREFIX + key);
+    if (raw === null) return new Response('Not found', { status: 404 });
+    return new Response(raw, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': url.searchParams.get('v') ? 'public, max-age=31536000, immutable' : 'no-cache'
+      }
+    });
+  }
+
+  if (path === '/api/admin/shared-content' && method === 'POST') {
+    const store = await loadStore(env);
+    if (!(await isEditorialAdminReq(request, store, env))) {
+      return jsonResponse({ error: 'लॉगिन की अवधि समाप्त हो गई है। कृपया दोबारा Admin लॉगिन करें।' }, 403);
+    }
+    if (!env.HOR_KATHA_KV) return jsonResponse({ error: 'Server storage उपलब्ध नहीं है।' }, 503);
+    const body = await parseJsonBody(request);
+    const key = String(body.key || '');
+    if (!isSharedContentKey(key)) return jsonResponse({ error: 'यह डेटा साझा नहीं किया जा सकता।' }, 400);
+    const raw = JSON.stringify(body.value === undefined ? null : body.value);
+    if (raw.length > 20 * 1024 * 1024) return jsonResponse({ error: 'डेटा बहुत बड़ा है।' }, 413);
+    await env.HOR_KATHA_KV.put(SHARED_CONTENT_PREFIX + key, raw);
+    const index = await loadSharedIndex(env);
+    const now = Date.now();
+    index.keys[key] = now;
+    index.version = now;
+    await env.HOR_KATHA_KV.put(SHARED_INDEX_KEY, JSON.stringify(index));
+    return jsonResponse({ success: true, key, updatedAt: now, version: index.version });
+  }
+
+  if (path === '/api/admin/content-img' && method === 'POST') {
+    const store = await loadStore(env);
+    if (!(await isEditorialAdminReq(request, store, env))) {
+      return jsonResponse({ error: 'लॉगिन की अवधि समाप्त हो गई है। कृपया दोबारा Admin लॉगिन करें।' }, 403);
+    }
+    if (!env.HOR_KATHA_KV) return jsonResponse({ error: 'Server storage उपलब्ध नहीं है।' }, 503);
+    const body = await parseJsonBody(request);
+    const dataUrl = String(body.dataUrl || '');
+    if (!/^data:image\/[a-z0-9.+-]+;base64,/i.test(dataUrl) || dataUrl.length > 8 * 1024 * 1024) {
+      return jsonResponse({ error: 'फ़ोटो सही नहीं है या बहुत बड़ी है।' }, 400);
+    }
+    const imgId = (await sha256Hex(dataUrl)).slice(0, 32);
+    await env.HOR_KATHA_KV.put(CONTENT_IMG_PREFIX + imgId, dataUrl);
+    return jsonResponse({ success: true, url: `/api/content-img/${imgId}` });
+  }
+
+  if (path.startsWith('/api/content-img/') && method === 'GET') {
+    const imgId = path.slice('/api/content-img/'.length).replace(/[^a-f0-9]/gi, '');
+    if (!imgId || !env.HOR_KATHA_KV) return new Response('Not found', { status: 404 });
+    const dataUrl = await env.HOR_KATHA_KV.get(CONTENT_IMG_PREFIX + imgId);
+    const match = dataUrl ? /^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(dataUrl) : null;
+    if (!match) return new Response('Not found', { status: 404 });
+    const bin = atob(match[2]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Response(bytes, {
+      status: 200,
+      headers: { 'Content-Type': match[1], 'Cache-Control': 'public, max-age=31536000, immutable' }
+    });
   }
 
   // ═══ Homepage Hero Slides (shared for every visitor; images live in KV) ═══

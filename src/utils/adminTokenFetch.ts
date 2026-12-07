@@ -75,6 +75,7 @@ export function installAdminTokenFetch(): void {
         .then((data: any) => {
           if (data && typeof data.adminToken === 'string' && data.adminToken) {
             localStorage.setItem(ADMIN_TOKEN_KEY, data.adminToken);
+            window.setTimeout(() => window.dispatchEvent(new CustomEvent('bosc-admin-token')), 1500);
           }
         })
         .catch(() => {});

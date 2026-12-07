@@ -5,8 +5,22 @@ import './index.css';
 import { registerSW } from 'virtual:pwa-register';
 import { isChunkLoadError, recoverFromChunkError } from './utils/chunkRecovery';
 import { installAdminTokenFetch } from './utils/adminTokenFetch';
+import { startSharedContentSync } from './utils/sharedContent';
+import { useEffect, useState } from 'react';
 
 installAdminTokenFetch();
+startSharedContentSync();
+
+// Re-mounts the app once when the admin's shared content changed on the server
+function SharedContentRoot() {
+  const [rev, setRev] = useState(0);
+  useEffect(() => {
+    const onUpdate = () => setRev((r) => r + 1);
+    window.addEventListener('bosc-shared-content-updated', onUpdate);
+    return () => window.removeEventListener('bosc-shared-content-updated', onUpdate);
+  }, []);
+  return <App key={rev} />;
+}
 
 if (typeof window !== 'undefined') {
   window.addEventListener('vite:preloadError', (event) => {
@@ -55,6 +69,6 @@ if (import.meta.env.PROD) {
 
 createRoot(document.getElementById('root')!).render(
   <ErrorBoundary>
-    <App />
+    <SharedContentRoot />
   </ErrorBoundary>
 );

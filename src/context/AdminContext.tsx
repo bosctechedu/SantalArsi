@@ -270,6 +270,39 @@ interface AdminContextType {
 
 const AdminContext = createContext<AdminContextType | undefined>(undefined);
 
+// Admin dictionary edits, shared with every visitor through the server
+interface WordPatches {
+  added: SantaliWord[];
+  updated: Record<string, Partial<SantaliWord>>;
+  deleted: string[];
+}
+const WORD_PATCHES_KEY = 'hor_katha_word_patches_v1';
+const EMPTY_WORD_PATCHES: WordPatches = { added: [], updated: {}, deleted: [] };
+
+function loadWordPatches(): WordPatches {
+  const p = safeLoadFromStorage<WordPatches>(WORD_PATCHES_KEY, EMPTY_WORD_PATCHES);
+  return {
+    added: Array.isArray(p?.added) ? p.added : [],
+    updated: p?.updated && typeof p.updated === 'object' ? p.updated : {},
+    deleted: Array.isArray(p?.deleted) ? p.deleted : []
+  };
+}
+
+function applyWordPatches(list: SantaliWord[], patches: WordPatches): SantaliWord[] {
+  const hasUpdates = Object.keys(patches.updated).length > 0;
+  if (patches.added.length === 0 && !hasUpdates && patches.deleted.length === 0) return list;
+  const deleted = new Set(patches.deleted);
+  const addedIds = new Set(patches.added.map((w) => w.id));
+  let out = list.filter((w) => !deleted.has(w.id) && !addedIds.has(w.id));
+  if (hasUpdates) {
+    out = out.map((w) => (patches.updated[w.id] ? { ...w, ...patches.updated[w.id] } : w));
+  }
+  const added = patches.added
+    .filter((w) => !deleted.has(w.id))
+    .map((w) => (patches.updated[w.id] ? { ...w, ...patches.updated[w.id] } : w));
+  return added.length > 0 ? [...added, ...out] : out;
+}
+
 export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [operators, setOperators] = useState<AdminOperator[]>(() => {
     return safeLoadFromStorage<AdminOperator[]>('hor_katha_admin_operators_v1', []);
@@ -371,10 +404,24 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return safeLoadFromStorage<VillageEventNotice[]>('hor_katha_village_events_v1', []);
   });
 
-  const [words, setWords] = useState<SantaliWord[]>(() => {
+  const [words, setWordsRaw] = useState<SantaliWord[]>(() => {
     const customWords = safeLoadFromStorage<SantaliWord[]>('hor_katha_custom_words', []);
-    return customWords.length > 0 ? [...customWords, ...SANTALI_DICTIONARY] : SANTALI_DICTIONARY;
+    const base = customWords.length > 0 ? [...customWords, ...SANTALI_DICTIONARY] : SANTALI_DICTIONARY;
+    return applyWordPatches(base, loadWordPatches());
   });
+  // Every word list that reaches the screen carries the admin's shared edits
+  const setWords = (next: SantaliWord[] | ((prev: SantaliWord[]) => SantaliWord[])) => {
+    if (typeof next === 'function') {
+      setWordsRaw(next);
+    } else {
+      setWordsRaw(applyWordPatches(next, loadWordPatches()));
+    }
+  };
+  const recordWordPatch = (change: (p: WordPatches) => void) => {
+    const patches = loadWordPatches();
+    change(patches);
+    safeSaveToStorage(WORD_PATCHES_KEY, patches);
+  };
 
   const [quizItems, setQuizItems] = useState<QuizItem[]>(() => {
     const saved = safeLoadFromStorage<QuizItem[]>('hor_katha_quiz_db', QUIZ_QUESTIONS);
@@ -1187,10 +1234,11 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             setWords((current) => {
               const customIds = new Set(current.filter((w) => w.id.startsWith('word_')).map((w) => w.id));
               const customNew = current.filter((w) => customIds.has(w.id));
-              if (customNew.length === 0) return cached;
+              const patches = loadWordPatches();
+              if (customNew.length === 0) return applyWordPatches(cached, patches);
               const cachedIds = new Set(cached.map((w) => w.id));
               const extra = customNew.filter((w) => !cachedIds.has(w.id));
-              return extra.length > 0 ? [...extra, ...cached] : cached;
+              return applyWordPatches(extra.length > 0 ? [...extra, ...cached] : cached, patches);
             });
             return;
           }
@@ -1260,6 +1308,9 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
     setWords((prev) => [newWord, ...prev]);
     saveSingleWordToIndexedDB(newWord);
+    recordWordPatch((p) => {
+      p.added = [newWord, ...p.added.filter((w) => w.id !== newWord.id)];
+    });
   };
 
   const updateWord = (id: string, updatedFields: Partial<SantaliWord>) => {
@@ -1274,15 +1325,46 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       });
       return updated;
     });
+    recordWordPatch((p) => {
+      p.updated[id] = { ...(p.updated[id] || {}), ...updatedFields };
+    });
   };
 
   const deleteWord = (id: string) => {
     setWords((prev) => prev.filter((w) => w.id !== id));
     deleteWordFromIndexedDB(id);
+    recordWordPatch((p) => {
+      p.added = p.added.filter((w) => w.id !== id);
+      delete p.updated[id];
+      if (!p.deleted.includes(id)) p.deleted.push(id);
+    });
   };
 
   const bulkReplaceWords = (updatedWords: SantaliWord[]) => {
-    setWords(updatedWords);
+    // Record what changed (edited or removed words) so everyone gets it
+    const prevById = new Map(words.map((w) => [w.id, w]));
+    const nextIds = new Set<string>();
+    const changedWords: SantaliWord[] = [];
+    for (const w of updatedWords) {
+      nextIds.add(w.id);
+      const before = prevById.get(w.id);
+      if (before !== w) changedWords.push(w);
+    }
+    const removedIds = words.filter((w) => !nextIds.has(w.id)).map((w) => w.id);
+    if (changedWords.length > 0 || removedIds.length > 0) {
+      recordWordPatch((p) => {
+        for (const w of changedWords) {
+          if (prevById.has(w.id)) p.updated[w.id] = { ...w };
+          else p.added = [w, ...p.added.filter((a) => a.id !== w.id)];
+        }
+        for (const id of removedIds) {
+          p.added = p.added.filter((a) => a.id !== id);
+          delete p.updated[id];
+          if (!p.deleted.includes(id)) p.deleted.push(id);
+        }
+      });
+    }
+    setWordsRaw(updatedWords);
     window.setTimeout(() => {
       saveWordsToIndexedDB(updatedWords).catch(() => {});
     }, 50);

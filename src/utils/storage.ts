@@ -1,3 +1,4 @@
+import { isSharedContentKey, noteLocalSave } from './sharedContent';
 /**
  * Safe localStorage utilities with fail-safe error handling and JSON validation.
  * Prevents runtime crashes from corrupted storage, quota limits, or private mode.
@@ -22,7 +23,10 @@ export function safeLoadFromStorage<T>(key: string, fallback: T): T {
 
 export function safeSaveToStorage<T>(key: string, data: T): boolean {
   try {
-    localStorage.setItem(key, JSON.stringify(data));
+    const nextRaw = JSON.stringify(data);
+    const oldRaw = isSharedContentKey(key) ? localStorage.getItem(key) : null;
+    localStorage.setItem(key, nextRaw);
+    noteLocalSave(key, oldRaw, nextRaw);
     return true;
   } catch (err) {
     console.error(`[Hor Katha Storage] Error saving "${key}" to localStorage:`, err);
