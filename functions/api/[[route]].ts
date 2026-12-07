@@ -109,6 +109,7 @@ interface PersistentStore {
   villageEventNotices: VillageEventNotice[];
   operators: AdminOperatorRecord[];
   adminAuth?: AdminAuthRecord;
+  sessionSecret?: string;
 }
 
 const SUPER_ADMIN_EMAIL = 'bosctechedu@gmail.com';
@@ -126,19 +127,87 @@ let isolateMemoryStore: PersistentStore = {
   adminAuth: {}
 };
 
-function isSuperAdminReq(request: Request): boolean {
-  const role = String(request.headers.get('x-bosc-admin-role') || '').trim().toLowerCase();
-  const id = String(request.headers.get('x-bosc-admin-id') || '').trim().toLowerCase();
-  return role === 'super_admin' && id === SUPER_ADMIN_EMAIL;
+// ═══ Signed admin session tokens (server-issued; headers alone are never trusted) ═══
+const ADMIN_TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+function b64urlEncode(text: string): string {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-function isEditorialAdminReq(request: Request, store: PersistentStore): boolean {
-  if (isSuperAdminReq(request)) return true;
-  const role = String(request.headers.get('x-bosc-admin-role') || '').trim().toLowerCase();
-  const id = String(request.headers.get('x-bosc-admin-id') || '').trim().toLowerCase();
-  if (role === 'operator' && id) {
+function b64urlDecode(text: string): string {
+  const pad = text.length % 4 === 0 ? '' : '='.repeat(4 - (text.length % 4));
+  const bin = atob(text.replace(/-/g, '+').replace(/_/g, '/') + pad);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+async function hmacHex(secret: string, data: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data));
+  return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function getSessionSecret(env: CloudflareEnv): Promise<string> {
+  const store = await loadStore(env);
+  if (store.sessionSecret && store.sessionSecret.length >= 32) return store.sessionSecret;
+  const secret = randomHex(32);
+  await saveStore(env, { ...store, sessionSecret: secret });
+  return secret;
+}
+
+async function issueAdminToken(env: CloudflareEnv, role: 'super_admin' | 'operator', id: string): Promise<string> {
+  const secret = await getSessionSecret(env);
+  const payload = b64urlEncode(
+    JSON.stringify({ role, id: id.toLowerCase(), exp: Date.now() + ADMIN_TOKEN_TTL_MS })
+  );
+  return `${payload}.${await hmacHex(secret, payload)}`;
+}
+
+async function readAdminToken(
+  request: Request,
+  env: CloudflareEnv
+): Promise<{ role: string; id: string } | null> {
+  const token = String(request.headers.get('x-bosc-admin-token') || '').trim();
+  const parts = token.split('.');
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+  try {
+    const secret = await getSessionSecret(env);
+    const expected = await hmacHex(secret, parts[0]);
+    if (!constantTimeEqual(expected, parts[1])) return null;
+    const data = JSON.parse(b64urlDecode(parts[0]));
+    if (!data || typeof data.exp !== 'number' || Date.now() > data.exp) return null;
+    return { role: String(data.role || ''), id: String(data.id || '').toLowerCase() };
+  } catch {
+    return null;
+  }
+}
+
+async function isSuperAdminReq(request: Request, env: CloudflareEnv): Promise<boolean> {
+  const t = await readAdminToken(request, env);
+  return Boolean(t && t.role === 'super_admin' && t.id === SUPER_ADMIN_EMAIL);
+}
+
+async function isEditorialAdminReq(
+  request: Request,
+  store: PersistentStore,
+  env: CloudflareEnv
+): Promise<boolean> {
+  const t = await readAdminToken(request, env);
+  if (!t) return false;
+  if (t.role === 'super_admin' && t.id === SUPER_ADMIN_EMAIL) return true;
+  if (t.role === 'operator' && t.id) {
     return (store.operators || []).some(
-      (op) => op.isActive && op.operatorId.toLowerCase() === id
+      (op) => op.isActive && op.operatorId.toLowerCase() === t.id
     );
   }
   return false;
@@ -387,7 +456,8 @@ async function loadStore(env: CloudflareEnv): Promise<PersistentStore> {
             ? parsed.villageEventNotices
             : [],
           operators: Array.isArray(parsed.operators) ? parsed.operators : [],
-          adminAuth: parsed.adminAuth || {}
+          adminAuth: parsed.adminAuth || {},
+          sessionSecret: typeof parsed.sessionSecret === 'string' ? parsed.sessionSecret : undefined
         };
       }
     } catch {
@@ -449,7 +519,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
   // Global Admin State (Write)
   if (path === '/api/admin/global-state' && method === 'POST') {
     const store = await loadStore(env);
-    if (!isEditorialAdminReq(request, store)) {
+    if (!(await isEditorialAdminReq(request, store, env))) {
       return jsonResponse({ error: 'Admin or active Operator authorization required for global modifications.' }, 403);
     }
     const body = await parseJsonBody(request);
@@ -520,22 +590,8 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
 
   if (path === '/api/admin/hero-slides' && method === 'POST') {
     const body = await parseJsonBody(request);
-    const cleanEmail = String(body.email || '').trim().toLowerCase();
-    const cleanPassword = String(body.password || '').trim();
-    if (cleanEmail !== SUPER_ADMIN_EMAIL || !cleanPassword) {
-      return jsonResponse({ error: 'केवल Super Admin स्लाइडर बदल सकते हैं। कृपया दोबारा लॉगिन करें।' }, 401);
-    }
-    const store = await loadStore(env);
-    const auth = store.adminAuth;
-    let passOk = false;
-    if (auth?.passwordHash && auth?.passwordSalt) {
-      const candidate = await hashSecretWithSalt(cleanPassword, auth.passwordSalt);
-      passOk = constantTimeEqual(candidate.hash, auth.passwordHash);
-    } else {
-      passOk = constantTimeEqual(cleanPassword, (env.DEFAULT_ADMIN_PASSWORD || 'admin123').trim());
-    }
-    if (!passOk) {
-      return jsonResponse({ error: 'पासवर्ड मेल नहीं खाया। कृपया लॉगआउट करके दोबारा लॉगिन करें।' }, 401);
+    if (!(await isSuperAdminReq(request, env))) {
+      return jsonResponse({ error: 'लॉगिन की अवधि समाप्त हो गई है। कृपया लॉगआउट करके दोबारा लॉगिन करें।' }, 401);
     }
     if (!env.HOR_KATHA_KV) {
       return jsonResponse({ error: 'सर्वर स्टोरेज (KV) उपलब्ध नहीं है।' }, 500);
@@ -672,7 +728,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
   const subReviewMatch = path.match(/^\/api\/admin\/submissions\/([^/]+)\/review$/);
   if (subReviewMatch && method === 'POST') {
     const store = await loadStore(env);
-    if (!isEditorialAdminReq(request, store)) {
+    if (!(await isEditorialAdminReq(request, store, env))) {
       return jsonResponse({ error: 'Admin or active Operator authorization required to review community words.' }, 403);
     }
     const id = decodeURIComponent(subReviewMatch[1]);
@@ -773,7 +829,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
   const voiceReviewMatch = path.match(/^\/api\/admin\/voice-notes\/([^/]+)\/review$/);
   if (voiceReviewMatch && method === 'POST') {
     const store = await loadStore(env);
-    if (!isEditorialAdminReq(request, store)) {
+    if (!(await isEditorialAdminReq(request, store, env))) {
       return jsonResponse({ error: 'Admin or active Operator authorization required.' }, 403);
     }
     const id = decodeURIComponent(voiceReviewMatch[1]);
@@ -856,7 +912,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
   const eventReviewMatch = path.match(/^\/api\/admin\/events\/([^/]+)\/review$/);
   if (eventReviewMatch && method === 'POST') {
     const store = await loadStore(env);
-    if (!isEditorialAdminReq(request, store)) {
+    if (!(await isEditorialAdminReq(request, store, env))) {
       return jsonResponse({ error: 'Admin or active Operator authorization required.' }, 403);
     }
     const id = decodeURIComponent(eventReviewMatch[1]);
@@ -951,7 +1007,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
   // Admin Users Summary
   if (path === '/api/admin/users-summary' && method === 'GET') {
     const store = await loadStore(env);
-    if (!isEditorialAdminReq(request, store)) {
+    if (!(await isEditorialAdminReq(request, store, env))) {
       return jsonResponse({ error: 'Admin authorization required.' }, 403);
     }
     const profiles = Object.values(store.userProfiles || {});
@@ -995,7 +1051,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
 
   // STRICTLY Super Admin (bosctechedu@gmail.com) ONLY: List Operators
   if (path === '/api/admin/operators' && method === 'GET') {
-    if (!isSuperAdminReq(request)) {
+    if (!(await isSuperAdminReq(request, env))) {
       return jsonResponse({ error: 'Only Super Admin (bosctechedu@gmail.com) can access operators.' }, 403);
     }
     const store = await loadStore(env);
@@ -1004,7 +1060,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
 
   // STRICTLY Super Admin (bosctechedu@gmail.com) ONLY: Create or Update Operator
   if (path === '/api/admin/operators' && method === 'POST') {
-    if (!isSuperAdminReq(request)) {
+    if (!(await isSuperAdminReq(request, env))) {
       return jsonResponse({ error: 'Only Super Admin (bosctechedu@gmail.com) can create or update operators.' }, 403);
     }
     const body = await parseJsonBody(request);
@@ -1075,7 +1131,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
   // STRICTLY Super Admin (bosctechedu@gmail.com) ONLY: Delete Operator
   const opDeleteMatch = path.match(/^\/api\/admin\/operators\/([^/]+)$/);
   if (opDeleteMatch && method === 'DELETE') {
-    if (!isSuperAdminReq(request)) {
+    if (!(await isSuperAdminReq(request, env))) {
       return jsonResponse({ error: 'Only Super Admin (bosctechedu@gmail.com) can delete operators.' }, 403);
     }
     const id = decodeURIComponent(opDeleteMatch[1]);
@@ -1108,6 +1164,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
     }
     return jsonResponse({
       success: true,
+      adminToken: await issueAdminToken(env, 'operator', found.operatorId),
       operator: {
         id: found.id,
         operatorId: found.operatorId,
@@ -1342,6 +1399,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
 
     return jsonResponse({
       success: true,
+      adminToken: await issueAdminToken(env, 'super_admin', SUPER_ADMIN_EMAIL),
       message: 'Email OTP सत्यापित! नया Super Admin पासवर्ड सुरक्षित रूप से सेव हो गया है।'
     });
   }
@@ -1395,6 +1453,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
 
       return jsonResponse({
         success: true,
+        adminToken: await issueAdminToken(env, 'super_admin', SUPER_ADMIN_EMAIL),
         message: `Google खाता (${SUPER_ADMIN_EMAIL}) सत्यापित! नया Admin पासवर्ड सेव हो गया।`
       });
     } catch {
@@ -1421,6 +1480,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
       }
       return jsonResponse({
         success: true,
+        adminToken: await issueAdminToken(env, 'super_admin', SUPER_ADMIN_EMAIL),
         role: 'super_admin',
         email: SUPER_ADMIN_EMAIL,
         hasServerPassword: true
@@ -1434,6 +1494,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
 
     return jsonResponse({
       success: true,
+        adminToken: await issueAdminToken(env, 'super_admin', SUPER_ADMIN_EMAIL),
       role: 'super_admin',
       email: SUPER_ADMIN_EMAIL,
       hasServerPassword: false

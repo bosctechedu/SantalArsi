@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import { clearAdminToken } from '../utils/adminTokenFetch';
 import { SantaliWord, QuizItem, SiteHeroConfig } from '../types';
 import {
   SANTALI_DICTIONARY,
@@ -554,7 +555,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const [adminPassword, setAdminPassword] = useState<string>(() => {
-    return localStorage.getItem('hor_katha_admin_password') || 'admin123';
+    // Password is never kept in browser storage any more; held in memory for this session only
+    return '';
   });
   const [hasAdminPasswordSet, setHasAdminPasswordSet] = useState<boolean>(() => {
     const flagged = localStorage.getItem('hor_katha_admin_password_set') === 'true';
@@ -598,7 +600,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (!inputId || !inputPass) return false;
 
     // 1. Strict Super Admin ONLY: bosctechedu@gmail.com
-    if (inputId === SUPER_ADMIN_EMAIL && inputPass === adminPassword) {
+    if (inputId === SUPER_ADMIN_EMAIL && adminPassword && inputPass === adminPassword) {
       setAdminRole('super_admin');
       setAdminId(SUPER_ADMIN_EMAIL);
       setIsAdmin(true);
@@ -645,7 +647,6 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const data = await res.json().catch(() => ({}));
         if (res.ok && data?.success) {
           setAdminPassword(cleanPass);
-          localStorage.setItem('hor_katha_admin_password', cleanPass);
           if (data?.hasServerPassword) {
             setHasAdminPasswordSet(true);
             localStorage.setItem('hor_katha_admin_password_set', 'true');
@@ -858,7 +859,6 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.success) {
         setAdminPassword(cleanPass);
-        localStorage.setItem('hor_katha_admin_password', cleanPass);
         localStorage.setItem('hor_katha_admin_password_set', 'true');
         setHasAdminPasswordSet(true);
         return {
@@ -914,7 +914,6 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.success) {
         setAdminPassword(cleanPass);
-        localStorage.setItem('hor_katha_admin_password', cleanPass);
         localStorage.setItem('hor_katha_admin_password_set', 'true');
         setHasAdminPasswordSet(true);
         return {
@@ -960,7 +959,6 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     const trimmed = newPassword.trim();
     setAdminPassword(trimmed);
-    localStorage.setItem('hor_katha_admin_password', trimmed);
     localStorage.setItem('hor_katha_admin_password_set', 'true');
     setHasAdminPasswordSet(true);
     return {
@@ -992,7 +990,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     localStorage.removeItem('hor_katha_admin_password');
     localStorage.removeItem('hor_katha_admin_password_set');
-    setAdminPassword('admin123');
+    setAdminPassword('');
     setHasAdminPasswordSet(false);
     return {
       success: true,
@@ -1009,6 +1007,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const logoutAdmin = () => {
+    clearAdminToken();
     setIsAdmin(false);
     setIsLiveEditMode(false);
     setAdminRole('super_admin');

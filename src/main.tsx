@@ -4,6 +4,9 @@ import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import './index.css';
 import { registerSW } from 'virtual:pwa-register';
 import { isChunkLoadError, recoverFromChunkError } from './utils/chunkRecovery';
+import { installAdminTokenFetch } from './utils/adminTokenFetch';
+
+installAdminTokenFetch();
 
 if (typeof window !== 'undefined') {
   window.addEventListener('vite:preloadError', (event) => {

@@ -206,12 +206,11 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
 
   // Push the full list to the server so every visitor on every browser sees it
   const pushSlidesToServer = async (list: CustomHeroSlide[]): Promise<CustomHeroSlide[] | null> => {
-    const password = localStorage.getItem('hor_katha_admin_password') || '';
     try {
       const res = await fetch('/api/admin/hero-slides', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: SUPER_ADMIN_EMAIL, password, slides: list })
+        body: JSON.stringify({ email: SUPER_ADMIN_EMAIL, slides: list })
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.success && Array.isArray(data.slides)) {
