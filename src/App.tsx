@@ -230,6 +230,7 @@ function AppContent() {
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [userAuthModalOpen, setUserAuthModalOpen] = useState(false);
   const [feedbackModalOpen, setFeedbackModalOpen] = useState(false);
+  const [feedbackCat, setFeedbackCat] = useState<'suggestion' | 'word_addition' | 'translation_fix' | undefined>(undefined);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
@@ -872,7 +873,7 @@ function AppContent() {
                   onScriptChange={setActiveScript}
                   onOpenSearch={() => setSearchModalOpen(true)}
                   onOpenAdmin={() => setAdminModalOpen(true)}
-                  onOpenFeedback={() => setFeedbackModalOpen(true)}
+                  onOpenFeedback={(cat) => { setFeedbackCat(cat); setFeedbackModalOpen(true); }}
                 />
               )}
 
@@ -1979,7 +1980,8 @@ function AppContent() {
         <Suspense fallback={null}>
           <FeedbackModal
             isOpen={feedbackModalOpen}
-            onClose={() => setFeedbackModalOpen(false)}
+            onClose={() => { setFeedbackModalOpen(false); setFeedbackCat(undefined); }}
+            initialCategory={feedbackCat}
           />
         </Suspense>
       )}

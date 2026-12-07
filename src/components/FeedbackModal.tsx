@@ -14,12 +14,13 @@ import {
 interface FeedbackModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialCategory?: 'suggestion' | 'word_addition' | 'translation_fix' | 'appreciation';
 }
 
-export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose }) => {
+export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, initialCategory }) => {
   const [name, setName] = useState('');
   const [region, setRegion] = useState('');
-  const [category, setCategory] = useState<'suggestion' | 'word_addition' | 'translation_fix' | 'appreciation'>('suggestion');
+  const [category, setCategory] = useState<'suggestion' | 'word_addition' | 'translation_fix' | 'appreciation'>(initialCategory || 'suggestion');
   const [rating, setRating] = useState<number>(5);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [message, setMessage] = useState('');
