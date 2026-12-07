@@ -2732,7 +2732,9 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
           <div className="p-4 bg-gradient-to-b from-amber-50/50 via-white to-amber-50/30 rounded-2xl border border-amber-200/70 shadow-xs text-center space-y-2">
             <div className="p-2.5 bg-amber-100/40 rounded-xl">
               <p className="text-xs italic text-amber-950 font-serif leading-relaxed">
-                "Santali bhasha, amag gorob, jioom m or katna."
+                "Santali roṛ do aboaḱ gorob, aboaḱ jiwi kana."
+                <br />
+                <span className="not-italic font-sans">संताली भाषा हमारा गौरव है, हमारा प्राण है।</span>
               </p>
               <p className="text-[11px] text-slate-500 font-medium mt-0.5">
                 — Santal आ़रसी · BOSC Tech &amp; Edu
