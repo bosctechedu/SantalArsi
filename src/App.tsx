@@ -879,6 +879,7 @@ function AppContent() {
               {activeTab === 'dashboard' && (
                 <DictionaryModule
                   onSelectWordForKeyboard={handleSelectWordForKeyboard}
+                  onOpenFeedback={() => setFeedbackModalOpen(true)}
                 />
               )}
 

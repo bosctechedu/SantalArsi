@@ -41,11 +41,13 @@ export const DICTIONARY_CATEGORY_TABS = [
 interface DictionaryModuleProps {
   onSelectWordForKeyboard?: (word: string) => void;
   compact?: boolean;
+  onOpenFeedback?: () => void;
 }
 
 export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
   onSelectWordForKeyboard,
-  compact = false
+  compact = false,
+  onOpenFeedback
 }) => {
   const { isAdmin, words, addWord, updateWord, deleteWord } = useAdmin();
   const [searchQuery, setSearchQuery] = useState('');
@@ -341,6 +343,36 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
           </button>
         )}
       </div>
+
+      {/* सूचना: शब्दकोश में जोड़ना / सुधारना / हटाना — समुदाय से सुझाव */}
+      {!compact && (
+        <div className="mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50 via-amber-50/60 to-emerald-50 border border-emerald-200/80 text-sm text-slate-800">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="px-2 py-0.5 rounded-md bg-emerald-700 text-white font-black text-[11px] tracking-wider">सूचना</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-rose-600 text-white font-black text-[10.5px] tracking-wider animate-pulse">NEW</span>
+          </div>
+          <p className="leading-relaxed">
+            🌿 <strong>Santal आ़रसी शब्दकोश</strong> आपका अपना शब्दकोश है। 🆕 कोई नया संताली शब्द जुड़वाना है? ✏️ किसी शब्द या अर्थ में गलती दिखी? 🗑️ कोई शब्द हटवाना है? हमें बताइए। आपका एक सुझाव आने वाली पीढ़ियों के लिए संताली भाषा सहेजता है। 🙏
+          </p>
+          <div className="flex flex-wrap gap-2 mt-2.5">
+            {onOpenFeedback && (
+              <button
+                type="button"
+                onClick={onOpenFeedback}
+                className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-colors"
+              >
+                ✍ सुझाव / फ़ीडबैक भेजें
+              </button>
+            )}
+            <a
+              href={`mailto:bosctechedu@gmail.com?subject=${encodeURIComponent('Santal आ़रसी शब्दकोश: सुझाव')}`}
+              className="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold transition-colors"
+            >
+              ✉ ईमेल करें
+            </a>
+          </div>
+        </div>
+      )}
 
       {/* TOP CATEGORIES FILTER BAR */}
       <div className="mt-4 pt-1 pb-2 space-y-2.5">
