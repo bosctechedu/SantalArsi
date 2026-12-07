@@ -1,6 +1,7 @@
 interface KVNamespaceLike {
   get(key: string): Promise<string | null>;
   put(key: string, value: string): Promise<void>;
+  delete?(key: string): Promise<void>;
 }
 
 interface CloudflareEnv {
@@ -112,6 +113,8 @@ interface PersistentStore {
 
 const SUPER_ADMIN_EMAIL = 'bosctechedu@gmail.com';
 const KV_STORE_KEY = 'hor_katha_suite_store_v1';
+const HERO_SLIDES_INDEX_KEY = 'hero_slides_index_v1';
+const HERO_SLIDE_IMG_PREFIX = 'hero_slide_img:';
 
 let isolateMemoryStore: PersistentStore = {
   adminGlobalState: {},
@@ -472,6 +475,140 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
     };
     await saveStore(env, next);
     return jsonResponse({ success: true, adminGlobalState: next.adminGlobalState });
+  }
+
+  // ═══ Homepage Hero Slides (shared for every visitor; images live in KV) ═══
+  if (path === '/api/hero-slides' && method === 'GET') {
+    let slides: any[] = [];
+    if (env.HOR_KATHA_KV) {
+      try {
+        const raw = await env.HOR_KATHA_KV.get(HERO_SLIDES_INDEX_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed?.slides)) slides = parsed.slides;
+        }
+      } catch {
+        slides = [];
+      }
+    }
+    return new Response(JSON.stringify({ success: true, slides }), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-cache'
+      }
+    });
+  }
+
+  if (path.startsWith('/api/hero-slides/img/') && method === 'GET') {
+    const imgId = path.slice('/api/hero-slides/img/'.length).replace(/[^a-f0-9]/gi, '');
+    if (!imgId || !env.HOR_KATHA_KV) return new Response('Not found', { status: 404 });
+    const dataUrl = await env.HOR_KATHA_KV.get(HERO_SLIDE_IMG_PREFIX + imgId);
+    const match = dataUrl ? /^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(dataUrl) : null;
+    if (!match) return new Response('Not found', { status: 404 });
+    const bin = atob(match[2]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Response(bytes, {
+      status: 200,
+      headers: {
+        'Content-Type': match[1],
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    });
+  }
+
+  if (path === '/api/admin/hero-slides' && method === 'POST') {
+    const body = await parseJsonBody(request);
+    const cleanEmail = String(body.email || '').trim().toLowerCase();
+    const cleanPassword = String(body.password || '').trim();
+    if (cleanEmail !== SUPER_ADMIN_EMAIL || !cleanPassword) {
+      return jsonResponse({ error: 'केवल Super Admin स्लाइडर बदल सकते हैं। कृपया दोबारा लॉगिन करें।' }, 401);
+    }
+    const store = await loadStore(env);
+    const auth = store.adminAuth;
+    let passOk = false;
+    if (auth?.passwordHash && auth?.passwordSalt) {
+      const candidate = await hashSecretWithSalt(cleanPassword, auth.passwordSalt);
+      passOk = constantTimeEqual(candidate.hash, auth.passwordHash);
+    } else {
+      passOk = constantTimeEqual(cleanPassword, (env.DEFAULT_ADMIN_PASSWORD || 'admin123').trim());
+    }
+    if (!passOk) {
+      return jsonResponse({ error: 'पासवर्ड मेल नहीं खाया। कृपया लॉगआउट करके दोबारा लॉगिन करें।' }, 401);
+    }
+    if (!env.HOR_KATHA_KV) {
+      return jsonResponse({ error: 'सर्वर स्टोरेज (KV) उपलब्ध नहीं है।' }, 500);
+    }
+    const incoming = Array.isArray(body.slides) ? body.slides.slice(0, 60) : null;
+    if (!incoming) {
+      return jsonResponse({ error: 'स्लाइड सूची नहीं मिली।' }, 400);
+    }
+
+    let previousImgIds: string[] = [];
+    try {
+      const raw = await env.HOR_KATHA_KV.get(HERO_SLIDES_INDEX_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed?.imgIds)) previousImgIds = parsed.imgIds;
+      }
+    } catch {
+      previousImgIds = [];
+    }
+
+    const clip = (v: any, n: number) => String(v ?? '').slice(0, n);
+    const usedImgIds: string[] = [];
+    const nextSlides: any[] = [];
+    for (const s of incoming) {
+      if (!s || typeof s !== 'object') continue;
+      let imageUrl = String(s.imageUrl || '').trim();
+      if (/^data:image\/[a-z0-9.+-]+;base64,/i.test(imageUrl)) {
+        if (imageUrl.length > 8_000_000) {
+          return jsonResponse({ error: 'एक तस्वीर बहुत बड़ी है। कृपया छोटी तस्वीर चुनें।' }, 413);
+        }
+        const imgId = (await sha256Hex(imageUrl)).slice(0, 32);
+        if (!previousImgIds.includes(imgId) && !usedImgIds.includes(imgId)) {
+          await env.HOR_KATHA_KV.put(HERO_SLIDE_IMG_PREFIX + imgId, imageUrl);
+        }
+        usedImgIds.push(imgId);
+        imageUrl = '/api/hero-slides/img/' + imgId;
+      } else if (imageUrl.startsWith('/api/hero-slides/img/')) {
+        const imgId = imageUrl.slice('/api/hero-slides/img/'.length).replace(/[^a-f0-9]/gi, '');
+        if (!imgId) continue;
+        usedImgIds.push(imgId);
+        imageUrl = '/api/hero-slides/img/' + imgId;
+      } else if (!/^https:\/\//i.test(imageUrl)) {
+        continue;
+      }
+      nextSlides.push({
+        id: clip(s.id, 80) || `slide_${Date.now()}`,
+        imageUrl,
+        heading: clip(s.heading, 300),
+        subheading: clip(s.subheading, 300),
+        category: clip(s.category, 120),
+        badge: clip(s.badge, 80),
+        description: clip(s.description, 4000),
+        locationOrDate: clip(s.locationOrDate, 200),
+        accentColor: clip(s.accentColor, 80),
+        createdAt: Number(s.createdAt) || Date.now()
+      });
+    }
+
+    const uniqueUsed = Array.from(new Set(usedImgIds));
+    await env.HOR_KATHA_KV.put(
+      HERO_SLIDES_INDEX_KEY,
+      JSON.stringify({ slides: nextSlides, imgIds: uniqueUsed, updatedAt: Date.now() })
+    );
+    for (const oldId of previousImgIds) {
+      if (!uniqueUsed.includes(oldId)) {
+        try {
+          await env.HOR_KATHA_KV.delete?.(HERO_SLIDE_IMG_PREFIX + oldId);
+        } catch {
+          // ignore cleanup failure
+        }
+      }
+    }
+    return jsonResponse({ success: true, slides: nextSlides });
   }
 
   // Community Submissions

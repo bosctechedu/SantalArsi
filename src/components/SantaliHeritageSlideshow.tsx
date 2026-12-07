@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { HERITAGE_30_SLIDES, HeritageSlide } from '../data/heritageGalleryData';
 import { speakWithFemaleVoice } from '../utils/speech';
-import { useAdmin } from '../context/AdminContext';
+import { useAdmin, SUPER_ADMIN_EMAIL } from '../context/AdminContext';
 import {
   ChevronLeft,
   ChevronRight,
@@ -195,15 +195,87 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
     }
   }, [slides.length, currentIndex]);
 
-  // Save slides to localStorage
-  const saveSlides = (newSlides: CustomHeroSlide[]) => {
-    setSlides(newSlides);
+  // Keep a small local copy so the slider shows instantly (and offline) on the next visit
+  const cacheSlidesLocally = (list: CustomHeroSlide[]) => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(newSlides));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     } catch (err) {
       console.warn('Could not save slides to localStorage', err);
     }
   };
+
+  // Push the full list to the server so every visitor on every browser sees it
+  const pushSlidesToServer = async (list: CustomHeroSlide[]): Promise<CustomHeroSlide[] | null> => {
+    const password = localStorage.getItem('hor_katha_admin_password') || '';
+    try {
+      const res = await fetch('/api/admin/hero-slides', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: SUPER_ADMIN_EMAIL, password, slides: list })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.success && Array.isArray(data.slides)) {
+        return data.slides as CustomHeroSlide[];
+      }
+      alert(data?.error || 'स्लाइड सर्वर पर सेव नहीं हो सकी। कृपया इंटरनेट जाँचकर दोबारा कोशिश करें।');
+    } catch {
+      alert('इंटरनेट नहीं है, इसलिए स्लाइड सबके लिए सेव नहीं हुई। इंटरनेट आने पर दोबारा सेव करें।');
+    }
+    return null;
+  };
+
+  // Save slides: show at once, then publish for everyone
+  const saveSlides = (newSlides: CustomHeroSlide[]) => {
+    setSlides(newSlides);
+    cacheSlidesLocally(newSlides);
+    if (!isAdmin) return;
+    void pushSlidesToServer(newSlides).then((serverSlides) => {
+      if (serverSlides) {
+        setSlides(serverSlides);
+        cacheSlidesLocally(serverSlides);
+      }
+    });
+  };
+
+  // Load the shared slides from the server (same for all browsers)
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/hero-slides', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(async (data) => {
+        if (cancelled || !data?.success || !Array.isArray(data.slides)) return;
+        const serverSlides = data.slides as CustomHeroSlide[];
+        if (serverSlides.length === 0 && isAdmin) {
+          // One-time move: slides an admin added earlier only on this browser
+          const local = (() => {
+            try {
+              const raw = localStorage.getItem(STORAGE_KEY);
+              const parsed = raw ? JSON.parse(raw) : [];
+              return Array.isArray(parsed) ? (parsed as CustomHeroSlide[]) : [];
+            } catch {
+              return [];
+            }
+          })();
+          if (local.length > 0) {
+            const uploaded = await pushSlidesToServer(local);
+            if (!cancelled && uploaded) {
+              setSlides(uploaded);
+              cacheSlidesLocally(uploaded);
+            }
+            return;
+          }
+        }
+        setSlides(serverSlides);
+        cacheSlidesLocally(serverSlides);
+      })
+      .catch(() => {
+        // Offline: keep the local copy
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAdmin]);
 
   const handleNext = () => {
     if (slides.length <= 1) return;
