@@ -404,7 +404,7 @@ export const LearnModule: React.FC<{ compact?: boolean }> = ({ compact = false }
             <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
               संताली देवनागरी वर्णमाला व भाषा शिक्षण
             </h1>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
               Santali in Devanagari
             </span>
           </div>
@@ -520,8 +520,8 @@ export const LearnModule: React.FC<{ compact?: boolean }> = ({ compact = false }
                       <span className="text-3xl sm:text-4xl font-black text-slate-900 group-hover:text-emerald-700">
                         {item.char}
                       </span>
-                      <span className="text-[11px] font-bold text-slate-500 mt-1.5">{item.roman}</span>
-                      <span className="text-[10px] text-emerald-800 font-semibold truncate w-full mt-0.5">
+                      <span className="text-[12px] font-bold text-slate-500 mt-1.5">{item.roman}</span>
+                      <span className="text-[11px] text-emerald-800 font-semibold truncate w-full mt-0.5">
                         {item.exampleWord}
                       </span>
                     </button>
@@ -555,7 +555,7 @@ export const LearnModule: React.FC<{ compact?: boolean }> = ({ compact = false }
           <div className="lg:col-span-4 bg-gradient-to-br from-emerald-50/50 via-white to-amber-50/30 rounded-3xl border border-emerald-200 p-6 space-y-5 shadow-xs">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">
+                <span className="text-[11px] uppercase font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">
                   अक्षर विवरण
                 </span>
                 <div className="text-6xl font-black text-slate-900 mt-2">
@@ -587,13 +587,13 @@ export const LearnModule: React.FC<{ compact?: boolean }> = ({ compact = false }
 
             <div className="pt-4 border-t border-emerald-100 space-y-3 text-xs">
               <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1 shadow-2xs">
-                <span className="font-bold text-slate-500 uppercase text-[10px]">संताली उदाहरण शब्द:</span>
+                <span className="font-bold text-slate-500 uppercase text-[11px]">संताली उदाहरण शब्द:</span>
                 <p className="text-lg font-black text-slate-900">{selectedChar.exampleWord}</p>
                 <p className="text-xs font-semibold text-emerald-800">रोमन: {selectedChar.exampleWordRoman}</p>
               </div>
 
               <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1 shadow-2xs">
-                <span className="font-bold text-slate-500 uppercase text-[10px]">हिंदी अर्थ:</span>
+                <span className="font-bold text-slate-500 uppercase text-[11px]">हिंदी अर्थ:</span>
                 <p className="text-sm font-bold text-slate-800">{selectedChar.exampleMeaning}</p>
               </div>
 
@@ -620,14 +620,14 @@ export const LearnModule: React.FC<{ compact?: boolean }> = ({ compact = false }
                     <div className="flex items-center gap-1 ml-2">
                       <button
                         onClick={(e) => handleOpenEditQuiz(quizQuestions[currentQuizIndex], e)}
-                        className="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[10px] flex items-center gap-0.5"
+                        className="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px] flex items-center gap-0.5"
                         title="यह प्रश्न सुधारें"
                       >
                         <Edit2 className="w-3 h-3" /> सुधारें
                       </button>
                       <button
                         onClick={(e) => handleDeleteQuiz(quizQuestions[currentQuizIndex].id, e)}
-                        className="px-2 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-[10px] flex items-center gap-0.5"
+                        className="px-2 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-[11px] flex items-center gap-0.5"
                         title="यह प्रश्न हटाएं"
                       >
                         <Trash2 className="w-3 h-3" /> हटाएं

@@ -173,7 +173,7 @@ export const SantaliWildHoneyHarvesting: React.FC = () => {
                           <div className="text-xs text-amber-700 dark:text-amber-700 font-semibold font-mono">
                             {bee.nameHindi}
                           </div>
-                          <div className="text-[11px] text-slate-500 italic">
+                          <div className="text-[12px] text-slate-500 italic">
                             {bee.scientificName}
                           </div>
                         </div>

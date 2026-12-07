@@ -1507,7 +1507,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
                 >
                   <Search className="w-4 h-4 text-amber-500" />
                   <span>खोजें व बदलें (Find & Replace All)</span>
-                  <span className="hidden sm:inline text-[10px] font-mono opacity-75">Ctrl+H</span>
+                  <span className="hidden sm:inline text-[11px] font-mono opacity-75">Ctrl+H</span>
                 </button>
 
                 {hiddenCountForScope > 0 && (
@@ -1525,7 +1525,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-amber-900">
+              <div className="flex flex-wrap items-center gap-2 text-[12px] font-semibold text-amber-900">
                 {overrideCountForScope > 0 && (
                   <span className="px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-300 tabular-nums">
                     संपादित: {overrideCountForScope}
@@ -1549,7 +1549,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
             </div>
 
             {isLiveEditMode && (
-              <p className="text-[11px] text-amber-900/90 font-medium px-1">
+              <p className="text-[12px] text-amber-900/90 font-medium px-1">
                 <strong>पूर्ण नियंत्रण (Header → Sidebar → Section → Footer):</strong> किसी भी टेक्स्ट या फ़ोटो पर <strong>क्लिक</strong> करके एडिट करें · किसी भी बटन/मेनू लिंक के लिए <strong>Right-Click</strong> (या Alt+Click) करें · या ऊपर <strong>“शुरू से अंत तक सभी कंटेंट”</strong> खोलकर हर एक आइटम संपादित करें।
               </p>
             )}
@@ -1564,7 +1564,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
                     <ListChecks className="w-4 h-4 text-indigo-600" />
                     <span>शुरू से अंत तक सभी कंटेंट संपादक (Start → End: 1 भी न छूटे)</span>
                   </h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-[12px] text-slate-500 mt-0.5">
                     Header, Sidebar, वर्तमान सेक्शन ({activeTab}), Footer, टेबल, बटन, लिंक व तस्वीरें — कुल{' '}
                     <strong className="text-slate-800">{filteredInspectorItems.length}</strong> आइटम मिले।
                   </p>
@@ -1590,7 +1590,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
 
               {/* Region Filter Pills + Search */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
                   {[
                     { id: 'all', label: `सभी (${scannedAppItems.length})` },
                     { id: 'global_header', label: 'Header' },
@@ -1652,7 +1652,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
                       className="p-2.5 bg-white hover:bg-indigo-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                     >
                       <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
                           <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 tabular-nums">
                             #{idx + 1}
                           </span>
@@ -1678,7 +1678,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
                             />
                             <div className="min-w-0">
                               <p className="font-bold text-slate-800 truncate">{item.altText}</p>
-                              <p className="text-[11px] text-slate-500 truncate">{item.currentSrc}</p>
+                              <p className="text-[12px] text-slate-500 truncate">{item.currentSrc}</p>
                             </div>
                           </div>
                         ) : (
@@ -1813,7 +1813,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
 
               {/* Hidden items quick restore list */}
               {hiddenCountForScope > 0 && (
-                <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-[11px]">
+                <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-[12px]">
                   <span className="font-bold text-rose-800">हटाए गए आइटम बहाल करें:</span>
                   {Object.keys(hiddenBlocks)
                     .filter(
@@ -2068,7 +2068,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
                         }`}
                       >
                         <div className="min-w-0 flex-1 space-y-1">
-                          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-slate-500">
+                          <div className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold text-slate-500">
                             <span className="tabular-nums text-slate-700">#{idx + 1}</span>
                             <span>·</span>
                             <span>
@@ -2092,7 +2092,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
                           </p>
 
                           {replaceQuery !== findQuery && (
-                            <p className="text-[11px] text-emerald-800 bg-emerald-50/70 px-2 py-0.5 rounded line-clamp-1">
+                            <p className="text-[12px] text-emerald-800 bg-emerald-50/70 px-2 py-0.5 rounded line-clamp-1">
                               <strong>नया:</strong> {afterText}
                             </p>
                           )}
@@ -2190,7 +2190,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       {block.badge && (
-                        <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 mb-1">
+                        <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 mb-1">
                           {block.badge}
                         </span>
                       )}
@@ -2283,10 +2283,10 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
             <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
                     लाइव क्लिक-टू-एडिट ({clickedTarget.tagName})
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900">
                     {getRegionLabel(clickedTarget.region, activeTab)}
                   </span>
                 </div>
@@ -2322,7 +2322,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
                 className="w-full p-3.5 rounded-2xl border border-amber-300 bg-amber-50/30 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-sans"
               />
               {contentOverrides[clickedTarget.key] !== undefined && (
-                <p className="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                <p className="text-[12px] text-slate-500 bg-slate-50 p-2 rounded-xl border border-slate-200">
                   <strong>मूल पाठ:</strong> {clickedTarget.originalText}
                 </p>
               )}
@@ -2522,10 +2522,10 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
             <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-100 text-sky-900">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-100 text-sky-900">
                     क्लिक-टू-रिप्लेस इमेज
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900">
                     {getRegionLabel(clickedImage.region, activeTab)}
                   </span>
                 </div>

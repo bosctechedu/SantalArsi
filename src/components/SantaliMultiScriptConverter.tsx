@@ -168,7 +168,7 @@ export const SantaliMultiScriptConverter: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 bg-white/90 p-2 rounded-2xl border border-indigo-200 shrink-0">
-            <span className="text-[11px] text-amber-700 font-bold px-2">त्वरित परीक्षण:</span>
+            <span className="text-[12px] text-amber-700 font-bold px-2">त्वरित परीक्षण:</span>
             <button
               onClick={() =>
                 setSampleText(
@@ -219,7 +219,7 @@ export const SantaliMultiScriptConverter: React.FC = () => {
                 <span className="text-lg">🔤</span>
                 <div>
                   <h3 className="font-extrabold text-sm text-slate-900">ऑल चिकी (Ol Chiki)</h3>
-                  <span className="text-[10px] text-indigo-700 font-bold">ᱚᱞ ᱪᱤᱠᱤ ᱞᱤᱯᱤ</span>
+                  <span className="text-[11px] text-indigo-700 font-bold">ᱚᱞ ᱪᱤᱠᱤ ᱞᱤᱯᱤ</span>
                 </div>
               </div>
               <button
@@ -264,7 +264,7 @@ export const SantaliMultiScriptConverter: React.FC = () => {
                 <span className="text-lg">📖</span>
                 <div>
                   <h3 className="font-extrabold text-sm text-slate-900">देवनागरी संताली</h3>
-                  <span className="text-[10px] text-amber-700 font-bold">प्रामाणिक संताली देवनागरी</span>
+                  <span className="text-[11px] text-amber-700 font-bold">प्रामाणिक संताली देवनागरी</span>
                 </div>
               </div>
               <button
@@ -309,7 +309,7 @@ export const SantaliMultiScriptConverter: React.FC = () => {
                 <span className="text-lg">🌐</span>
                 <div>
                   <h3 className="font-extrabold text-sm text-slate-900">रोमन संताली (Roman)</h3>
-                  <span className="text-[10px] text-emerald-700 font-bold">Phonetic Latin Script</span>
+                  <span className="text-[11px] text-emerald-700 font-bold">Phonetic Latin Script</span>
                 </div>
               </div>
               <button
@@ -364,7 +364,7 @@ export const SantaliMultiScriptConverter: React.FC = () => {
               <span className="text-lg font-bold text-slate-900 group-hover:text-indigo-700">
                 {olChar}
               </span>
-              <span className="text-[10px] text-slate-500 font-mono mt-0.5">
+              <span className="text-[11px] text-slate-500 font-mono mt-0.5">
                 {mapping.dev} ({mapping.roman})
               </span>
             </button>

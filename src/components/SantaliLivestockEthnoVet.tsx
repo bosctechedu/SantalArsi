@@ -104,9 +104,9 @@ export const SantaliLivestockEthnoVet: React.FC = () => {
             >
               <span className="text-3xl">{topic.icon}</span>
               <div>
-                <span className="text-[10px] uppercase tracking-wider text-amber-700 font-bold">{topic.category}</span>
+                <span className="text-[11px] uppercase tracking-wider text-amber-700 font-bold">{topic.category}</span>
                 <h3 className="text-sm font-bold text-amber-950 mt-0.5">{topic.titleDev}</h3>
-                <p className="text-[11px] font-mono text-stone-600">{topic.titleRom}</p>
+                <p className="text-[12px] font-mono text-stone-600">{topic.titleRom}</p>
               </div>
             </button>
           ))}

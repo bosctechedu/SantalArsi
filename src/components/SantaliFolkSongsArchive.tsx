@@ -200,7 +200,7 @@ export const SantaliFolkSongsArchive: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${song.badgeColor}`}>
+                    <span className={`text-[12px] font-bold px-2 py-0.5 rounded-md border ${song.badgeColor}`}>
                       {song.genreLabel}
                     </span>
                     <button
@@ -226,7 +226,7 @@ export const SantaliFolkSongsArchive: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[12px]">
                   <span className="text-slate-600 truncate max-w-[170px]">वाद्य: {song.instrumentsUsed}</span>
                   <span className="text-purple-700 font-bold hover:underline">
                     बोल व भावार्थ →
@@ -263,11 +263,11 @@ export const SantaliFolkSongsArchive: React.FC = () => {
           {/* Quick Meta */}
           <div className="grid grid-cols-2 gap-3 bg-purple-50/50 p-3.5 rounded-2xl border border-purple-100 text-xs">
             <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase">मुख्य अवसर</p>
+              <p className="text-[12px] font-bold text-slate-500 uppercase">मुख्य अवसर</p>
               <p className="font-bold text-slate-800 mt-0.5 truncate">{selectedSong.seasonOrOccasion}</p>
             </div>
             <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase">संगत वाद्ययंत्र</p>
+              <p className="text-[12px] font-bold text-slate-500 uppercase">संगत वाद्ययंत्र</p>
               <p className="font-bold text-slate-800 mt-0.5 truncate">{selectedSong.instrumentsUsed}</p>
             </div>
           </div>
@@ -276,7 +276,7 @@ export const SantaliFolkSongsArchive: React.FC = () => {
           <div className="space-y-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
               <span>मूल संथाली बोल (देवनागरी लिपि)</span>
-              <span className="text-[10px] text-purple-700 font-bold">Santali Seren Lyrics</span>
+              <span className="text-[11px] text-purple-700 font-bold">Santali Seren Lyrics</span>
             </h4>
             <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 font-serif whitespace-pre-line text-sm font-bold text-slate-900 leading-relaxed shadow-2xs">
               {selectedSong.lyricsSantali}

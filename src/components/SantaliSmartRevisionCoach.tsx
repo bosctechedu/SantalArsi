@@ -266,25 +266,25 @@ export const SantaliSmartRevisionCoach: React.FC = () => {
         {/* 4 Metric KPI Strip (Tabular Numerals) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-100">
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-            <div className="text-[11px] font-bold text-slate-500">आज दोहराए गए शब्द</div>
+            <div className="text-[12px] font-bold text-slate-500">आज दोहराए गए शब्द</div>
             <div className="text-2xl font-black text-slate-900 tabular-nums mt-0.5">
               {reviewedToday} / {dailyGoal}
             </div>
           </div>
           <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
-            <div className="text-[11px] font-bold text-amber-800">पक्के याद (Mastered)</div>
+            <div className="text-[12px] font-bold text-amber-800">पक्के याद (Mastered)</div>
             <div className="text-2xl font-black text-amber-950 tabular-nums mt-0.5">
               {totalMastered}
             </div>
           </div>
           <div className="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200">
-            <div className="text-[11px] font-bold text-sky-800">कुल अभ्यास किए गए</div>
+            <div className="text-[12px] font-bold text-sky-800">कुल अभ्यास किए गए</div>
             <div className="text-2xl font-black text-sky-950 tabular-nums mt-0.5">
               {totalPracticed}
             </div>
           </div>
           <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-            <div className="text-[11px] font-bold text-emerald-800">अभी देय (Due Now)</div>
+            <div className="text-[12px] font-bold text-emerald-800">अभी देय (Due Now)</div>
             <div className="text-2xl font-black text-emerald-950 tabular-nums mt-0.5">
               {dueCount}
             </div>
@@ -394,13 +394,13 @@ export const SantaliSmartRevisionCoach: React.FC = () => {
                 <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="p-3 rounded-xl bg-white border border-amber-100">
-                      <div className="text-[11px] font-bold text-slate-500">हिन्दी अर्थ</div>
+                      <div className="text-[12px] font-bold text-slate-500">हिन्दी अर्थ</div>
                       <div className="text-base font-black text-slate-900 mt-0.5">
                         {currentWord.meaningHindi}
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-white border border-amber-100">
-                      <div className="text-[11px] font-bold text-slate-500">English Meaning</div>
+                      <div className="text-[12px] font-bold text-slate-500">English Meaning</div>
                       <div className="text-base font-bold text-slate-800 mt-0.5">
                         {currentWord.meaningEnglish}
                       </div>
@@ -409,7 +409,7 @@ export const SantaliSmartRevisionCoach: React.FC = () => {
                   {currentWord.exampleSantali && (
                     <div className="p-3.5 rounded-xl bg-white border border-amber-100 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold text-amber-800">वाक्य प्रयोग (Example)</span>
+                        <span className="text-[12px] font-bold text-amber-800">वाक्य प्रयोग (Example)</span>
                         <button
                           type="button"
                           onClick={() =>
@@ -443,7 +443,7 @@ export const SantaliSmartRevisionCoach: React.FC = () => {
                     className="py-3 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 text-xs font-bold flex flex-col items-center gap-0.5 cursor-pointer"
                   >
                     <span>भूल गया (Again)</span>
-                    <span className="text-[10px] font-medium text-rose-700">15 मिनट में फिर</span>
+                    <span className="text-[11px] font-medium text-rose-700">15 मिनट में फिर</span>
                   </button>
                   <button
                     type="button"
@@ -451,7 +451,7 @@ export const SantaliSmartRevisionCoach: React.FC = () => {
                     className="py-3 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold flex flex-col items-center gap-0.5 cursor-pointer"
                   >
                     <span>थोड़ा याद है (Hard)</span>
-                    <span className="text-[10px] font-medium text-amber-800">1–2 दिन बाद</span>
+                    <span className="text-[11px] font-medium text-amber-800">1–2 दिन बाद</span>
                   </button>
                   <button
                     type="button"
@@ -459,7 +459,7 @@ export const SantaliSmartRevisionCoach: React.FC = () => {
                     className="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex flex-col items-center gap-0.5 cursor-pointer"
                   >
                     <span>पक्का याद है (Easy)</span>
-                    <span className="text-[10px] font-medium text-emerald-100">3–7 दिन बाद</span>
+                    <span className="text-[11px] font-medium text-emerald-100">3–7 दिन बाद</span>
                   </button>
                 </div>
               </div>

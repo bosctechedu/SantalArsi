@@ -256,7 +256,7 @@ export const SantaliTwoPlayerQuizBattle: React.FC = () => {
                 <div className="text-2xl font-black font-mono tabular-nums text-sky-700 mt-0.5">{p1Score}</div>
               </div>
               <div className="bg-white border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-center">
-                <div className="text-[11px] font-semibold text-slate-500">
+                <div className="text-[12px] font-semibold text-slate-500">
                   राउंड {roundIdx + 1} / {questions.length}
                 </div>
                 <div className="text-lg font-black font-mono tabular-nums text-slate-900 flex items-center justify-center gap-1 mt-0.5">

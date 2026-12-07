@@ -97,7 +97,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 A temporary display issue occurred. Your saved dictionary words and data are safe.
               </p>
               {this.state.error?.message && (
-                <p className="mt-2 text-[11px] font-mono bg-rose-50 p-2 rounded-xl text-rose-700 border border-rose-200 truncate">
+                <p className="mt-2 text-[12px] font-mono bg-rose-50 p-2 rounded-xl text-rose-700 border border-rose-200 truncate">
                   {this.state.error.message}
                 </p>
               )}

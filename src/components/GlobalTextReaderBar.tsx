@@ -700,7 +700,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
           <button
             key={sc.id}
             onClick={() => setFontScale(sc.id)}
-            className={`px-1.5 py-1 rounded-lg text-[11px] font-black transition-colors cursor-pointer ${
+            className={`px-1.5 py-1 rounded-lg text-[12px] font-black transition-colors cursor-pointer ${
               fontScale === sc.id
                 ? 'bg-slate-900 text-white'
                 : 'text-slate-700 hover:bg-slate-100'
@@ -721,7 +721,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
         <span>
           {activeProfile.gender === 'female' ? '👩' : '👨'} {activeProfile.name.split(' ')[0]}
         </span>
-        <span className="text-[10px] bg-sky-100 text-sky-900 px-1.5 py-0.5 rounded font-bold">
+        <span className="text-[11px] bg-sky-100 text-sky-900 px-1.5 py-0.5 rounded font-bold">
           10 Voices
         </span>
       </button>
@@ -750,7 +750,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
             onChange={(e) => handleChangeReadingLang(e.target.value as ReadingLanguageMode)}
             aria-label="Reader Language (Hindi, English, Santali Roman)"
             title="वाचन भाषा चुनें: सभी 3 भाषाएँ, हिन्दी, English या Santali Roman"
-            className="text-[11px] font-bold text-amber-950 bg-transparent focus:outline-none cursor-pointer"
+            className="text-[12px] font-bold text-amber-950 bg-transparent focus:outline-none cursor-pointer"
           >
             {READING_LANG_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -783,7 +783,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
             {speech.isPaused ? (
               <button
                 onClick={resumeSpeaking}
-                className="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                className="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[12px] font-bold flex items-center gap-1 cursor-pointer"
               >
                 <Play className="w-3 h-3 fill-white" />
                 <span>जारी</span>
@@ -791,7 +791,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
             ) : (
               <button
                 onClick={pauseSpeaking}
-                className="px-2 py-0.5 rounded-lg bg-amber-600 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                className="px-2 py-0.5 rounded-lg bg-amber-600 text-white text-[12px] font-bold flex items-center gap-1 cursor-pointer"
               >
                 <Pause className="w-3 h-3 fill-white" />
                 <span>रोकें</span>
@@ -799,7 +799,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
             )}
             <button
               onClick={stopSpeaking}
-              className="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+              className="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[12px] font-bold flex items-center gap-1 cursor-pointer"
             >
               <Square className="w-2.5 h-2.5 fill-white" />
               <span>बंद</span>
@@ -817,7 +817,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
                 <Mic className="w-4 h-4 text-amber-600" />
                 <span>शीर्ष 10 आवाज़ मॉडल (3-Language TTS)</span>
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[12px] text-slate-500">
                 हिन्दी · English · Santali Roman तीनों भाषाओं में स्पष्ट वाचन
               </p>
             </div>
@@ -832,10 +832,10 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
 
           {/* 3-Language Filter Bar inside Voice Drawer */}
           <div className="space-y-1 shrink-0">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide block">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide block">
               पाठ वाचन भाषा मोड (Text Read Language):
             </span>
-            <div className="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
+            <div className="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl text-[12px] font-bold">
               {READING_LANG_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
@@ -889,7 +889,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span
-                        className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${
+                        className={`text-[11px] font-bold px-1.5 py-0.5 rounded-md ${
                           model.gender === 'female'
                             ? 'bg-rose-100 text-rose-800'
                             : 'bg-sky-100 text-sky-900'
@@ -901,7 +901,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
                         {model.labelHi}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-600 mt-0.5 truncate">
+                    <p className="text-[12px] text-slate-600 mt-0.5 truncate">
                       {model.role} · पिच {model.pitch} · गति {model.rate}x
                     </p>
                   </div>
@@ -913,7 +913,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
                         e.stopPropagation();
                         handleTestVoiceModel(model);
                       }}
-                      className="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-[12px] font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <Volume2 className="w-3.5 h-3.5 text-amber-700" />
                       <span>3 भाषा टेस्ट</span>
@@ -929,13 +929,13 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
             })}
           </div>
 
-          <div className="pt-2 border-t border-slate-100 space-y-2 shrink-0 text-[11px]">
+          <div className="pt-2 border-t border-slate-100 space-y-2 shrink-0 text-[12px]">
             <div className="font-bold text-emerald-900 flex items-center justify-between gap-2">
               <span>शुद्ध त्रि-भाषी वॉइस जोड़ी ({systemVoices.length} उपलब्ध):</span>
               <button
                 type="button"
                 onClick={() => handleTestVoiceModel(activeProfile.gender === 'female' ? activeProfile : TOP_10_VOICE_MODELS[0])}
-                className="px-2 py-0.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold cursor-pointer"
+                className="px-2 py-0.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold cursor-pointer"
               >
                 3-भाषा टेस्ट
               </button>
@@ -943,7 +943,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
             {systemVoices.length > 0 ? (
               <div className="space-y-1.5">
                 <label className="block">
-                  <span className="text-[10px] font-bold text-slate-600 block mb-0.5">
+                  <span className="text-[11px] font-bold text-slate-600 block mb-0.5">
                     हिन्दी + संताली आवाज़:
                   </span>
                   <select
@@ -952,7 +952,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
                       setPreferredHiVoice(e.target.value);
                       setPreferredHindiSantaliVoiceName(e.target.value);
                     }}
-                    className="w-full px-2 py-1.5 rounded-xl border border-emerald-300 bg-white text-slate-900 text-[11px] font-semibold cursor-pointer"
+                    className="w-full px-2 py-1.5 rounded-xl border border-emerald-300 bg-white text-slate-900 text-[12px] font-semibold cursor-pointer"
                   >
                     <option value="">
                       ऑटो सर्वश्रेष्ठ ({resolvedVoices.hindiSantaliVoice?.name || 'System Hindi Voice'})
@@ -966,7 +966,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
                 </label>
 
                 <label className="block">
-                  <span className="text-[10px] font-bold text-slate-600 block mb-0.5">
+                  <span className="text-[11px] font-bold text-slate-600 block mb-0.5">
                     English आवाज़:
                   </span>
                   <select
@@ -975,7 +975,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
                       setPreferredEnVoice(e.target.value);
                       setPreferredEnglishVoiceName(e.target.value);
                     }}
-                    className="w-full px-2 py-1.5 rounded-xl border border-emerald-300 bg-white text-slate-900 text-[11px] font-semibold cursor-pointer"
+                    className="w-full px-2 py-1.5 rounded-xl border border-emerald-300 bg-white text-slate-900 text-[12px] font-semibold cursor-pointer"
                   >
                     <option value="">
                       ऑटो सर्वश्रेष्ठ ({resolvedVoices.englishVoice?.name || 'System English Voice'})
@@ -989,7 +989,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
                 </label>
               </div>
             ) : (
-              <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <p className="text-[12px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
                 ब्राउज़र से TTS आवाज़ें लोड हो रही हैं — यदि कोई आवाज़ न दिखे तो अपने ब्राउज़र/OS की Text-to-Speech सेटिंग सक्रिय करें।
               </p>
             )}
@@ -1019,7 +1019,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
           <div className="flex items-center gap-2">
             <button
               onClick={() => setShowVoiceDrawer(true)}
-              className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-[11px] font-bold cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-[12px] font-bold cursor-pointer"
             >
               10 Voices / सिस्टम आवाज़ जांचें
             </button>
@@ -1034,7 +1034,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
           <span>पेज के किसी भी कार्ड, शीर्षक या पैराग्राफ पर क्लिक करें — वह तुरंत पढ़ा जाएगा!</span>
           <button
             onClick={() => setTapToReadMode(false)}
-            className="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] cursor-pointer"
+            className="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[11px] cursor-pointer"
           >
             बंद करें
           </button>
@@ -1044,7 +1044,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
       {/* Live Spoken Words Toast Card (Shows active spoken text, < Prev / Next >, Progress, & Language Switch) */}
       {(speech.isSpeaking || speech.isPaused) && (
         <div className="fixed right-3 sm:right-6 top-28 z-40 w-[calc(100vw-1.5rem)] sm:w-[410px] bg-white/98 backdrop-blur-md text-slate-900 rounded-2xl border-2 border-amber-500 shadow-2xl p-3 space-y-2">
-          <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-amber-900">
+          <div className="flex items-center justify-between gap-2 text-[12px] font-bold text-amber-900">
             <span className="flex items-center gap-1.5 truncate">
               <Volume2 className={`w-4 h-4 text-amber-600 shrink-0 ${!speech.isPaused ? 'animate-pulse' : ''}`} />
               <span className="truncate">{speech.isPaused ? 'वाचन रुका हुआ' : readingModeLabel}</span>
@@ -1062,7 +1062,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
             />
           </div>
 
-          <div className="flex items-center justify-between text-[10px] text-slate-600 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200 gap-2">
+          <div className="flex items-center justify-between text-[11px] text-slate-600 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200 gap-2">
             <span className="flex items-center gap-1 font-semibold truncate" title={speech.activeSystemVoiceName || activeProfile.labelHi}>
               <UserCheck className="w-3 h-3 text-emerald-600 shrink-0" />
               <span className="truncate">
@@ -1094,7 +1094,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
                     });
                   }
                 }}
-                className="bg-white border border-slate-300 rounded px-1 py-0.5 text-[10px] font-mono text-slate-900 cursor-pointer"
+                className="bg-white border border-slate-300 rounded px-1 py-0.5 text-[11px] font-mono text-slate-900 cursor-pointer"
               >
                 <option value={0.75}>0.75x</option>
                 <option value={0.85}>0.85x</option>
@@ -1116,7 +1116,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
               <button
                 onClick={prevSpeechChunk}
                 disabled={speech.chunkIndex <= 0}
-                className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 text-[11px] font-bold flex items-center gap-0.5 cursor-pointer"
+                className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 text-[12px] font-bold flex items-center gap-0.5 cursor-pointer"
                 title="पिछला वाक्य"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
@@ -1125,7 +1125,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
               <button
                 onClick={nextSpeechChunk}
                 disabled={speech.chunkIndex >= Math.max(0, speech.totalChunks - 1)}
-                className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 text-[11px] font-bold flex items-center gap-0.5 cursor-pointer"
+                className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 text-[12px] font-bold flex items-center gap-0.5 cursor-pointer"
                 title="अगला वाक्य"
               >
                 <span>अगला</span>
@@ -1137,7 +1137,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
               {speech.isPaused ? (
                 <button
                   onClick={resumeSpeaking}
-                  className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[12px] font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Play className="w-3 h-3 fill-white" />
                   <span>जारी</span>
@@ -1145,7 +1145,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
               ) : (
                 <button
                   onClick={pauseSpeaking}
-                  className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[12px] font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Pause className="w-3 h-3 fill-white" />
                   <span>रोकें</span>
@@ -1153,7 +1153,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
               )}
               <button
                 onClick={stopSpeaking}
-                className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[12px] font-bold flex items-center gap-1 cursor-pointer"
               >
                 <Square className="w-2.5 h-2.5 fill-white" />
                 <span>बंद</span>
@@ -1162,7 +1162,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
           </div>
 
           {/* Quick 1-click switch between All 3 / Hindi / English / Santali Roman */}
-          <div className="flex items-center gap-1 text-[10px] font-bold">
+          <div className="flex items-center gap-1 text-[11px] font-bold">
             {READING_LANG_OPTIONS.map((opt) => (
               <button
                 key={opt.id}

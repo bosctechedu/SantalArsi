@@ -124,7 +124,7 @@ export const SantaliMuhuratAlmanac: React.FC = () => {
                   }`}
                 >
                   <div className="text-xs font-bold">{act.nameDev}</div>
-                  <div className={`text-[10px] mt-0.5 ${selectedActivity.id === act.id ? 'text-stone-900' : 'text-stone-600'}`}>
+                  <div className={`text-[11px] mt-0.5 ${selectedActivity.id === act.id ? 'text-stone-900' : 'text-stone-600'}`}>
                     {act.hindi}
                   </div>
                 </button>

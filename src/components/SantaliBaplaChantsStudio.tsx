@@ -234,7 +234,7 @@ export const SantaliBaplaChantsStudio: React.FC = () => {
 
           <div className="p-4 rounded-2xl bg-white/90 border border-rose-200 shrink-0 text-xs space-y-1 sm:w-60">
             <span className="font-bold text-rose-700 block">७ पारंपरिक विवाह रूप:</span>
-            <span className="text-[11px] text-slate-600 leading-snug block">
+            <span className="text-[12px] text-slate-600 leading-snug block">
               गोलाईत बापला, सांगा बापला, दुआर इटुत, राजा-राजी बापला व किरिंग बापला।
             </span>
           </div>
@@ -264,13 +264,13 @@ export const SantaliBaplaChantsStudio: React.FC = () => {
                     : 'bg-white hover:bg-slate-50 border-slate-200'
                 }`}
               >
-                <span className="text-[10px] font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+                <span className="text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
                   {ritual.tag.split('•')[0]}
                 </span>
                 <h3 className="font-extrabold text-sm text-slate-900 mt-1.5">
                   {ritual.titleDev}
                 </h3>
-                <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                <p className="text-[12px] text-slate-500 line-clamp-1 mt-0.5">
                   {ritual.stageNameHindi}
                 </p>
               </button>

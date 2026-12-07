@@ -177,7 +177,7 @@ export const SantaliMicroJournal: React.FC = () => {
                   >
                     <div className="text-lg">{m.icon}</div>
                     <div className="text-xs font-bold text-slate-900 mt-1">{m.santali}</div>
-                    <div className="text-[10px] text-slate-500">{m.hindi}</div>
+                    <div className="text-[11px] text-slate-500">{m.hindi}</div>
                   </button>
                 );
               })}

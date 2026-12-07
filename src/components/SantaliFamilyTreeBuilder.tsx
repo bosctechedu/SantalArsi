@@ -457,13 +457,13 @@ export const SantaliFamilyTreeBuilder: React.FC = () => {
                             type="text"
                             value={m.santaliRelation}
                             onChange={(e) => handleUpdateMember(m.id, 'santaliRelation', e.target.value)}
-                            className="w-1/2 bg-white border border-slate-200 rounded px-1.5 py-0.5 text-[11px] font-semibold text-slate-800"
+                            className="w-1/2 bg-white border border-slate-200 rounded px-1.5 py-0.5 text-[12px] font-semibold text-slate-800"
                           />
                           <input
                             type="text"
                             value={m.hindiRelation}
                             onChange={(e) => handleUpdateMember(m.id, 'hindiRelation', e.target.value)}
-                            className="w-1/2 bg-white border border-slate-200 rounded px-1.5 py-0.5 text-[11px] text-slate-600"
+                            className="w-1/2 bg-white border border-slate-200 rounded px-1.5 py-0.5 text-[12px] text-slate-600"
                           />
                         </div>
                       </div>

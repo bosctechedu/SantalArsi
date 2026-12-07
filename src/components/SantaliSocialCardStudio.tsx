@@ -512,7 +512,7 @@ export const SantaliSocialCardStudio: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5" />
               100+ Quotes &amp; Designs Studio
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[11px] font-bold text-emerald-700">
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[12px] font-bold text-emerald-700">
               {quotes.length} संताली सुविचार · 12 रंग शैलियां
             </span>
           </div>
@@ -587,7 +587,7 @@ export const SantaliSocialCardStudio: React.FC = () => {
                   <MessageCircle className="w-4 h-4 text-amber-700" />
                   सूक्ति या विचार चुनें ({filteredQuotes.length}/{quotes.length})
                 </h3>
-                <span className="text-[10px] text-amber-800 font-bold bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                <span className="text-[11px] text-amber-800 font-bold bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
                   १०५+ संकलित
                 </span>
               </div>
@@ -654,20 +654,20 @@ export const SantaliSocialCardStudio: React.FC = () => {
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
                           {q.categoryLabel}
                         </span>
-                        <span className="text-[10px] text-amber-800 font-semibold">
+                        <span className="text-[11px] text-amber-800 font-semibold">
                           {q.authorOrSource}
                         </span>
                       </div>
                       <p className="font-serif font-black text-slate-900 text-sm leading-snug">
                         {q.santaliDevanagari}
                       </p>
-                      <p className="text-amber-800 font-mono text-[11px] mt-0.5">
+                      <p className="text-amber-800 font-mono text-[12px] mt-0.5">
                         {q.santaliRoman}
                       </p>
-                      <p className="text-slate-500 text-[11px] mt-1 line-clamp-1">
+                      <p className="text-slate-500 text-[12px] mt-1 line-clamp-1">
                         {q.hindiMeaning}
                       </p>
                     </div>
@@ -743,7 +743,7 @@ export const SantaliSocialCardStudio: React.FC = () => {
                 <Palette className="w-4 h-4 text-amber-700" />
                 डिज़ाइन व विज़ुअल कस्टमाइज़ेशन
               </h3>
-              <span className="text-[10px] text-slate-400 font-bold">12 थीम्स · 8 बॉर्डर्स</span>
+              <span className="text-[11px] text-slate-400 font-bold">12 थीम्स · 8 बॉर्डर्स</span>
             </div>
 
             {/* 12 Color Themes */}
@@ -756,7 +756,7 @@ export const SantaliSocialCardStudio: React.FC = () => {
                   <button
                     key={th.id}
                     onClick={() => setTheme(th.id)}
-                    className={`p-2 rounded-xl font-bold text-[11px] transition-all cursor-pointer flex flex-col items-center justify-center text-center ${th.previewBg} ${
+                    className={`p-2 rounded-xl font-bold text-[12px] transition-all cursor-pointer flex flex-col items-center justify-center text-center ${th.previewBg} ${
                       theme === th.id
                         ? 'ring-3 ring-amber-500 scale-102 shadow-xs'
                         : 'opacity-85 hover:opacity-100'
@@ -765,7 +765,7 @@ export const SantaliSocialCardStudio: React.FC = () => {
                     <span className="font-bold" style={{ color: th.textColor }}>
                       {th.label}
                     </span>
-                    <span className="text-[9px] opacity-75" style={{ color: th.textColor }}>
+                    <span className="text-[10.5px] opacity-75" style={{ color: th.textColor }}>
                       {th.subLabel}
                     </span>
                   </button>
@@ -789,7 +789,7 @@ export const SantaliSocialCardStudio: React.FC = () => {
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
-                    <p className="font-bold text-[11px] leading-tight">{br.label}</p>
+                    <p className="font-bold text-[12px] leading-tight">{br.label}</p>
                   </button>
                 ))}
               </div>
@@ -838,8 +838,8 @@ export const SantaliSocialCardStudio: React.FC = () => {
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
-                    <p className="font-bold text-[11px]">{ar.label}</p>
-                    <p className="text-[10px] text-slate-400">{ar.sub}</p>
+                    <p className="font-bold text-[12px]">{ar.label}</p>
+                    <p className="text-[11px] text-slate-400">{ar.sub}</p>
                   </button>
                 ))}
               </div>
@@ -863,7 +863,7 @@ export const SantaliSocialCardStudio: React.FC = () => {
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
-                    <p className="font-bold text-[11px]">{f.label}</p>
+                    <p className="font-bold text-[12px]">{f.label}</p>
                   </button>
                 ))}
               </div>

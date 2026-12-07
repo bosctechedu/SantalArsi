@@ -99,9 +99,9 @@ export const SantaliTasarSericulture: React.FC = () => {
             >
               <span className="text-3xl">{st.icon}</span>
               <div>
-                <span className="text-[10px] uppercase font-bold text-amber-700">चरण {st.stageNumber}</span>
+                <span className="text-[11px] uppercase font-bold text-amber-700">चरण {st.stageNumber}</span>
                 <h3 className="text-sm font-bold text-amber-950">{st.titleDev}</h3>
-                <p className="text-[11px] font-mono text-stone-600">{st.titleRom}</p>
+                <p className="text-[12px] font-mono text-stone-600">{st.titleRom}</p>
               </div>
             </button>
           ))}

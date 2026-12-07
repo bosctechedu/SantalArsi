@@ -911,11 +911,11 @@ export const SantaliLunarCalendarClock: React.FC = () => {
 
           <div>
             <p className="font-bold text-amber-800 text-sm">{moonData.phaseNameDev}</p>
-            <p className="text-[11px] font-mono text-slate-600">
+            <p className="text-[12px] font-mono text-slate-600">
               {moonData.phaseNameRoman} · प्रदीप्ति <span className="tabular-nums font-bold text-slate-800">{moonData.phasePercent}%</span> · दिन {moonData.lunarDayNum}/29.5
             </p>
           </div>
-          <p className="text-[11px] text-slate-600 leading-snug">{moonData.description}</p>
+          <p className="text-[12px] text-slate-600 leading-snug">{moonData.description}</p>
         </div>
       </header>
 
@@ -1100,7 +1100,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
               >
                 <span className="whitespace-nowrap">{fest.nameDev}</span>
                 <span
-                  className={`font-mono tabular-nums text-[11px] ${
+                  className={`font-mono tabular-nums text-[12px] ${
                     isSel ? 'text-amber-300' : 'text-slate-500'
                   }`}
                 >
@@ -1130,19 +1130,19 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                 </span>
                 <span aria-hidden="true">·</span>
                 {activeDetails.source === 'user' ? (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold text-[11px]">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold text-[12px]">
                     <User className="w-3 h-3" />
                     {isLoggedIn && currentUser
                       ? `${currentUser.displayName} की निजी तिथि`
                       : 'निजी ब्राउज़र तिथि'}
                   </span>
                 ) : activeDetails.source === 'admin' ? (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[12px]">
                     <ShieldCheck className="w-3 h-3" />
                     एडमिन आधिकारिक तिथि
                   </span>
                 ) : (
-                  <span className="text-slate-600 font-semibold text-[11px]">
+                  <span className="text-slate-600 font-semibold text-[12px]">
                     चंद्र अनुमानित तिथि
                   </span>
                 )}
@@ -1182,7 +1182,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                   <span className="block text-2xl sm:text-5xl font-black text-amber-700 font-mono tabular-nums">
                     {activeDetails.days}
                   </span>
-                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold">
+                  <span className="text-[12px] sm:text-xs text-slate-600 font-semibold">
                     दिन (Days)
                   </span>
                 </div>
@@ -1190,7 +1190,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                   <span className="block text-2xl sm:text-5xl font-black text-amber-700 font-mono tabular-nums">
                     {String(activeDetails.hours).padStart(2, '0')}
                   </span>
-                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold">
+                  <span className="text-[12px] sm:text-xs text-slate-600 font-semibold">
                     घंटे (Hours)
                   </span>
                 </div>
@@ -1198,7 +1198,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                   <span className="block text-2xl sm:text-5xl font-black text-amber-700 font-mono tabular-nums">
                     {String(activeDetails.minutes).padStart(2, '0')}
                   </span>
-                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold">
+                  <span className="text-[12px] sm:text-xs text-slate-600 font-semibold">
                     मिनट (Mins)
                   </span>
                 </div>
@@ -1206,7 +1206,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                   <span className="block text-2xl sm:text-5xl font-black text-emerald-700 font-mono tabular-nums">
                     {String(activeDetails.seconds).padStart(2, '0')}
                   </span>
-                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold">
+                  <span className="text-[12px] sm:text-xs text-slate-600 font-semibold">
                     सेकंड (Secs)
                   </span>
                 </div>
@@ -1264,7 +1264,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                 {currentOverride && !selectedFestival.isCustomEvent && (
                   <button
                     onClick={handleResetDateOverride}
-                    className="text-[11px] font-bold text-rose-700 hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-[12px] font-bold text-rose-700 hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" /> रीसेट
                   </button>
@@ -1304,7 +1304,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
 
                 {/* Quick Test Presets for Instant Real-Time Check */}
                 <div className="space-y-1 pt-1">
-                  <span className="text-[11px] font-semibold text-slate-500 block">त्वरित तिथि प्रीसेट:</span>
+                  <span className="text-[12px] font-semibold text-slate-500 block">त्वरित तिथि प्रीसेट:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       { label: 'कल (Tomorrow)', offsetDays: 1 },
@@ -1318,7 +1318,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                           const target = new Date(Date.now() + preset.offsetDays * 86400000);
                           handleDateEntryChange(formatDateInputValue(target));
                         }}
-                        className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-amber-50 hover:border-amber-300 text-slate-700 font-semibold text-[11px] cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-amber-50 hover:border-amber-300 text-slate-700 font-semibold text-[12px] cursor-pointer"
                       >
                         {preset.label}
                       </button>
@@ -1330,7 +1330,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                 <div className="pt-2 space-y-2">
                   {isAdmin ? (
                     <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-300 space-y-2">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-amber-950">
+                      <div className="flex items-center justify-between text-[12px] font-bold text-amber-950">
                         <span className="flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
                           एडमिन वैश्विक नियंत्रण:
@@ -1348,13 +1348,13 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                       <button
                         type="button"
                         onClick={handlePublishAsOfficialAdminDate}
-                        className="w-full py-2 px-3 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-bold text-[11px] cursor-pointer"
+                        className="w-full py-2 px-3 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-bold text-[12px] cursor-pointer"
                       >
                         🛡️ इसे सभी के लिए आधिकारिक तिथि घोषित करें
                       </button>
                     </div>
                   ) : (
-                    <div className="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-[11px] text-sky-900 leading-snug">
+                    <div className="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-[12px] text-sky-900 leading-snug">
                       {isLoggedIn && currentUser ? (
                         <span>
                           👤 <strong>{currentUser.email}</strong>: आपके बदलाव केवल आपकी अपनी प्रोफ़ाइल में सेव हो रहे हैं।
@@ -1371,13 +1371,13 @@ export const SantaliLunarCalendarClock: React.FC = () => {
             </div>
 
             <div className="p-3 rounded-xl bg-white border border-slate-200 space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700">
+              <div className="flex items-center justify-between text-[12px] font-semibold text-slate-700">
                 <span className="flex items-center gap-1">
                   <Share2 className="w-3.5 h-3.5 text-emerald-700" />
                   शुभकामना संदेश पूर्वावलोकन
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600 line-clamp-3 leading-relaxed">
+              <p className="text-[12px] text-slate-600 line-clamp-3 leading-relaxed">
                 {shareMessageText}
               </p>
             </div>
@@ -1404,7 +1404,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                 >
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-slate-900 truncate">{fest.nameDev}</div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">
+                    <div className="text-[12px] text-slate-500 mt-0.5">
                       {targetDate.toLocaleDateString('hi-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                       {isCustom && ' · कस्टम'}
                     </div>
@@ -1414,7 +1414,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                       {isTodaySameDay ? 'आज!' : `${days} दिन`}
                     </div>
                     {!isTodaySameDay && (
-                      <div className="text-[10px] text-slate-500">{hours} घं. शेष</div>
+                      <div className="text-[11px] text-slate-500">{hours} घं. शेष</div>
                     )}
                   </div>
                 </button>
@@ -1438,7 +1438,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                 {selectedFestival.offerings.map((off, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 font-semibold text-[11px]"
+                    className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 font-semibold text-[12px]"
                   >
                     {off}
                   </span>
@@ -1456,7 +1456,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
               </h4>
               <button
                 onClick={handleSpeakFestival}
-                className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[12px] cursor-pointer"
               >
                 सुनें ▶
               </button>
@@ -1465,7 +1465,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
               <p className="text-sm font-bold text-slate-900 leading-relaxed">
                 "{selectedFestival.traditionalSeren.dev}"
               </p>
-              <p className="text-sky-800 font-mono text-[11px]">
+              <p className="text-sky-800 font-mono text-[12px]">
                 ({selectedFestival.traditionalSeren.roman})
               </p>
               <p className="text-slate-600 text-xs pt-1.5 border-t border-slate-100">
@@ -1481,7 +1481,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                 <ListChecks className="w-4 h-4 text-emerald-700 shrink-0" />
                 <span>पर्व तैयारी चेकलिस्ट</span>
               </h4>
-              <span className="font-mono tabular-nums text-[11px] font-bold text-emerald-800">
+              <span className="font-mono tabular-nums text-[12px] font-bold text-emerald-800">
                 {completedPrepCount}/{currentPrepTasks.length} पूर्ण
               </span>
             </div>
@@ -1545,7 +1545,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                 month: 'long',
                 year: 'numeric'
               })}
-              <span className="block text-[10px] text-amber-800 font-semibold">
+              <span className="block text-[11px] text-amber-800 font-semibold">
                 {SANTALI_LUNAR_MONTHS[(calendarMonthDate.getMonth() + 10) % 12]?.nameSantaliDev}
               </span>
             </div>
@@ -1578,7 +1578,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* 7-Column Calendar Grid */}
           <div className="lg:col-span-8 space-y-2">
-            <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-slate-600 pb-1">
+            <div className="grid grid-cols-7 gap-1.5 text-center text-[12px] font-bold text-slate-600 pb-1">
               {['रवि (सिंग)', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'].map((wd) => (
                 <div key={wd} className="py-1 rounded-lg bg-slate-50 border border-slate-100">
                   {wd}
@@ -1624,11 +1624,11 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                     </div>
 
                     <div className="space-y-0.5 w-full">
-                      <div className="text-[9px] font-semibold text-slate-500 truncate">
+                      <div className="text-[10.5px] font-semibold text-slate-500 truncate">
                         {cell.moon.shortTithi}
                       </div>
                       {dayEvents.length > 0 && (
-                        <div className="px-1 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-bold truncate">
+                        <div className="px-1 py-0.5 rounded bg-emerald-600 text-white text-[10.5px] font-bold truncate">
                           {dayEvents[0].fest.nameDev.split('(')[0].trim()}
                         </div>
                       )}
@@ -1643,7 +1643,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
           <div className="lg:col-span-4 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 text-xs">
             <div className="space-y-1 border-b border-slate-200 pb-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-sky-800 uppercase tracking-wider">
+                <span className="text-[12px] font-bold text-sky-800 uppercase tracking-wider">
                   चयनित तिथि विवरण
                 </span>
                 <span className="text-lg leading-none">{selectedDayDetails.moon.icon}</span>
@@ -1666,7 +1666,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                 इस तिथि के महापर्व / निजी आयोजन ({selectedDayDetails.events.length}):
               </div>
               {selectedDayDetails.events.length === 0 ? (
-                <p className="text-[11px] text-slate-500 bg-white p-3 rounded-xl border border-slate-200">
+                <p className="text-[12px] text-slate-500 bg-white p-3 rounded-xl border border-slate-200">
                   इस दिन कोई निर्धारित महापर्व नहीं है। आप नीचे 1-क्लिक में इस तारीख़ पर अपना कस्टम पर्व या पारिवारिक रिमाइंडर जोड़ सकते हैं।
                 </p>
               ) : (
@@ -1679,7 +1679,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                       className="w-full p-2.5 rounded-xl bg-white hover:bg-amber-50 border border-amber-200 text-left cursor-pointer transition-colors"
                     >
                       <div className="font-bold text-slate-900">{fest.nameDev}</div>
-                      <div className="text-[10px] text-slate-500 mt-0.5 flex items-center justify-between">
+                      <div className="text-[11px] text-slate-500 mt-0.5 flex items-center justify-between">
                         <span>{fest.sacredDeity}</span>
                         <span className="font-bold text-amber-800">
                           {source === 'user' ? 'निजी तिथि' : source === 'admin' ? 'आधिकारिक' : 'अनुमानित'} →
@@ -1736,7 +1736,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
         {/* Selected Month Detail Banner */}
         <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/70 border border-amber-200 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div>
-            <div className="text-[11px] font-semibold text-amber-800">{selectedMonth.gregorianMonths} · {selectedMonth.nameRoman}</div>
+            <div className="text-[12px] font-semibold text-amber-800">{selectedMonth.gregorianMonths} · {selectedMonth.nameRoman}</div>
             <div className="text-base font-bold text-slate-900 mt-0.5">{selectedMonth.nameSantaliDev}</div>
             <div className="text-amber-900 font-bold mt-0.5">{selectedMonth.festivalDev}</div>
           </div>
@@ -1766,7 +1766,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                     : 'bg-slate-50/70 border-slate-200 hover:bg-white hover:border-slate-300'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                <div className="flex items-center justify-between gap-2 text-[12px] text-slate-500">
                   <span className="font-semibold text-slate-700">
                     माह {index + 1} · {mon.gregorianMonths}
                   </span>
@@ -1778,7 +1778,7 @@ export const SantaliLunarCalendarClock: React.FC = () => {
                   <p className="text-amber-800 font-semibold text-xs mt-0.5">{mon.festivalDev}</p>
                 </div>
 
-                <div className="space-y-1 text-slate-600 text-[11px] leading-relaxed pt-1 border-t border-slate-200/70">
+                <div className="space-y-1 text-slate-600 text-[12px] leading-relaxed pt-1 border-t border-slate-200/70">
                   <p>
                     <strong className="text-slate-800">प्रकृति:</strong> {mon.natureSigns}
                   </p>

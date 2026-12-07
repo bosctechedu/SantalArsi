@@ -94,7 +94,7 @@ export const SantaliRegionalDialects: React.FC = () => {
                   : 'bg-white border-stone-200 hover:border-sky-200'
               }`}
             >
-              <span className="text-[10px] uppercase tracking-wider text-sky-700 font-bold">वाक्य भावार्थ</span>
+              <span className="text-[11px] uppercase tracking-wider text-sky-700 font-bold">वाक्य भावार्थ</span>
               <h3 className="text-sm font-bold text-amber-950 mt-1">{row.conceptHindi}</h3>
             </button>
           ))}
@@ -122,7 +122,7 @@ export const SantaliRegionalDialects: React.FC = () => {
                 <p className="text-lg font-bold text-amber-950">{selectedRow.northSantali.dev}</p>
                 <p className="text-xs font-mono text-amber-700 mt-2">{selectedRow.northSantali.rom}</p>
               </div>
-              <p className="text-[11px] text-stone-600 border-t border-stone-200 pt-2">{selectedRow.northSantali.note}</p>
+              <p className="text-[12px] text-stone-600 border-t border-stone-200 pt-2">{selectedRow.northSantali.note}</p>
             </div>
 
             {/* South */}
@@ -140,7 +140,7 @@ export const SantaliRegionalDialects: React.FC = () => {
                 <p className="text-lg font-bold text-emerald-950">{selectedRow.southSantali.dev}</p>
                 <p className="text-xs font-mono text-emerald-700 mt-2">{selectedRow.southSantali.rom}</p>
               </div>
-              <p className="text-[11px] text-stone-600 border-t border-stone-200 pt-2">{selectedRow.southSantali.note}</p>
+              <p className="text-[12px] text-stone-600 border-t border-stone-200 pt-2">{selectedRow.southSantali.note}</p>
             </div>
 
             {/* Bengal */}
@@ -158,7 +158,7 @@ export const SantaliRegionalDialects: React.FC = () => {
                 <p className="text-lg font-bold text-sky-950">{selectedRow.bengalSantali.dev}</p>
                 <p className="text-xs font-mono text-sky-700 mt-2">{selectedRow.bengalSantali.rom}</p>
               </div>
-              <p className="text-[11px] text-stone-600 border-t border-stone-200 pt-2">{selectedRow.bengalSantali.note}</p>
+              <p className="text-[12px] text-stone-600 border-t border-stone-200 pt-2">{selectedRow.bengalSantali.note}</p>
             </div>
           </div>
         </div>

@@ -363,7 +363,7 @@ export const SantaliClanGenealogy: React.FC = () => {
                     <span className="text-2xl">{clan.totemEmoji}</span>
                     <div>
                       <div className="font-bold text-sm text-slate-900">{clan.nameDev}</div>
-                      <div className="text-[11px] text-slate-500">{clan.totemAnimal}</div>
+                      <div className="text-[12px] text-slate-500">{clan.totemAnimal}</div>
                     </div>
                   </div>
                 </button>

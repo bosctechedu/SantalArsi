@@ -569,7 +569,7 @@ export const SantaliIllustratedComicsReader: React.FC = () => {
                   <span className="text-2xl">{char.icon}</span>
                   <div>
                     <p className="text-xs font-bold text-amber-800">{char.name}</p>
-                    <p className="text-[11px] text-stone-600">{char.role}</p>
+                    <p className="text-[12px] text-stone-600">{char.role}</p>
                   </div>
                 </div>
               ))}
@@ -601,7 +601,7 @@ export const SantaliIllustratedComicsReader: React.FC = () => {
           {/* Guide Box */}
           <div className="bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800">
             <p className="font-semibold text-amber-700 mb-1">संताली कॉमिक्स वाचक निर्देश:</p>
-            <ul className="list-disc pl-4 space-y-1 text-[11px] text-stone-700">
+            <ul className="list-disc pl-4 space-y-1 text-[12px] text-stone-700">
               <li>प्रत्येक फ्रेम के संवाद को एक-एक करके सुनने हेतु 'फ्रेम संवाद सुनें' दबाएं।</li>
               <li>किसी एक संवाद को सुनने के लिए उसके बगल के स्पीकर आइकॉन पर क्लिक करें।</li>
               <li>ऑटोप्ले मोड चालू करने से हर ७ सेकंड पर अगला फ्रेम स्वतः बदलता है।</li>

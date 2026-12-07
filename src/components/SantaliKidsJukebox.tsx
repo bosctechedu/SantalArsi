@@ -268,10 +268,10 @@ export const SantaliKidsJukebox: React.FC = () => {
       <div className="bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white p-6 rounded-3xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/25 text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/25 text-[12px] font-bold uppercase tracking-wider">
               Children &amp; Primary Learners
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black uppercase">
+            <span className="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[11px] font-black uppercase">
               गिदरा सेरेञ
             </span>
           </div>
@@ -327,7 +327,7 @@ export const SantaliKidsJukebox: React.FC = () => {
                 <span className="text-2xl">{rhyme.icon}</span>
 
                 <div className="flex items-center gap-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-pink-700 bg-pink-100 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-pink-700 bg-pink-100 px-2 py-0.5 rounded-full">
                     {rhyme.badge}
                   </span>
 
@@ -358,7 +358,7 @@ export const SantaliKidsJukebox: React.FC = () => {
               <div className="mt-3">
                 <h3 className="font-serif font-black text-slate-900 text-base">{rhyme.titleDevanagari}</h3>
                 <p className="text-xs font-bold text-pink-700">{rhyme.titleRoman}</p>
-                <p className="text-[11px] text-slate-500 mt-0.5">{rhyme.titleHindi}</p>
+                <p className="text-[12px] text-slate-500 mt-0.5">{rhyme.titleHindi}</p>
               </div>
             </div>
           );
@@ -521,7 +521,7 @@ export const SantaliKidsJukebox: React.FC = () => {
                   value={formVersesText}
                   onChange={(e) => setFormVersesText(e.target.value)}
                   placeholder="हापा हापा चेँड़े = Hapa hapa chene = ठहरो ठहरो नन्ही चिड़िया&#10;दारे चेतान रे = Dare chetan re = पेड़ की डालियों पर"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:outline-none font-mono text-[11px]"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:outline-none font-mono text-[12px]"
                 />
               </div>
 

@@ -109,7 +109,7 @@ export const SantaliWordPinboard: React.FC = () => {
           {notes.map(note => (
             <div key={note.id} className="bg-white border border-amber-200 p-4 flex flex-col justify-between space-y-3">
               <div>
-                <span className="inline-block text-[10px] uppercase font-bold bg-stone-50 border border-stone-200 px-2 py-0.5 text-amber-700 mb-2">
+                <span className="inline-block text-[11px] uppercase font-bold bg-stone-50 border border-stone-200 px-2 py-0.5 text-amber-700 mb-2">
                   {note.tag}
                 </span>
                 <h3 className="text-base font-bold text-amber-950">{note.santali}</h3>

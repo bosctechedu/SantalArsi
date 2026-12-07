@@ -145,7 +145,7 @@ export const SantaliCreationMyth: React.FC = () => {
               <Globe className="w-3.5 h-3.5 text-sky-700" />
               सिरजोन काहनी (Sirjon Kahni) · सृष्टि रहस्य
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-blue-400/30 text-[11px] font-bold text-sky-700">
+            <span className="px-2.5 py-0.5 rounded-full bg-blue-400/30 text-[12px] font-bold text-sky-700">
               Santali Creation Epic
             </span>
           </div>
@@ -223,7 +223,7 @@ export const SantaliCreationMyth: React.FC = () => {
         <div className="relative z-10 space-y-4">
           {/* Santali Devanagari Sacred Text */}
           <div className="p-4 rounded-2xl bg-black/25 border border-white/15 space-y-1">
-            <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+            <span className="text-[12px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               <span>संताली देवनागरी मूल गाथा (Santali Scripture):</span>
             </span>
@@ -234,7 +234,7 @@ export const SantaliCreationMyth: React.FC = () => {
 
           {/* Hindi Detailed Explanation */}
           <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 space-y-1.5">
-            <span className="text-[11px] font-black uppercase tracking-wider text-blue-200">
+            <span className="text-[12px] font-black uppercase tracking-wider text-blue-200">
               विस्तृत हिन्दी विवेचन:
             </span>
             <p className="text-xs sm:text-sm font-medium text-slate-100 leading-relaxed">
@@ -244,7 +244,7 @@ export const SantaliCreationMyth: React.FC = () => {
 
           {/* English Narrative */}
           <div className="p-3.5 rounded-2xl bg-black/20 border border-white/10 space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
               English Synopsis:
             </span>
             <p className="text-xs text-slate-300 italic leading-relaxed">
@@ -256,7 +256,7 @@ export const SantaliCreationMyth: React.FC = () => {
         {/* Key Figures & Philosophical Meaning Grid */}
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div className="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-2">
-            <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+            <span className="text-[12px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5 text-amber-400" />
               <span>प्रमुख पात्र व दिव्य प्रतीक (Key Figures):</span>
             </span>
@@ -264,7 +264,7 @@ export const SantaliCreationMyth: React.FC = () => {
               {stage.keyFigures.map((fig, i) => (
                 <span
                   key={i}
-                  className="px-2.5 py-1 rounded-xl bg-white/15 text-[11px] font-bold text-amber-100 border border-white/10"
+                  className="px-2.5 py-1 rounded-xl bg-white/15 text-[12px] font-bold text-amber-100 border border-white/10"
                 >
                   {fig}
                 </span>
@@ -273,7 +273,7 @@ export const SantaliCreationMyth: React.FC = () => {
           </div>
 
           <div className="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-1">
-            <span className="text-[11px] font-black uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+            <span className="text-[12px] font-black uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
               <TreePine className="w-3.5 h-3.5 text-emerald-400" />
               <span>सांस्कृतिक व दार्शनिक संदेश (Core Philosophy):</span>
             </span>

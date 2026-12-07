@@ -186,7 +186,7 @@ export const SantaliPoetryRhymeStudio: React.FC = () => {
                 >
                   <div>
                     <div className="font-bold text-sm text-slate-900">{w.dev}</div>
-                    <div className="text-[11px] text-slate-600">
+                    <div className="text-[12px] text-slate-600">
                       {w.roman} — {w.hi}
                     </div>
                   </div>
@@ -243,11 +243,11 @@ export const SantaliPoetryRhymeStudio: React.FC = () => {
             {/* Live Meter Bar */}
             {syllableStats.length > 0 && (
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <div className="text-[11px] font-bold text-slate-600">पंक्ति-दर-पंक्ति मात्रा व शब्द विश्लेषण:</div>
+                <div className="text-[12px] font-bold text-slate-600">पंक्ति-दर-पंक्ति मात्रा व शब्द विश्लेषण:</div>
                 {syllableStats.map((st, idx) => (
                   <div key={idx} className="flex items-center justify-between text-xs text-slate-700">
                     <span className="truncate pr-2">{idx + 1}. {st.line}</span>
-                    <span className="font-mono text-[11px] text-amber-800 shrink-0">
+                    <span className="font-mono text-[12px] text-amber-800 shrink-0">
                       {st.words} शब्द · {st.chars} अक्षर
                     </span>
                   </div>
@@ -283,7 +283,7 @@ export const SantaliPoetryRhymeStudio: React.FC = () => {
                 <div key={p.id} className="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900">
                         {p.meter} · {p.createdAt}
                       </span>
                       <h4 className="font-bold text-sm text-slate-900 mt-1">{p.title}</h4>

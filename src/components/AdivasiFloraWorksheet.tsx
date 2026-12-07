@@ -168,10 +168,10 @@ export const AdivasiFloraWorksheet: React.FC = () => {
       <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-green-900 text-white p-6 rounded-3xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[12px] font-bold uppercase tracking-wider">
               Ecological Heritage &amp; Schooling
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">
+            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black uppercase">
               Flora &amp; Printables
             </span>
           </div>
@@ -227,7 +227,7 @@ export const AdivasiFloraWorksheet: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold italic text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full font-mono">
+                  <span className="text-[11px] font-bold italic text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full font-mono">
                     {plant.botanicalName || 'Indigenous Flora'}
                   </span>
 
@@ -410,7 +410,7 @@ export const AdivasiFloraWorksheet: React.FC = () => {
               )}
 
               {/* Sheet Footer */}
-              <div className="pt-10 mt-8 border-t border-slate-200 text-center text-[10px] text-slate-400 font-sans">
+              <div className="pt-10 mt-8 border-t border-slate-200 text-center text-[11px] text-slate-400 font-sans">
                 Printed from Santal आ़रसी (BOSC Tech &amp; Edu) · Free for Tribal Schools &amp; Adivasi Literacy Programs
               </div>
             </div>
@@ -478,7 +478,7 @@ export const AdivasiFloraWorksheet: React.FC = () => {
                   value={plantForm.botanicalName}
                   onChange={(e) => setPlantForm({ ...plantForm, botanicalName: e.target.value })}
                   placeholder="e.g. Shorea robusta / Madhuca longifolia"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-mono text-[11px]"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none font-mono text-[12px]"
                 />
               </div>
 

@@ -346,7 +346,7 @@ export const SantaliDhokraArt: React.FC = () => {
                   )}
                 </div>
                 <div className="text-xs font-bold truncate">{step.titleHindi.split('(')[0]}</div>
-                <div className="text-[10px] text-stone-600 truncate mt-0.5">{step.santaliTerm}</div>
+                <div className="text-[11px] text-stone-600 truncate mt-0.5">{step.santaliTerm}</div>
               </button>
             ))}
           </div>
@@ -426,10 +426,10 @@ export const SantaliDhokraArt: React.FC = () => {
             <div>
               {/* Header Badge & Category */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-500/30 text-amber-700 text-[11px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-500/30 text-amber-700 text-[12px] font-bold">
                   {item.badge}
                 </span>
-                <span className="text-stone-600 text-[11px] font-medium">{item.categoryLabel}</span>
+                <span className="text-stone-600 text-[12px] font-medium">{item.categoryLabel}</span>
               </div>
 
               {/* Title & Phonetic */}

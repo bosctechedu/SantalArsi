@@ -449,7 +449,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
               <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
                 Admin Authentication Portal
               </h3>
-              <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-bold uppercase tracking-wider">
+              <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold uppercase tracking-wider">
                 BOSC Suite
               </span>
             </div>
@@ -471,11 +471,11 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                     <p className="font-bold text-sm text-emerald-900">
                       {isSuperAdmin ? 'Super Admin Full Control Active' : 'Operator Editorial Session Active'}
                     </p>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900 font-mono text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900 font-mono text-[11px] font-bold">
                       {adminId}
                     </span>
                   </div>
-                  <p className="text-slate-600 leading-relaxed text-[11px]">
+                  <p className="text-slate-600 leading-relaxed text-[12px]">
                     {isSuperAdmin
                       ? 'आप मुख्य Super Admin (bosctechedu@gmail.com) हैं — आपके पास सभी १५४ मॉड्यूल, शब्दकोश, पंचांग व ऑपरेटर (Operators) बनाने/हटाने का पूर्ण अधिकार है।'
                       : 'आप Admin द्वारा अधिकृत Operator हैं — आप सामग्री, शब्दकोश, पंचांग व समुदाय सुझावों का संपादन कर सकते हैं। नए ऑपरेटर केवल मुख्य एडमिन ही बना सकते हैं।'}
@@ -495,7 +495,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                       className="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 font-bold text-left cursor-pointer transition-colors"
                     >
                       <div className="text-xs">📅 आधिकारिक पंचांग व टाइमर</div>
-                      <div className="text-[10px] text-amber-700 font-normal mt-0.5">महापर्व तिथियाँ व सूचना</div>
+                      <div className="text-[11px] text-amber-700 font-normal mt-0.5">महापर्व तिथियाँ व सूचना</div>
                     </button>
                     <button
                       onClick={() => {
@@ -505,7 +505,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                       className="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-950 font-bold text-left cursor-pointer transition-colors"
                     >
                       <div className="text-xs">📖 शब्दकोश व प्रश्नोत्तरी</div>
-                      <div className="text-[10px] text-sky-700 font-normal mt-0.5">Add / Edit / Delete</div>
+                      <div className="text-[11px] text-sky-700 font-normal mt-0.5">Add / Edit / Delete</div>
                     </button>
                     <button
                       onClick={() => {
@@ -515,7 +515,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                       className="p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-950 font-bold text-left cursor-pointer transition-colors"
                     >
                       <div className="text-xs">✨ लाइव पेज एडिट कंट्रोल</div>
-                      <div className="text-[10px] text-indigo-700 font-normal mt-0.5">154 मॉड्यूल ब्लॉक व चित्र</div>
+                      <div className="text-[11px] text-indigo-700 font-normal mt-0.5">154 मॉड्यूल ब्लॉक व चित्र</div>
                     </button>
                     <button
                       onClick={() => {
@@ -532,7 +532,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                             : 'यूज़र्स डायरेक्टरी, ब्रेकिंग टिकर व शब्द सुझाव अप्रूवल'}
                         </span>
                       </div>
-                      <div className="text-[10px] text-emerald-700 font-normal mt-0.5">
+                      <div className="text-[11px] text-emerald-700 font-normal mt-0.5">
                         {isSuperAdmin
                           ? 'केवल bosctechedu@gmail.com द्वारा ऑपरेटर निर्माण · पट्टी सूचना · शब्दकोश समीक्षा'
                           : 'Google यूज़र्स सारांश · पट्टी सूचना · शब्दकोश समीक्षा'}
@@ -552,7 +552,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                   <div className="text-xs">
                     {isLiveEditMode ? '🟢 लाइव क्लिक-एडिट: चालू' : '⚪ लाइव क्लिक-एडिट: बंद'}
                   </div>
-                  <div className="text-[10px] opacity-75 font-normal mt-0.5">तुरंत टॉगल करें</div>
+                  <div className="text-[11px] opacity-75 font-normal mt-0.5">तुरंत टॉगल करें</div>
                 </button>
               </div>
 
@@ -588,7 +588,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                   </button>
                   {zipDownloadMsg && (
                     <p
-                      className={`text-[11px] font-semibold px-2 ${
+                      className={`text-[12px] font-semibold px-2 ${
                         zipDownloadMsg.success ? 'text-emerald-700' : 'text-rose-600'
                       }`}
                     >
@@ -608,7 +608,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                         <span>Admin Password Security</span>
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                        className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
                           isPasswordLocked
                             ? 'bg-emerald-100 text-emerald-800'
                             : 'bg-amber-100 text-amber-800'
@@ -633,7 +633,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
 
                   {isPasswordLocked ? (
                     <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-2.5">
-                      <p className="text-[11px] text-emerald-950 leading-relaxed">
+                      <p className="text-[12px] text-emerald-950 leading-relaxed">
                         आपका Admin पासवर्ड १ बार सेट व लॉक हो चुका है। जब तक आप इसे Delete नहीं करेंगे, लॉगिन या सेटिंग्स में दोबारा Reset Password नहीं मांगा जाएगा।
                       </p>
                       {!confirmDeletePass ? (
@@ -643,7 +643,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                             setConfirmDeletePass(true);
                             setInlineMsg(null);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-[11px] cursor-pointer transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-[12px] cursor-pointer transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Admin Password Delete करें</span>
@@ -654,7 +654,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                             type="button"
                             disabled={deletingPass}
                             onClick={handleDeleteAdminPassword}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white font-bold text-[11px] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white font-bold text-[12px] cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             <span>{deletingPass ? 'Deleting...' : 'हाँ, पासवर्ड Delete करें'}</span>
@@ -663,7 +663,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                             type="button"
                             disabled={deletingPass}
                             onClick={() => setConfirmDeletePass(false)}
-                            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-[11px] cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-[12px] cursor-pointer"
                           >
                             रद्द करें
                           </button>
@@ -689,12 +689,12 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                     <form onSubmit={handleInlineChangePass} className="space-y-3 pt-1">
                       {/* Step 1: Send OTP to bosctechedu@gmail.com */}
                       <div className="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
-                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                        <div className="flex items-center justify-between gap-2 text-[12px]">
                           <span className="font-bold text-slate-700 flex items-center gap-1.5">
                             <Mail className="w-3.5 h-3.5 text-amber-600" />
                             <span>{SUPER_ADMIN_EMAIL}</span>
                           </span>
-                          <span className="text-[10px] text-slate-500 font-semibold">Step 1: Email OTP</span>
+                          <span className="text-[11px] text-slate-500 font-semibold">Step 1: Email OTP</span>
                         </div>
                         <button
                           type="button"
@@ -716,7 +716,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                       {/* Step 2: Enter OTP & New Password */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div className="sm:col-span-2">
-                          <label className="text-[11px] font-semibold text-slate-700 block mb-1">
+                          <label className="text-[12px] font-semibold text-slate-700 block mb-1">
                             6-Digit Email OTP
                           </label>
                           <input
@@ -731,7 +731,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                         </div>
 
                         <div>
-                          <label className="text-[11px] font-semibold text-slate-700 block mb-1">
+                          <label className="text-[12px] font-semibold text-slate-700 block mb-1">
                             New Password (min 6 chars)
                           </label>
                           <div className="relative">
@@ -753,7 +753,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                         </div>
 
                         <div>
-                          <label className="text-[11px] font-semibold text-slate-700 block mb-1">
+                          <label className="text-[12px] font-semibold text-slate-700 block mb-1">
                             Confirm New Password
                           </label>
                           <input
@@ -779,7 +779,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                       )}
 
                       {(inlineSetupRequired || (otpConfigStatus && !otpConfigStatus.emailOtpConfigured)) && (
-                        <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 space-y-2">
+                        <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[12px] text-amber-950 space-y-2">
                           <p>
                             Gmail पर असली Email OTP पाने के लिए Cloudflare Pages → Settings → Variables and Secrets में{' '}
                             <code className="font-mono font-bold">EMAILJS_SERVICE_ID</code>,{' '}
@@ -790,7 +790,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                             type="button"
                             disabled={verifyingGoogleInline}
                             onClick={handleInlineGoogleVerifyPass}
-                            className="w-full py-1.5 px-3 rounded-lg bg-white hover:bg-slate-50 border border-amber-300 text-slate-800 font-bold text-[11px] flex items-center justify-center gap-1.5 cursor-pointer"
+                            className="w-full py-1.5 px-3 rounded-lg bg-white hover:bg-slate-50 border border-amber-300 text-slate-800 font-bold text-[12px] flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                             <span>
@@ -815,7 +815,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                   )}
                 </div>
               ) : (
-                <div className="bg-slate-50 rounded-2xl border border-slate-200 p-3.5 text-[11px] text-slate-600">
+                <div className="bg-slate-50 rounded-2xl border border-slate-200 p-3.5 text-[12px] text-slate-600">
                   पासवर्ड परिवर्तन या नए ऑपरेटर बनाने का अधिकार केवल मुख्य एडमिन (<strong>{SUPER_ADMIN_EMAIL}</strong>) के पास है।
                 </div>
               )}
@@ -884,7 +884,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                     <Lock className="w-3.5 h-3.5 text-emerald-700" />
                     <span>Admin Sign In</span>
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">
                     🔒 पासवर्ड सेट व लॉक है
                   </span>
                 </div>
@@ -894,11 +894,11 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
               <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-950 space-y-1.5">
                 <div className="flex items-center gap-2 font-bold text-amber-900">
                   <UserX className="w-4 h-4 text-amber-700 shrink-0" />
-                  <span className="text-[11px] uppercase tracking-wider font-extrabold">
+                  <span className="text-[12px] uppercase tracking-wider font-extrabold">
                     Super Admin (bosctechedu@gmail.com) &amp; Authorized Operators
                   </span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-amber-900">
+                <p className="text-[12px] leading-relaxed text-amber-900">
                   मुख्य एडमिन ईमेल केवल <strong>{SUPER_ADMIN_EMAIL}</strong> है। नए ऑपरेटर केवल मुख्य एडमिन द्वारा ही बनाए जा सकते हैं।
                 </p>
                 {onOpenUserAuth && (
@@ -908,7 +908,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                       onClose();
                       onOpenUserAuth();
                     }}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-700 hover:text-sky-900 underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[12px] font-bold text-sky-700 hover:text-sky-900 underline cursor-pointer"
                   >
                     <span>सामान्य यूज़र? केवल अपनी निजी सेटिंग्स के लिए User Email Login खोलें →</span>
                   </button>
@@ -947,7 +947,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                         <button
                           type="button"
                           onClick={() => setActiveTab('reset')}
-                          className="text-[11px] text-amber-800 hover:text-amber-950 font-bold underline cursor-pointer"
+                          className="text-[12px] text-amber-800 hover:text-amber-950 font-bold underline cursor-pointer"
                         >
                           1 बार Password सेट करें (Email OTP)?
                         </button>
@@ -1024,7 +1024,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                       </p>
                       {otpConfigStatus && (
                         <span
-                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                          className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
                             otpConfigStatus.emailOtpConfigured
                               ? 'bg-emerald-100 text-emerald-800'
                               : 'bg-amber-100 text-amber-800'
@@ -1034,7 +1034,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[12px] text-slate-500">
                       नया Admin पासवर्ड सेट या रीसेट करने के लिए <code>{SUPER_ADMIN_EMAIL}</code> पर 6-अंकीय Email OTP मंगाकर सत्यापित करें।
                     </p>
                   </div>
@@ -1072,7 +1072,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                       </button>
                     </div>
                     {resetOtpNotice && (
-                      <p className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                      <p className="text-[12px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
                         {resetOtpNotice}
                       </p>
                     )}
@@ -1142,7 +1142,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
 
                   {/* Optional Setup Notice + Google Verify Backup when Email Key not configured yet */}
                   {(resetSetupRequired || (otpConfigStatus && !otpConfigStatus.emailOtpConfigured)) && (
-                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 space-y-2">
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[12px] text-amber-950 space-y-2">
                       <p className="font-semibold">
                         Gmail में Email OTP पाने के लिए Cloudflare Pages → Settings → Variables and Secrets में{' '}
                         <code className="font-mono font-bold">EMAILJS_SERVICE_ID</code>,{' '}
@@ -1180,7 +1180,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                         <CheckCircle2 className="w-4 h-4" />
                         <span className="font-bold">Admin Password Verified &amp; Saved!</span>
                       </div>
-                      <p className="text-[11px] text-emerald-900 font-normal">
+                      <p className="text-[12px] text-emerald-900 font-normal">
                         {resetSuccessMessage}
                       </p>
                     </div>

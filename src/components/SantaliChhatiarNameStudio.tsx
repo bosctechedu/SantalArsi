@@ -270,8 +270,8 @@ export const SantaliChhatiarNameStudio: React.FC = () => {
                   <Volume2 className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                 </div>
                 <p className="text-sm font-semibold text-amber-800">{toOlChikiAuto(n.nameDev)}</p>
-                <p className="text-[11px] text-slate-600">{n.meaningHi}</p>
-                <p className="text-[10px] text-slate-500">
+                <p className="text-[12px] text-slate-600">{n.meaningHi}</p>
+                <p className="text-[11px] text-slate-500">
                   {n.seasonLabel} · {n.gender === 'boy' ? 'कोड़ा' : n.gender === 'girl' ? 'कुड़ी' : 'उभय'}
                 </p>
               </div>

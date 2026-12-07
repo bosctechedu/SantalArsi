@@ -246,9 +246,9 @@ export const SantaliPocketBookletMaker: React.FC = () => {
                       <Square className="w-4 h-4 text-slate-400 shrink-0" />
                     )}
                   </div>
-                  <div className="text-[11px] font-mono text-slate-500">{w.wordRoman}</div>
+                  <div className="text-[12px] font-mono text-slate-500">{w.wordRoman}</div>
                   <div className="text-xs font-bold text-slate-900">{w.meaningHindi}</div>
-                  <div className="text-[11px] text-slate-600">{w.meaningEnglish}</div>
+                  <div className="text-[12px] text-slate-600">{w.meaningEnglish}</div>
                 </div>
               );
             })}
@@ -262,7 +262,7 @@ export const SantaliPocketBookletMaker: React.FC = () => {
                   <div key={idx} className="p-3 rounded-xl bg-amber-50/60 border border-amber-200 flex items-center justify-between gap-2">
                     <div>
                       <div className="font-bold text-slate-900">{p.sa}</div>
-                      <div className="text-[11px] text-slate-600">{p.ro} — {p.hi}</div>
+                      <div className="text-[12px] text-slate-600">{p.ro} — {p.hi}</div>
                     </div>
                     <button
                       onClick={() => speakWithFemaleVoice(`${p.sa}। ${p.hi}`, { autoDetectLanguage: true })}
@@ -305,7 +305,7 @@ export const SantaliPocketBookletMaker: React.FC = () => {
                   <div key={c.id} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                     <div className="font-bold text-slate-900">{c.titleHindi}</div>
                     <p className="text-slate-600">{c.summaryHindi}</p>
-                    <p className="text-[11px] text-amber-900 font-medium">Santali: {c.santaliRoman}</p>
+                    <p className="text-[12px] text-amber-900 font-medium">Santali: {c.santaliRoman}</p>
                   </div>
                 ))}
               </div>

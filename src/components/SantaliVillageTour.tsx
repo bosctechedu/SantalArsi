@@ -388,7 +388,7 @@ export const SantaliVillageTour: React.FC = () => {
                   >
                     <span className="text-xl sm:text-2xl">{site.icon}</span>
                     <span
-                      className={`text-[10px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap ${
+                      className={`text-[11px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap ${
                         isSelected ? 'bg-amber-900 text-amber-100' : 'bg-slate-100 text-slate-800'
                       }`}
                     >
@@ -402,7 +402,7 @@ export const SantaliVillageTour: React.FC = () => {
               })}
 
               {/* Map Compass Rose */}
-              <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-200 text-[10px] text-slate-700 font-semibold flex items-center gap-2 shadow-sm">
+              <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-200 text-[11px] text-slate-700 font-semibold flex items-center gap-2 shadow-sm">
                 <Compass className="w-3.5 h-3.5 text-amber-600 animate-spin-slow" />
                 <span>उत्तर (North) • जाहेर थान</span>
               </div>

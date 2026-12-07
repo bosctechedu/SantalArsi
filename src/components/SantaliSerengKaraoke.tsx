@@ -588,7 +588,7 @@ export const SantaliSerengKaraoke: React.FC = () => {
                   return (
                     <div
                       key={idx}
-                      className={`h-10 rounded-xl flex flex-col items-center justify-center font-bold text-[10px] transition-all duration-75 ${
+                      className={`h-10 rounded-xl flex flex-col items-center justify-center font-bold text-[11px] transition-all duration-75 ${
                         isActive
                           ? 'bg-amber-600 text-white scale-105 shadow-md ring-2 ring-amber-300'
                           : isBass
@@ -599,7 +599,7 @@ export const SantaliSerengKaraoke: React.FC = () => {
                       }`}
                     >
                       <span>{idx + 1}</span>
-                      <span className="text-[8px] font-normal">
+                      <span className="text-[10px] font-normal">
                         {stepVal === 1 ? 'तुमाक' : stepVal === 3 ? 'तामाक' : stepVal === 2 ? 'थाप' : '-'}
                       </span>
                     </div>

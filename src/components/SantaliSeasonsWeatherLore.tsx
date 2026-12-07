@@ -378,13 +378,13 @@ export const SantaliSeasonsWeatherLore: React.FC = () => {
                 <h3 className="text-sm font-black text-slate-900 mt-2">
                   {season.nameSantaliDev}
                 </h3>
-                <p className="text-[10px] text-teal-700 font-mono font-semibold">
+                <p className="text-[11px] text-teal-700 font-mono font-semibold">
                   {season.nameRoman}
                 </p>
               </div>
 
               <div className="pt-2 mt-2 border-t border-slate-100">
-                <span className="text-[10px] text-slate-500 block">
+                <span className="text-[11px] text-slate-500 block">
                   {season.gregorianMonths}
                 </span>
               </div>
@@ -496,7 +496,7 @@ export const SantaliSeasonsWeatherLore: React.FC = () => {
             <form onSubmit={handleSaveForm} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     संताली ऋतु नाम (देवनागरी) *
                   </label>
                   <input
@@ -509,7 +509,7 @@ export const SantaliSeasonsWeatherLore: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     ऋतु नाम (Roman Script)
                   </label>
                   <input
@@ -524,7 +524,7 @@ export const SantaliSeasonsWeatherLore: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     हिन्दी नाम (Hindi Name) *
                   </label>
                   <input
@@ -537,7 +537,7 @@ export const SantaliSeasonsWeatherLore: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     संताली मास
                   </label>
                   <input
@@ -549,7 +549,7 @@ export const SantaliSeasonsWeatherLore: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     ग्रेगोरियन माह
                   </label>
                   <input
@@ -563,7 +563,7 @@ export const SantaliSeasonsWeatherLore: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   प्रकृति, तापमान व वातावरण (Climate & Feel)
                 </label>
                 <textarea
@@ -576,7 +576,7 @@ export const SantaliSeasonsWeatherLore: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   प्राकृतिक सौंदर्य व वन स्वरूप (Nature Description)
                 </label>
                 <textarea
@@ -590,7 +590,7 @@ export const SantaliSeasonsWeatherLore: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     कृषि कार्य (Agricultural Activities)
                   </label>
                   <input
@@ -602,7 +602,7 @@ export const SantaliSeasonsWeatherLore: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     सांस्कृतिक पर्व (Festivals)
                   </label>
                   <input

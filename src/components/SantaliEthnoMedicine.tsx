@@ -194,7 +194,7 @@ export const SantaliEthnoMedicine: React.FC = () => {
               <ShieldCheck className="w-4 h-4 text-emerald-700" />
               <span>सुरक्षित उपचार नीति:</span>
             </div>
-            <p className="text-[11px] text-slate-600 leading-snug">
+            <p className="text-[12px] text-slate-600 leading-snug">
               गंभीर आपात स्थिति में प्राथमिक उपचार के बाद तुरंत निकटतम अस्पताल या डॉक्टर से संपर्क करें।
             </p>
           </div>
@@ -270,14 +270,14 @@ export const SantaliEthnoMedicine: React.FC = () => {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                    <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                       {remedy.urgencyLevel}
                     </span>
                     <h3 className="font-bold text-sm text-slate-900 mt-1">
                       {remedy.conditionDev}
                     </h3>
                     <p className="text-xs text-slate-600">{remedy.hindiTitle}</p>
-                    <div className="text-[11px] text-emerald-700 font-semibold mt-1">
+                    <div className="text-[12px] text-emerald-700 font-semibold mt-1">
                       🌿 मुख्य जड़ी: {remedy.primaryHerbDev}
                     </div>
                   </div>

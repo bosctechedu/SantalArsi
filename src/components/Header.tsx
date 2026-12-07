@@ -104,11 +104,11 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 <span className="text-sm sm:text-base font-bold text-slate-900 tracking-tight whitespace-nowrap">
                   Santal आ़रसी
                 </span>
-                <span className="text-[9px] font-bold tracking-wider uppercase text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded whitespace-nowrap">
+                <span className="text-[10.5px] font-bold tracking-wider uppercase text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded whitespace-nowrap">
                   v3.7.4 Pro
                 </span>
               </div>
-              <span className="text-[10px] text-slate-500 hidden sm:inline">
+              <span className="text-[11px] text-slate-500 hidden sm:inline">
                 Santali Platform · 154 Modules · Offline Ready
               </span>
             </div>
@@ -200,7 +200,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
               >
                 <Search className="w-3.5 h-3.5 text-amber-600" />
                 <span>Search</span>
-                <kbd className="hidden sm:inline-flex items-center font-mono text-[10px] font-bold text-slate-500 bg-slate-50 border border-slate-200 px-1 rounded">
+                <kbd className="hidden sm:inline-flex items-center font-mono text-[11px] font-bold text-slate-500 bg-slate-50 border border-slate-200 px-1 rounded">
                   Ctrl K
                 </kbd>
               </button>

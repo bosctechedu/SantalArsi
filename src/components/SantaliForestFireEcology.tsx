@@ -90,9 +90,9 @@ export const SantaliForestFireEcology: React.FC = () => {
             >
               <span className="text-3xl">{rule.icon}</span>
               <div>
-                <span className="text-[10px] uppercase font-bold text-rose-700">{rule.season}</span>
+                <span className="text-[11px] uppercase font-bold text-rose-700">{rule.season}</span>
                 <h3 className="text-sm font-bold text-amber-950 mt-0.5">{rule.titleDev}</h3>
-                <p className="text-[11px] font-mono text-stone-600">{rule.titleRom}</p>
+                <p className="text-[12px] font-mono text-stone-600">{rule.titleRom}</p>
               </div>
             </button>
           ))}

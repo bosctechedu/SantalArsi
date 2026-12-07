@@ -182,7 +182,7 @@ export const SantaliKaramBintiEpic: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-700 uppercase">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-700 uppercase">
                       सर्ग {canto.cantoNumber}
                     </span>
                     <span className="text-xs text-slate-600 font-mono">

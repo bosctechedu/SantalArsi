@@ -338,7 +338,7 @@ export const SantaliCrosswordGame: React.FC = () => {
 
             {/* Touch-First Mobile Virtual Keyboard */}
             <div className="pt-3 border-t border-slate-100 space-y-2">
-              <div className="text-[11px] font-semibold text-slate-500">
+              <div className="text-[12px] font-semibold text-slate-500">
                 चयनित खाने में अक्षर भरने के लिए टैप करें:
               </div>
               <div className="flex flex-wrap gap-1.5 justify-center">

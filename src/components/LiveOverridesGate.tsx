@@ -116,7 +116,7 @@ const PublicCustomBlocksView: React.FC<{ blocks: CustomContentBlock[] }> = React
   return (
     <div data-custom-blocks="true" className="mb-5 space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+        <span className="text-[12px] font-bold uppercase tracking-wider text-emerald-700">
           जोड़ी गई विशेष सामग्री ({blocks.length})
         </span>
       </div>
@@ -134,7 +134,7 @@ const PublicCustomBlocksView: React.FC<{ blocks: CustomContentBlock[] }> = React
               <div className="flex items-start justify-between gap-2">
                 <div>
                   {block.badge && (
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 mb-1">
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 mb-1">
                       {block.badge}
                     </span>
                   )}

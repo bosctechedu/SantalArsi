@@ -70,7 +70,7 @@ export const OfflineIndicator: React.FC = () => {
             {isOnline ? 'Online' : 'Offline'}
           </span>
           {cachedWordsCount > 0 && (
-            <span className="flex items-center gap-1 text-[11px] bg-emerald-100/80 text-emerald-900 px-1.5 py-0.5 rounded-md font-bold">
+            <span className="flex items-center gap-1 text-[12px] bg-emerald-100/80 text-emerald-900 px-1.5 py-0.5 rounded-md font-bold">
               <Database className="w-2.5 h-2.5 text-emerald-700" />
               <span>{cachedWordsCount >= 1000 ? `${(cachedWordsCount / 1000).toFixed(0)}k+` : cachedWordsCount}</span>
             </span>
@@ -104,7 +104,7 @@ export const OfflineIndicator: React.FC = () => {
 
         {(isInstalled || swReady) && !canInstall && (
           <div
-            className="h-8 px-2 rounded-xl flex items-center justify-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 shadow-2xs whitespace-nowrap"
+            className="h-8 px-2 rounded-xl flex items-center justify-center gap-1 text-[12px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 shadow-2xs whitespace-nowrap"
             title="PWA Offline & Online Ready"
           >
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />

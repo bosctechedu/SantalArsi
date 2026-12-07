@@ -294,7 +294,7 @@ export const SantaliCommunityHallOfFame: React.FC = () => {
                       <td className="py-2.5 pr-2 font-bold text-slate-700 tabular-nums">#{idx + 1}</td>
                       <td className="py-2.5 px-2">
                         <p className="font-bold text-slate-900">{c.name}</p>
-                        <p className="text-[11px] text-slate-500">{c.region}</p>
+                        <p className="text-[12px] text-slate-500">{c.region}</p>
                       </td>
                       <td className="py-2.5 px-2 text-right tabular-nums">{c.approvedWords}</td>
                       <td className="py-2.5 px-2 text-right tabular-nums">{c.approvedVoiceNotes}</td>
@@ -317,7 +317,7 @@ export const SantaliCommunityHallOfFame: React.FC = () => {
             </div>
           )}
 
-          <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+          <p className="text-[12px] text-slate-500 pt-2 border-t border-slate-100">
             अंक गणना नियम: स्वीकृत शब्द = 15 अंक · स्वीकृत बोली ऑडियो = 20 अंक · प्रत्येक समुदाय वोट = 5 अंक · स्वीकृत ग्राम आयोजन = 15 अंक।
           </p>
         </div>
@@ -340,7 +340,7 @@ export const SantaliCommunityHallOfFame: React.FC = () => {
             <div className="py-2 border-y border-amber-200 text-xs text-slate-700 tabular-nums">
               शब्द: {activeCertificateSubject.approvedWords} · ऑडियो: {activeCertificateSubject.approvedVoiceNotes} · वोट: {activeCertificateSubject.voiceUpvotes} · कुल स्कोर: <strong>{activeCertificateSubject.totalScore}</strong>
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[12px] text-slate-500">
               Santal आ़रसी · BOSC Tech &amp; Edu · {new Date().toLocaleDateString('hi-IN')}
             </p>
           </div>

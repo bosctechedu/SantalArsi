@@ -269,7 +269,7 @@ export const SantaliGrammarChecker: React.FC = () => {
                       </span>
                       <button
                         onClick={() => applySingleFix(d.originalSnippet, d.replacementSnippet)}
-                        className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-[11px] font-bold cursor-pointer"
+                        className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-[12px] font-bold cursor-pointer"
                       >
                         सुधारें
                       </button>

@@ -184,25 +184,25 @@ export const SantaliLandTopography: React.FC = () => {
                 onChange={(e) => handleConvert(Number(e.target.value) || 0)}
                 className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono font-bold text-slate-900"
               />
-              <span className="text-[10px] text-slate-500">20 काठ = 1 बीघा</span>
+              <span className="text-[11px] text-slate-500">20 काठ = 1 बीघा</span>
             </div>
 
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
               <div className="font-bold text-slate-700">बीघा (Bigha)</div>
               <div className="text-xl font-mono font-bold text-slate-900">{bighaResult}</div>
-              <span className="text-[10px] text-slate-500">मानक देहाती बीघा</span>
+              <span className="text-[11px] text-slate-500">मानक देहाती बीघा</span>
             </div>
 
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
               <div className="font-bold text-slate-700">एकड़ (Acre)</div>
               <div className="text-xl font-mono font-bold text-slate-900">{acreResult}</div>
-              <span className="text-[10px] text-slate-500">राजस्व अभिलेख इकाई</span>
+              <span className="text-[11px] text-slate-500">राजस्व अभिलेख इकाई</span>
             </div>
 
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
               <div className="font-bold text-slate-700">डिसमिल (Decimal)</div>
               <div className="text-xl font-mono font-bold text-slate-900">{dismilResult}</div>
-              <span className="text-[10px] text-slate-500">1 एकड़ = 100 डिसमिल</span>
+              <span className="text-[11px] text-slate-500">1 एकड़ = 100 डिसमिल</span>
             </div>
           </div>
         </div>
@@ -278,7 +278,7 @@ export const SantaliLandTopography: React.FC = () => {
                   {item.elevationDescription}
                 </p>
 
-                <div className="space-y-1 pt-2 border-t border-slate-100 text-[11px] text-slate-600">
+                <div className="space-y-1 pt-2 border-t border-slate-100 text-[12px] text-slate-600">
                   <div>
                     <span className="font-semibold text-slate-800">मिट्टी:</span> {item.soilCharacteristics}
                   </div>

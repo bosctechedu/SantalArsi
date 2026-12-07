@@ -253,13 +253,13 @@ export const SantaliPronounCaseLab: React.FC = () => {
         <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-2">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-amber-800 block">
                 संताली देवनागरी लिपि
               </span>
               <p className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">{builtSentence.dev}</p>
             </div>
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-800 block">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-indigo-800 block">
                 ओल चिकी (ᱚᱞ ᱪᱤᱠᱤ)
               </span>
               <p className="text-lg sm:text-xl font-bold text-indigo-950 mt-0.5">{builtSentence.olChiki}</p>
@@ -290,11 +290,11 @@ export const SantaliPronounCaseLab: React.FC = () => {
                 >
                   <div className="flex items-baseline justify-between gap-1">
                     <span className="text-sm font-black">{p.dev}</span>
-                    <span className={`text-[10px] font-mono ${selectedPronoun.id === p.id ? 'text-amber-100' : 'text-slate-500'}`}>
+                    <span className={`text-[11px] font-mono ${selectedPronoun.id === p.id ? 'text-amber-100' : 'text-slate-500'}`}>
                       {p.verbSuffix}
                     </span>
                   </div>
-                  <div className={`text-[10px] truncate ${selectedPronoun.id === p.id ? 'text-amber-100' : 'text-slate-500'}`}>
+                  <div className={`text-[11px] truncate ${selectedPronoun.id === p.id ? 'text-amber-100' : 'text-slate-500'}`}>
                     {p.hindi}
                   </div>
                 </button>
@@ -318,13 +318,13 @@ export const SantaliPronounCaseLab: React.FC = () => {
                   }`}
                 >
                   <div className="text-sm font-black">{pl.dev}</div>
-                  <div className={`text-[10px] ${selectedPlace.id === pl.id ? 'text-sky-100' : 'text-slate-500'}`}>
+                  <div className={`text-[11px] ${selectedPlace.id === pl.id ? 'text-sky-100' : 'text-slate-500'}`}>
                     {pl.hindi} · {pl.isAnimate ? 'सजीव' : 'निर्जीव'}
                   </div>
                 </button>
               ))}
             </div>
-            <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-[11px] text-slate-700">
+            <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-[12px] text-slate-700">
               <strong>चयनित कारक नियम:</strong> {selectedCase.usageTip}
             </div>
           </div>
@@ -346,11 +346,11 @@ export const SantaliPronounCaseLab: React.FC = () => {
                 >
                   <div>
                     <span className="text-sm font-black">{c.dev}</span>{' '}
-                    <span className={`text-[11px] ${selectedCase.id === c.id ? 'text-emerald-100' : 'text-slate-500'}`}>
+                    <span className={`text-[12px] ${selectedCase.id === c.id ? 'text-emerald-100' : 'text-slate-500'}`}>
                       ({toOlChikiAuto(c.dev)})
                     </span>
                   </div>
-                  <span className={`text-[11px] font-bold ${selectedCase.id === c.id ? 'text-emerald-50' : 'text-slate-600'}`}>
+                  <span className={`text-[12px] font-bold ${selectedCase.id === c.id ? 'text-emerald-50' : 'text-slate-600'}`}>
                     {c.karakHi}
                   </span>
                 </button>
@@ -410,7 +410,7 @@ export const SantaliPronounCaseLab: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h3 className="text-sm font-black text-slate-900">३. त्वरित अभ्यास परीक्षा (वचन व विभक्ति जाँच)</h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[12px] text-slate-500">
               प्रश्न {quizIndex + 1} / {QUIZ_BANK.length}
             </p>
           </div>
@@ -451,7 +451,7 @@ export const SantaliPronounCaseLab: React.FC = () => {
                 >
                   <div>
                     <div>{opt}</div>
-                    <div className="text-[11px] text-amber-800 font-bold mt-0.5">{toOlChikiAuto(opt)}</div>
+                    <div className="text-[12px] text-amber-800 font-bold mt-0.5">{toOlChikiAuto(opt)}</div>
                   </div>
                   {selectedOpt && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
                   {selectedOpt && isChosen && !isCorrect && <XCircle className="w-4 h-4 text-rose-600 shrink-0" />}

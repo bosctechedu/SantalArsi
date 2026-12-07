@@ -406,7 +406,7 @@ export const MobileSimulator: React.FC = () => {
         {/* Screen Display Container */}
         <div className="relative w-full h-[650px] bg-[#F8FAFC] rounded-[36px] overflow-hidden flex flex-col justify-between border border-slate-200/50 text-slate-900 font-sans select-none">
           {/* Status Bar */}
-          <div className="pt-2 px-6 pb-1 flex items-center justify-between text-[11px] font-semibold text-slate-700 z-20">
+          <div className="pt-2 px-6 pb-1 flex items-center justify-between text-[12px] font-semibold text-slate-700 z-20">
             <span>10:24</span>
             <div className="flex items-center gap-1.5 text-slate-600">
               <Signal className="w-3 h-3" />
@@ -421,7 +421,7 @@ export const MobileSimulator: React.FC = () => {
               fallback={
                 <div className="h-full flex flex-col items-center justify-center gap-2 text-slate-500">
                   <div className="w-7 h-7 rounded-full border-2 border-amber-500 border-t-transparent animate-spin" />
-                  <p className="text-[11px] font-semibold">लोड हो रहा है...</p>
+                  <p className="text-[12px] font-semibold">लोड हो रहा है...</p>
                 </div>
               }
             >
@@ -455,7 +455,7 @@ export const MobileSimulator: React.FC = () => {
                     <p className="text-xs font-serif italic text-slate-700">
                       "{heroConfig.quoteEnglish || 'Our Language, Our Identity, Our Pride'}"
                     </p>
-                    <p className="text-[11px] font-medium text-amber-800 italic mt-0.5">
+                    <p className="text-[12px] font-medium text-amber-800 italic mt-0.5">
                       "{heroConfig.quoteSantali || 'Abo Ror, Abo Uprum, Abo Gorob'}"
                     </p>
                   </div>
@@ -500,7 +500,7 @@ export const MobileSimulator: React.FC = () => {
                       >
                         <div>
                           <p className="text-sm font-bold text-slate-900">{item.title}</p>
-                          <p className="text-[11px] text-slate-500">{item.sub}</p>
+                          <p className="text-[12px] text-slate-500">{item.sub}</p>
                         </div>
                         <div
                           className={`w-5 h-5 rounded-full border flex items-center justify-center ${
@@ -539,23 +539,23 @@ export const MobileSimulator: React.FC = () => {
                     />
                     <div>
                       <h3 className="text-xs font-bold text-slate-900">Santal आ़रसी</h3>
-                      <p className="text-[10px] text-slate-500">BOSC Tech &amp; Edu</p>
+                      <p className="text-[11px] text-slate-500">BOSC Tech &amp; Edu</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">
+                  <span className="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">
                     v3.7.4
                   </span>
                 </div>
 
                 {/* Johar Hero Card */}
                 <div className="p-4 bg-gradient-to-r from-amber-50 to-amber-100/80 rounded-2xl border border-amber-200/80 space-y-2">
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-amber-800">
+                  <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-800">
                     Welcome
                   </span>
                   <h2 className="text-base font-bold text-amber-950 leading-tight">
                     Johar! Welcome to <br />Santal आ़रसी
                   </h2>
-                  <p className="text-[11px] text-amber-900/80">
+                  <p className="text-[12px] text-amber-900/80">
                     Santali Language &amp; Learning Platform
                   </p>
                   <button
@@ -578,7 +578,7 @@ export const MobileSimulator: React.FC = () => {
                     <KeyboardIcon className="w-6 h-6" />
                     <div>
                       <p className="text-xs font-bold leading-tight">Santali Keyboard ↗</p>
-                      <p className="text-[10px] text-sky-100 mt-0.5">Roman Santali &amp; Diacritics</p>
+                      <p className="text-[11px] text-sky-100 mt-0.5">Roman Santali &amp; Diacritics</p>
                     </div>
                   </a>
 
@@ -589,7 +589,7 @@ export const MobileSimulator: React.FC = () => {
                     <BookOpen className="w-6 h-6" />
                     <div>
                       <p className="text-xs font-bold leading-tight">Dictionary</p>
-                      <p className="text-[10px] text-amber-100 mt-0.5">शब्दकोश</p>
+                      <p className="text-[11px] text-amber-100 mt-0.5">शब्दकोश</p>
                     </div>
                   </button>
 
@@ -600,7 +600,7 @@ export const MobileSimulator: React.FC = () => {
                     <Calendar className="w-6 h-6" />
                     <div>
                       <p className="text-xs font-bold leading-tight">Festivals (पर्व)</p>
-                      <p className="text-[10px] text-amber-100 mt-0.5">सोहराय, बाहा, करम पर्व</p>
+                      <p className="text-[11px] text-amber-100 mt-0.5">सोहराय, बाहा, करम पर्व</p>
                     </div>
                   </button>
 
@@ -611,7 +611,7 @@ export const MobileSimulator: React.FC = () => {
                     <GraduationCap className="w-6 h-6" />
                     <div>
                       <p className="text-xs font-bold leading-tight">Learn Santali</p>
-                      <p className="text-[10px] text-emerald-100 mt-0.5">Alphabet &amp; Quiz</p>
+                      <p className="text-[11px] text-emerald-100 mt-0.5">Alphabet &amp; Quiz</p>
                     </div>
                   </button>
 
@@ -622,7 +622,7 @@ export const MobileSimulator: React.FC = () => {
                     <Flame className="w-6 h-6" />
                     <div>
                       <p className="text-xs font-bold leading-tight">Daily Vocab Quiz</p>
-                      <p className="text-[10px] text-amber-100 mt-0.5">5 Words Daily · Track Your Streak</p>
+                      <p className="text-[11px] text-amber-100 mt-0.5">5 Words Daily · Track Your Streak</p>
                     </div>
                   </button>
                 </div>
@@ -637,7 +637,7 @@ export const MobileSimulator: React.FC = () => {
                       <Languages className="w-5 h-5" />
                       <div className="text-left">
                         <p className="text-xs font-bold">Suite Translator</p>
-                        <p className="text-[10px] text-rose-100">Santali · Hindi · English</p>
+                        <p className="text-[11px] text-rose-100">Santali · Hindi · English</p>
                       </div>
                     </div>
                     <ArrowRight className="w-4 h-4" />
@@ -1919,7 +1919,7 @@ export const MobileSimulator: React.FC = () => {
           </div>
 
           {/* Bottom Navigation Bar */}
-          <div className="bg-white border-t border-slate-200 px-4 py-2 flex items-center justify-between text-[10px] font-semibold text-slate-500 shrink-0">
+          <div className="bg-white border-t border-slate-200 px-4 py-2 flex items-center justify-between text-[11px] font-semibold text-slate-500 shrink-0">
             <button
               onClick={() => setCurrentScreen('home')}
               className={`flex flex-col items-center gap-0.5 ${

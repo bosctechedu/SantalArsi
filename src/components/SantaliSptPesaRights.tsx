@@ -102,7 +102,7 @@ export const SantaliSptPesaRights: React.FC = () => {
                   : 'bg-white border-stone-200 hover:border-sky-200'
               }`}
             >
-              <span className="text-[10px] uppercase tracking-wider font-bold text-sky-700">{right.sectionBadge}</span>
+              <span className="text-[11px] uppercase tracking-wider font-bold text-sky-700">{right.sectionBadge}</span>
               <h3 className="text-sm font-bold text-amber-950 mt-1">{right.actName}</h3>
               <p className="text-xs text-stone-600 mt-1">{right.hindiTitle}</p>
             </button>
@@ -120,21 +120,21 @@ export const SantaliSptPesaRights: React.FC = () => {
             </div>
 
             <div className="bg-stone-50 border border-amber-200 p-4">
-              <span className="text-[11px] uppercase tracking-wider text-amber-700 font-bold block mb-1">
+              <span className="text-[12px] uppercase tracking-wider text-amber-700 font-bold block mb-1">
                 संताली सार (Santali Devanagari):
               </span>
               <p className="text-base font-bold text-amber-950">{selectedRight.santaliSummary}</p>
             </div>
 
             <div className="bg-stone-50 border border-stone-200 p-4">
-              <span className="text-[11px] uppercase tracking-wider text-sky-700 font-bold block mb-1">
+              <span className="text-[12px] uppercase tracking-wider text-sky-700 font-bold block mb-1">
                 प्रमुख वैधानिक प्रावधान (Key Provision):
               </span>
               <p className="text-sm text-stone-900 leading-relaxed">{selectedRight.keyProvision}</p>
             </div>
 
             <div className="bg-emerald-50 border border-emerald-200 p-4">
-              <span className="text-[11px] uppercase tracking-wider text-emerald-700 font-bold block mb-1 flex items-center gap-1.5">
+              <span className="text-[12px] uppercase tracking-wider text-emerald-700 font-bold block mb-1 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4" /> व्यावहारिक उपयोग (Gram Sabha Application):
               </span>
               <p className="text-xs text-stone-900 leading-relaxed">{selectedRight.practicalExample}</p>

@@ -91,7 +91,7 @@ export const SantaliDongaBoatLore: React.FC = () => {
               <span className="text-3xl">{feat.icon}</span>
               <div>
                 <h3 className="text-sm font-bold text-amber-950">{feat.titleDev}</h3>
-                <p className="text-[11px] font-mono text-cyan-700">{feat.titleRom}</p>
+                <p className="text-[12px] font-mono text-cyan-700">{feat.titleRom}</p>
               </div>
             </button>
           ))}
@@ -114,7 +114,7 @@ export const SantaliDongaBoatLore: React.FC = () => {
               </button>
             </div>
             <p className="text-sm font-bold text-amber-950">नाई गाड़ा पेरेज दाः दो हो, डोंगा ते पारोम आलिञ दादा।</p>
-            <p className="text-[11px] font-mono text-cyan-700">Nai gada perej daḥ do ho, donga te parom aliñ dada.</p>
+            <p className="text-[12px] font-mono text-cyan-700">Nai gada perej daḥ do ho, donga te parom aliñ dada.</p>
           </div>
         </div>
 

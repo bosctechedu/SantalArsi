@@ -1498,7 +1498,7 @@ export const AdminFindReplacePanel: React.FC<AdminFindReplacePanelProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
             <span className="text-slate-500 font-semibold">त्वरित सुझाव:</span>
             {quickPresets.map((p) => (
               <button
@@ -1552,7 +1552,7 @@ export const AdminFindReplacePanel: React.FC<AdminFindReplacePanelProps> = ({
             <span>{s.label}</span>
             {findQuery && (
               <span
-                className={`px-1.5 py-0.5 rounded text-[10px] tabular-nums ${
+                className={`px-1.5 py-0.5 rounded text-[11px] tabular-nums ${
                   scope === s.id ? 'bg-amber-500 text-slate-950' : 'bg-white text-slate-700'
                 }`}
               >
@@ -1660,7 +1660,7 @@ export const AdminFindReplacePanel: React.FC<AdminFindReplacePanelProps> = ({
                     </button>
 
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-500">
+                      <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold text-slate-500">
                         <span className="tabular-nums text-slate-700">#{idx + 1}</span>
                         <span>·</span>
                         <span className="text-amber-800">{m.datasetLabel}</span>
@@ -1785,7 +1785,7 @@ export const AdminFindReplacePanel: React.FC<AdminFindReplacePanelProps> = ({
                           key={mf.path}
                           className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1"
                         >
-                          <div className="text-[11px] font-bold text-slate-500">{mf.label}</div>
+                          <div className="text-[12px] font-bold text-slate-500">{mf.label}</div>
                           <p className="text-slate-900 leading-relaxed break-words">
                             {segs.map((seg, sIdx) =>
                               seg.isMatch ? (

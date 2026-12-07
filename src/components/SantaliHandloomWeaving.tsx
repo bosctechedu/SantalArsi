@@ -338,7 +338,7 @@ export const SantaliHandloomWeaving: React.FC = () => {
                   )}
                 </div>
                 <div className="text-xs font-bold truncate">{recipe.colorName.split('(')[0]}</div>
-                <div className="text-[10px] text-stone-600 truncate mt-0.5">{recipe.sourceTree}</div>
+                <div className="text-[11px] text-stone-600 truncate mt-0.5">{recipe.sourceTree}</div>
               </button>
             ))}
           </div>
@@ -420,10 +420,10 @@ export const SantaliHandloomWeaving: React.FC = () => {
             <div>
               {/* Header Badge & Category */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="px-2.5 py-0.5 rounded-full bg-rose-100 border border-rose-500/30 text-rose-700 text-[11px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-rose-100 border border-rose-500/30 text-rose-700 text-[12px] font-bold">
                   {item.badge}
                 </span>
-                <span className="text-stone-600 text-[11px] font-medium">{item.categoryLabel}</span>
+                <span className="text-stone-600 text-[12px] font-medium">{item.categoryLabel}</span>
               </div>
 
               {/* Title & Phonetic */}

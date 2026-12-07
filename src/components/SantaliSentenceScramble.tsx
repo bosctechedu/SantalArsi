@@ -161,7 +161,7 @@ export const SantaliSentenceScramble: React.FC = () => {
           </div>
 
           <div className="px-4 py-2 rounded-xl bg-amber-50 border border-amber-300 text-right">
-            <div className="text-[10px] font-bold text-amber-800">कुल अंक (Score)</div>
+            <div className="text-[11px] font-bold text-amber-800">कुल अंक (Score)</div>
             <div className="font-mono tabular-nums text-xl font-black text-amber-950">{score}</div>
           </div>
         </div>
@@ -186,7 +186,7 @@ export const SantaliSentenceScramble: React.FC = () => {
           </div>
 
           <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1">
-            <div className="text-[11px] font-bold text-amber-900">इस हिन्दी/अंग्रेज़ी वाक्य का संताली रूप बनाएं:</div>
+            <div className="text-[12px] font-bold text-amber-900">इस हिन्दी/अंग्रेज़ी वाक्य का संताली रूप बनाएं:</div>
             <h2 className="text-lg font-bold text-slate-900">{currentPuzzle.hindiHint}</h2>
             <p className="text-xs text-slate-600 italic">{currentPuzzle.englishHint}</p>
           </div>

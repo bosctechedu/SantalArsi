@@ -2012,7 +2012,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
             className="w-full pl-10 pr-20 py-2.5 text-xs md:text-sm text-slate-800 placeholder-slate-400 bg-slate-50/80 hover:bg-slate-100 border border-slate-200/90 rounded-xl focus:outline-none transition-all cursor-pointer"
           />
           <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-            <span className="hidden sm:inline-block font-mono text-[10px] font-bold text-slate-400 bg-white border border-slate-200 px-2 py-0.5 rounded shadow-2xs">
+            <span className="hidden sm:inline-block font-mono text-[11px] font-bold text-slate-400 bg-white border border-slate-200 px-2 py-0.5 rounded shadow-2xs">
               Ctrl K
             </span>
           </div>
@@ -2070,7 +2070,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
               <div className="flex items-center gap-2">
                 <button
                   onClick={resetHeroConfig}
-                  className="text-[11px] text-slate-500 hover:text-slate-800 flex items-center gap-1"
+                  className="text-[12px] text-slate-500 hover:text-slate-800 flex items-center gap-1"
                 >
                   <RotateCcw className="w-3 h-3" /> Reset Default
                 </button>
@@ -2158,10 +2158,10 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
                   alt="BOSC"
                   className="w-5 h-5 object-contain"
                 />
-                <span className="text-[11px] font-black uppercase tracking-wider text-amber-950">
+                <span className="text-[12px] font-black uppercase tracking-wider text-amber-950">
                   BOSC Tech &amp; Edu
                 </span>
-                <span className="text-[10px] text-amber-800 font-semibold border-l border-amber-200 pl-2">
+                <span className="text-[11px] text-amber-800 font-semibold border-l border-amber-200 pl-2">
                   Official Platform
                 </span>
               </div>
@@ -2181,7 +2181,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
                 {['Type', 'Learn', 'Preserve', 'Promote'].map((pill) => (
                   <span
                     key={pill}
-                    className="px-2.5 py-1 text-[11px] font-bold text-amber-950 bg-amber-200/90 border border-amber-300 rounded-lg shadow-2xs"
+                    className="px-2.5 py-1 text-[12px] font-bold text-amber-950 bg-amber-200/90 border border-amber-300 rounded-lg shadow-2xs"
                   >
                     {pill}
                   </span>
@@ -2204,25 +2204,25 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <button
                     onClick={() => onNavigate('dashboard')}
-                    className="px-2.5 py-1.5 text-[11px] font-bold bg-white/80 hover:bg-white text-amber-950 border border-amber-300/80 rounded-lg shadow-2xs transition-colors cursor-pointer"
+                    className="px-2.5 py-1.5 text-[12px] font-bold bg-white/80 hover:bg-white text-amber-950 border border-amber-300/80 rounded-lg shadow-2xs transition-colors cursor-pointer"
                   >
                     📖 Lexicon
                   </button>
                   <button
                     onClick={() => onNavigate('calendar')}
-                    className="px-2.5 py-1.5 text-[11px] font-bold bg-white/80 hover:bg-white text-amber-950 border border-amber-300/80 rounded-lg shadow-2xs transition-colors cursor-pointer"
+                    className="px-2.5 py-1.5 text-[12px] font-bold bg-white/80 hover:bg-white text-amber-950 border border-amber-300/80 rounded-lg shadow-2xs transition-colors cursor-pointer"
                   >
                     📅 पर्व (Festivals)
                   </button>
                   <button
                     onClick={() => onNavigate('learn')}
-                    className="px-2.5 py-1.5 text-[11px] font-bold bg-white/80 hover:bg-white text-amber-950 border border-amber-300/80 rounded-lg shadow-2xs transition-colors cursor-pointer"
+                    className="px-2.5 py-1.5 text-[12px] font-bold bg-white/80 hover:bg-white text-amber-950 border border-amber-300/80 rounded-lg shadow-2xs transition-colors cursor-pointer"
                   >
                     🎓 Learn
                   </button>
                   <button
                     onClick={() => onNavigate('daily_quiz')}
-                    className="px-2.5 py-1.5 text-[11px] font-bold bg-white/80 hover:bg-white text-amber-950 border border-amber-300/80 rounded-lg shadow-2xs transition-colors cursor-pointer flex items-center gap-1"
+                    className="px-2.5 py-1.5 text-[12px] font-bold bg-white/80 hover:bg-white text-amber-950 border border-amber-300/80 rounded-lg shadow-2xs transition-colors cursor-pointer flex items-center gap-1"
                   >
                     <Flame className="w-3 h-3 text-orange-600 animate-pulse" />
                     <span>Daily Quiz</span>
@@ -2318,7 +2318,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
       <section className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-black uppercase tracking-wider">
               <Trophy className="w-3 h-3 text-amber-700" />
               <span>Top 10 Features</span>
             </span>
@@ -2363,7 +2363,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
                   <div className={`w-8 h-8 rounded-xl ${feat.color} text-white flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform`}>
                     <FeatIcon className="w-4 h-4" />
                   </div>
-                  <span className="text-[11px] font-black text-slate-400 group-hover:text-amber-600 font-mono">
+                  <span className="text-[12px] font-black text-slate-400 group-hover:text-amber-600 font-mono">
                     #{feat.num}
                   </span>
                 </div>
@@ -2371,7 +2371,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
                   <h3 className="text-xs font-extrabold text-slate-900 group-hover:text-amber-800 line-clamp-1">
                     {feat.title}
                   </h3>
-                  <p className="text-[11px] text-slate-600 mt-0.5 line-clamp-2 leading-snug">
+                  <p className="text-[12px] text-slate-600 mt-0.5 line-clamp-2 leading-snug">
                     {feat.sub}
                   </p>
                 </div>
@@ -2393,13 +2393,13 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
               className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-rose-50/70 to-white text-slate-900 cursor-pointer shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex items-center justify-between border border-amber-200 group"
             >
               <div className="space-y-1">
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[10px] uppercase tracking-wider inline-block">
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] uppercase tracking-wider inline-block">
                   ✨ नया स्टूडियो (HD Card)
                 </span>
                 <h3 className="font-black text-sm text-slate-900 group-hover:text-amber-800">
                   सोशल मीडिया कार्ड व पोस्टर
                 </h3>
-                <p className="text-[11px] text-slate-600 leading-snug">
+                <p className="text-[12px] text-slate-600 leading-snug">
                   सोहराय भित्तिचित्र, संताली विचार व WhatsApp स्टेटस HD शेयर
                 </p>
               </div>
@@ -2413,14 +2413,14 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
               className="p-4 rounded-2xl bg-gradient-to-r from-sky-50 via-indigo-50/70 to-white text-slate-900 cursor-pointer shadow-xs hover:shadow-md transition-all hover:scale-[1.01] flex items-center justify-between border border-sky-200 group"
             >
               <div className="space-y-1">
-                <span className="text-[10px] font-bold text-indigo-800 uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-indigo-800 uppercase tracking-wider block">
                   लाइव पंचांग · {nextFestival.dateLabel} ·{' '}
                   {nextFestival.daysLeft === 0 ? 'आज महापर्व!' : `${nextFestival.daysLeft} दिन शेष`}
                 </span>
                 <h3 className="font-black text-sm text-slate-900 group-hover:text-indigo-800">
                   चंद्र पंचांग व महापर्व टाइमर
                 </h3>
-                <p className="text-[11px] text-slate-600 leading-snug">
+                <p className="text-[12px] text-slate-600 leading-snug">
                   आगामी: {nextFestival.nameDev} (तिथि एडिट व लाइव काउंटडाउन)
                 </p>
               </div>
@@ -2438,12 +2438,12 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
                   <Sparkles className="w-4 h-4 text-amber-600" />
                   <span>Interactive Cultural &amp; Learning Modules</span>
                 </h2>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[12px] text-slate-500">
                   संताली भाषा, संस्कृति, शिल्प, प्रकृति और लोक-मनोरंजन के सभी मॉड्यूल्स
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-amber-900 font-black bg-amber-100/80 px-3 py-1 rounded-full border border-amber-300 shadow-2xs">
+                <span className="text-[12px] text-amber-900 font-black bg-amber-100/80 px-3 py-1 rounded-full border border-amber-300 shadow-2xs">
                   {filteredFeatureCards.length} / {featureCards.length} मॉड्यूल्स (Live)
                 </span>
               </div>
@@ -2515,12 +2515,12 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
                       <h3 className="text-xs font-bold text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-1">
                         {card.title}
                       </h3>
-                      <p className="text-[10px] text-slate-500 line-clamp-2 mt-0.5 leading-snug">
+                      <p className="text-[11px] text-slate-500 line-clamp-2 mt-0.5 leading-snug">
                         {card.subtitle}
                       </p>
                     </div>
 
-                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-semibold text-slate-600 group-hover:text-amber-800">
+                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-600 group-hover:text-amber-800">
                       <span>{card.actionText}</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -2553,7 +2553,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
 
           {/* Quick Tools Row with Professional Icons */}
           <div className="p-3.5 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-slate-500">
               Quick Tools:
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -2637,7 +2637,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
                 Language &amp; Script
               </h3>
-              <span className="text-[10px] text-slate-400">3 Languages</span>
+              <span className="text-[11px] text-slate-400">3 Languages</span>
             </div>
 
             <div className="grid grid-cols-3 gap-1.5 text-xs">
@@ -2682,7 +2682,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
               </h3>
               <button
                 onClick={() => onNavigate('dashboard')}
-                className="text-[11px] text-sky-600 hover:underline font-semibold"
+                className="text-[12px] text-sky-600 hover:underline font-semibold"
               >
                 View all ({words.length.toLocaleString()}) →
               </button>
@@ -2704,11 +2704,11 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
                         <span className="text-xs font-bold text-slate-900 group-hover:text-amber-800">
                           {word.wordRoman}
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[12px] text-slate-400">
                           ({word.wordDevanagari})
                         </span>
                       </div>
-                      <p className="text-[10px] text-slate-500">
+                      <p className="text-[11px] text-slate-500">
                         {word.phonetic} · {word.meaningEnglish} · {word.meaningHindi.split(',')[0]}
                       </p>
                     </div>
@@ -2734,7 +2734,7 @@ export const Dashboard: React.FC<DashboardProps> = React.memo(({
               <p className="text-xs italic text-amber-950 font-serif leading-relaxed">
                 "Santali bhasha, amag gorob, jioom m or katna."
               </p>
-              <p className="text-[10px] text-slate-500 font-medium mt-0.5">
+              <p className="text-[11px] text-slate-500 font-medium mt-0.5">
                 — Santal आ़रसी · BOSC Tech &amp; Edu
               </p>
             </div>

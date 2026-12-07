@@ -265,13 +265,13 @@ export const SantaliArcheryGameSimulator: React.FC = () => {
             {/* Top Question Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-50/70 p-4 rounded-2xl border border-amber-200">
               <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
                   लक्ष्य प्रश्न #{currentIdx + 1} / {ARCHERY_CHALLENGES.length}
                 </span>
                 <h3 className="text-base sm:text-lg font-black text-slate-900">
                   {currentChallenge.promptHindi}
                 </h3>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   संकेत: {currentChallenge.hint}
                 </p>
               </div>
@@ -310,7 +310,7 @@ export const SantaliArcheryGameSimulator: React.FC = () => {
                     >
                       <div className="flex items-center justify-between">
                         <div className="space-y-1">
-                          <span className="text-[10px] font-mono text-slate-500">
+                          <span className="text-[11px] font-mono text-slate-500">
                             लक्ष्य #{idx + 1}
                           </span>
                           <h4 className="text-xl font-black text-amber-900 group-hover:text-amber-950">

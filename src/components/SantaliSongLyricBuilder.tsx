@@ -265,7 +265,7 @@ export const SantaliSongLyricBuilder: React.FC = () => {
               onClick={() => loadPreset(p)}
               className="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-left cursor-pointer transition-colors"
             >
-              <span className="text-[10px] font-bold text-amber-800 block">{p.ragaStyle}</span>
+              <span className="text-[11px] font-bold text-amber-800 block">{p.ragaStyle}</span>
               <span className="text-xs font-black text-slate-900">{p.title}</span>
             </button>
           ))}
@@ -313,7 +313,7 @@ export const SantaliSongLyricBuilder: React.FC = () => {
           <div className="space-y-2">
             {lines.map((line, idx) => (
               <div key={idx} className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-500">पंक्ति {idx + 1}</label>
+                <label className="text-[12px] font-bold text-slate-500">पंक्ति {idx + 1}</label>
                 <input
                   type="text"
                   value={line}
@@ -327,7 +327,7 @@ export const SantaliSongLyricBuilder: React.FC = () => {
 
           {/* Rhyme Word Helper */}
           <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
-            <span className="text-[11px] font-bold text-amber-900 flex items-center gap-1">
+            <span className="text-[12px] font-bold text-amber-900 flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5" />
               <span>पंक्ति {activeLineIdx + 1} में तुकांत संताली शब्द जोड़ें:</span>
             </span>
@@ -339,7 +339,7 @@ export const SantaliSongLyricBuilder: React.FC = () => {
                   onClick={() => appendRhymeWord(r.word)}
                   className="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-xs font-bold text-slate-800 cursor-pointer"
                 >
-                  {r.word} <span className="text-[10px] text-slate-500">({r.hint})</span>
+                  {r.word} <span className="text-[11px] text-slate-500">({r.hint})</span>
                 </button>
               ))}
             </div>
@@ -349,12 +349,12 @@ export const SantaliSongLyricBuilder: React.FC = () => {
         {/* Live Bilingual Preview & Export */}
         <div className="lg:col-span-5 bg-white rounded-2xl border border-amber-200 p-5 shadow-xs space-y-4">
           <div className="border-b border-amber-100 pb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">{ragaStyle}</span>
+            <span className="text-[12px] font-bold uppercase tracking-wider text-amber-800">{ragaStyle}</span>
             <h3 className="text-lg font-black text-slate-900">{title}</h3>
           </div>
 
           <div className="space-y-1.5 bg-amber-50/60 p-4 rounded-2xl border border-amber-200">
-            <span className="text-[10px] font-bold uppercase text-amber-900 block">संताली देवनागरी</span>
+            <span className="text-[11px] font-bold uppercase text-amber-900 block">संताली देवनागरी</span>
             {lines.map((l, i) => (
               <p key={i} className="text-sm font-black text-slate-900 leading-relaxed">
                 {l}
@@ -363,7 +363,7 @@ export const SantaliSongLyricBuilder: React.FC = () => {
           </div>
 
           <div className="space-y-1.5 bg-indigo-50/60 p-4 rounded-2xl border border-indigo-200">
-            <span className="text-[10px] font-bold uppercase text-indigo-900 block">ओल चिकी (Ol Chiki)</span>
+            <span className="text-[11px] font-bold uppercase text-indigo-900 block">ओल चिकी (Ol Chiki)</span>
             {lines.map((l, i) => (
               <p key={i} className="text-sm font-bold text-indigo-950 leading-relaxed">
                 {toOlChikiAuto(l)}
@@ -419,7 +419,7 @@ export const SantaliSongLyricBuilder: React.FC = () => {
               <div key={s.id} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-bold text-amber-800">{s.ragaStyle}</span>
+                    <span className="text-[11px] font-bold text-amber-800">{s.ragaStyle}</span>
                     <h4 className="text-xs font-black text-slate-900">{s.title}</h4>
                   </div>
                   <div className="flex items-center gap-1">
@@ -439,7 +439,7 @@ export const SantaliSongLyricBuilder: React.FC = () => {
                     </button>
                   </div>
                 </div>
-                <p className="text-[11px] text-slate-700 whitespace-pre-line">{s.lines.join('\n')}</p>
+                <p className="text-[12px] text-slate-700 whitespace-pre-line">{s.lines.join('\n')}</p>
               </div>
             ))}
           </div>

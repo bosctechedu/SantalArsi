@@ -300,7 +300,7 @@ export const SantaliTenseSuffixDrill: React.FC = () => {
               <p className="text-lg font-bold text-slate-900">{current.hindiPrompt}</p>
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 mt-2 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800 block mb-0.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-sky-800 block mb-0.5">
                     संताली वाक्य (देवनागरी लिपि)
                   </span>
                   <p className="text-xl font-bold text-slate-900">

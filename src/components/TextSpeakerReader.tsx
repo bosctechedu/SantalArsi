@@ -272,7 +272,7 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 flex flex-wrap items-center gap-2">
               <span>सार्वभौमिक पाठ वाचक (Text Speaker &amp; Full Reader)</span>
-              <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
+              <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
                 Santali · Hindi · English
               </span>
             </h2>
@@ -329,7 +329,7 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
 
       {/* Preset Phrases Strip */}
       <div className="space-y-1.5">
-        <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+        <label className="text-[12px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
           <Sparkles className="w-3 h-3 text-amber-600" />
           <span>त्वरित संताली, हिन्दी व English वाक्य (चुनते ही पूरा पढ़ें):</span>
         </label>
@@ -372,7 +372,7 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
 
         {inputText.trim() && readingLangMode === 'english' ? (
           <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 font-semibold">
-            <span className="text-[10px] font-bold uppercase text-emerald-800 block">
+            <span className="text-[11px] font-bold uppercase text-emerald-800 block">
               English Voice Mode Active (Natural English Pronunciation)
             </span>
             <p className="truncate">{inputText}</p>
@@ -380,13 +380,13 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
         ) : inputText.trim() ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div className="p-2.5 rounded-xl bg-sky-50/70 border border-sky-200">
-              <span className="text-[10px] font-bold uppercase text-sky-900 block">
+              <span className="text-[11px] font-bold uppercase text-sky-900 block">
                 संताली देवनागरी लिपि
               </span>
               <p className="text-slate-900 font-semibold truncate">{devanagariPreview}</p>
             </div>
             <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200">
-              <span className="text-[10px] font-bold uppercase text-amber-900 block">
+              <span className="text-[11px] font-bold uppercase text-amber-900 block">
                 ओल चिकी लिपि (ᱚᱞ ᱪᱤᱠᱤ)
               </span>
               <p className="text-amber-950 font-semibold truncate">{olChikiPreview}</p>
@@ -413,7 +413,7 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
         {/* Word Chips Preview so user sees every word clearly */}
         {!compact && wordsPreview.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200/70">
-            <span className="text-[11px] font-bold text-slate-500 mr-1">पाठ के शब्द ({wordsPreview.length}):</span>
+            <span className="text-[12px] font-bold text-slate-500 mr-1">पाठ के शब्द ({wordsPreview.length}):</span>
             {wordsPreview.slice(0, 24).map((w, i) => {
               const isHighlighted = activeChunkText && activeChunkText.includes(w.replace(/[।.,?!]/g, ''));
               return (
@@ -432,7 +432,7 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
               );
             })}
             {wordsPreview.length > 24 && (
-              <span className="text-[11px] text-slate-400 font-semibold">+{wordsPreview.length - 24} और शब्द</span>
+              <span className="text-[12px] text-slate-400 font-semibold">+{wordsPreview.length - 24} और शब्द</span>
             )}
           </div>
         )}
@@ -493,7 +493,7 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <label className="space-y-1 block">
-            <span className="text-[11px] font-bold text-slate-700 block">
+            <span className="text-[12px] font-bold text-slate-700 block">
               हिन्दी + संताली आवाज़ (Hindi &amp; Santali Voice):
             </span>
             <select
@@ -517,7 +517,7 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
           </label>
 
           <label className="space-y-1 block">
-            <span className="text-[11px] font-bold text-slate-700 block">
+            <span className="text-[12px] font-bold text-slate-700 block">
               अंग्रेज़ी आवाज़ (English Voice):
             </span>
             <select
@@ -541,7 +541,7 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
           </label>
         </div>
 
-        <p className="text-[11px] text-emerald-900/90 leading-snug">
+        <p className="text-[12px] text-emerald-900/90 leading-snug">
           टिप: सर्वश्रेष्ठ प्राकृतिक महिला आवाज़ के लिए Microsoft Edge (Swara + Neerja Natural) या Chrome (Google हिन्दी) में यह ऑटोमैटिक चलता है।
         </p>
       </div>
@@ -566,7 +566,7 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
             }}
             className="w-full accent-amber-600 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-slate-400">
+          <div className="flex justify-between text-[11px] text-slate-400">
             <span>धीमी (स्पष्ट)</span>
             <span>सामान्य</span>
             <span>तेज़</span>
@@ -591,7 +591,7 @@ export const TextSpeakerReader: React.FC<{ compact?: boolean }> = ({ compact = f
             }}
             className="w-full accent-amber-600 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-slate-400">
+          <div className="flex justify-between text-[11px] text-slate-400">
             <span>पुरुष गंभीर स्वर</span>
             <span>संतुलित</span>
             <span>महिला उच्च स्वर</span>

@@ -68,7 +68,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose })
               <MessageSquareHeart className="w-6 h-6 text-amber-100" />
             </div>
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-200">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-amber-200">
                 Community Voice &amp; Ideas
               </span>
               <h2 className="text-lg font-black tracking-tight text-white flex items-center gap-2">
@@ -98,14 +98,14 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose })
                   <h3 className="text-sm font-bold text-amber-950">
                     Johar! Welcome to Santal आ़रसी Feedback!
                   </h3>
-                  <span className="text-[10px] font-serif font-bold px-2 py-0.5 bg-amber-200/70 text-amber-900 rounded-md">
+                  <span className="text-[11px] font-serif font-bold px-2 py-0.5 bg-amber-200/70 text-amber-900 rounded-md">
                     सागुनदाराम
                   </span>
                 </div>
                 <p className="text-xs text-amber-900/90 leading-relaxed">
                   We warmly welcome your voice! Whether you wish to recommend new Santali words, correct a translation, refine Santali Devanagari characters, or share your appreciation, your feedback is deeply valued.
                 </p>
-                <p className="text-[11px] font-semibold text-amber-800 pt-0.5">
+                <p className="text-[12px] font-semibold text-amber-800 pt-0.5">
                   “Our Language, Our Identity, Our Pride · BOSC Tech &amp; Edu”
                 </p>
               </div>
@@ -144,7 +144,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose })
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">
               {/* Category Picker */}
               <div>
-                <label className="font-bold text-slate-700 block mb-1.5 uppercase tracking-wider text-[11px]">
+                <label className="font-bold text-slate-700 block mb-1.5 uppercase tracking-wider text-[12px]">
                   What would you like to share?
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -172,7 +172,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose })
 
               {/* Star Rating */}
               <div>
-                <label className="font-bold text-slate-700 block mb-1 uppercase tracking-wider text-[11px]">
+                <label className="font-bold text-slate-700 block mb-1 uppercase tracking-wider text-[12px]">
                   Experience Rating
                 </label>
                 <div className="flex items-center gap-1.5">
@@ -235,7 +235,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose })
               <div>
                 <label className="font-semibold text-slate-700 block mb-1 flex items-center justify-between">
                   <span>Your Message / Suggestion / Word</span>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[11px] text-slate-400">
                     Supports Santali Devanagari &amp; Roman
                   </span>
                 </label>

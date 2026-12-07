@@ -541,7 +541,7 @@ export const SantaliDocumentBookReader: React.FC = () => {
 
                     {showDevanagariLines && toDevanagariAuto(para) !== para && (
                       <p className="text-sm text-sky-950 bg-sky-50/80 px-3 py-2 rounded-xl border border-sky-200/80 leading-relaxed font-semibold">
-                        <span className="text-[10px] uppercase tracking-wider text-sky-800 font-bold block mb-0.5">
+                        <span className="text-[11px] uppercase tracking-wider text-sky-800 font-bold block mb-0.5">
                           संताली (देवनागरी लिपि)
                         </span>
                         {toDevanagariAuto(para)}
@@ -550,7 +550,7 @@ export const SantaliDocumentBookReader: React.FC = () => {
 
                     {showOlChikiLines && (
                       <p className="text-sm text-amber-900 bg-white/80 px-3 py-2 rounded-xl border border-amber-200/70 leading-relaxed font-semibold">
-                        <span className="text-[10px] uppercase tracking-wider text-amber-700 font-bold block mb-0.5">
+                        <span className="text-[11px] uppercase tracking-wider text-amber-700 font-bold block mb-0.5">
                           ओल चिकी लिपि (ᱚᱞ ᱪᱤᱠᱤ)
                         </span>
                         {toOlChikiAuto(para)}

@@ -2281,7 +2281,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               <X className="w-4 h-4" />
             </button>
           ) : (
-            <div className="hidden sm:flex items-center gap-1 text-[11px] font-mono font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-lg border border-slate-200">
+            <div className="hidden sm:flex items-center gap-1 text-[12px] font-mono font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-lg border border-slate-200">
               <span>ESC</span>
             </div>
           )}
@@ -2305,7 +2305,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             </div>
 
             {/* Language Switcher for Voice Search */}
-            <div className="flex items-center gap-1.5 text-[11px]">
+            <div className="flex items-center gap-1.5 text-[12px]">
               <span className="text-slate-500 font-medium">भाषा:</span>
               <button
                 type="button"
@@ -2452,7 +2452,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                           </span>
                         )}
                         {item.category && (
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                             • {highlightMatch(item.category, query)}
                           </span>
                         )}
@@ -2463,7 +2463,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                       </p>
 
                       {item.description && (
-                        <p className="text-[11px] text-slate-500 line-clamp-1 italic">
+                        <p className="text-[12px] text-slate-500 line-clamp-1 italic">
                           {highlightMatch(item.description, query)}
                         </p>
                       )}
@@ -2487,7 +2487,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
                     <div className="hidden sm:flex items-center text-xs font-bold text-slate-400">
                       {isSelected ? (
-                        <span className="flex items-center gap-1 text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded-md font-mono text-[10px]">
+                        <span className="flex items-center gap-1 text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded-md font-mono text-[11px]">
                           <span>ENTER</span>
                           <CornerDownLeft className="w-3 h-3" />
                         </span>
@@ -2503,25 +2503,25 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
         </div>
 
         {/* Footer shortcuts helper */}
-        <div className="p-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between text-[11px] text-slate-500 px-4">
+        <div className="p-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between text-[12px] text-slate-500 px-4">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[10px]">
+              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[11px]">
                 ↑
               </kbd>
-              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[10px]">
+              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[11px]">
                 ↓
               </kbd>
               <span>to navigate</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[10px]">
+              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[11px]">
                 Enter
               </kbd>
               <span>to open</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[10px]">
+              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[11px]">
                 ESC
               </kbd>
               <span>to close</span>

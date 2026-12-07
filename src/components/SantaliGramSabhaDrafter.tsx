@@ -1587,7 +1587,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                   >
                     <div>
                       <p className="font-bold text-slate-900 line-clamp-1">{d.title}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5 font-mono tabular-nums">
+                      <p className="text-[12px] text-slate-500 mt-0.5 font-mono tabular-nums">
                         दिनांक: {formatDisplayDate(d.docDate)} · सेव: {d.savedAt}
                       </p>
                     </div>
@@ -1645,7 +1645,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                     key={tab.id}
                     type="button"
                     onClick={() => setEditorTab(tab.id)}
-                    className={`py-2 px-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer truncate ${
+                    className={`py-2 px-1.5 rounded-lg text-[12px] font-bold transition-colors cursor-pointer truncate ${
                       editorTab === tab.id
                         ? 'bg-white text-slate-900 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
@@ -1665,7 +1665,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                       <button
                         type="button"
                         onClick={handleSaveVillageProfile}
-                        className="text-[11px] font-semibold text-emerald-700 hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-[12px] font-semibold text-emerald-700 hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         <BookmarkCheck className="w-3.5 h-3.5" />
                         <span>गाँव याद रखें</span>
@@ -1677,7 +1677,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                           setIsDirectEdit(false);
                           setCustomBodyOverride('');
                         }}
-                        className="text-[11px] font-semibold text-amber-800 hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-[12px] font-semibold text-amber-800 hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         <RotateCcw className="w-3 h-3" />
                         <span>रीसेट</span>
@@ -1701,7 +1701,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                           key={lm.id}
                           type="button"
                           onClick={() => setLanguageMode(lm.id)}
-                          className={`py-1.5 px-2 rounded-md text-[11px] font-semibold cursor-pointer ${
+                          className={`py-1.5 px-2 rounded-md text-[12px] font-semibold cursor-pointer ${
                             languageMode === lm.id
                               ? 'bg-white text-slate-900 shadow-xs'
                               : 'text-slate-600 hover:text-slate-900'
@@ -1851,7 +1851,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                       <button
                         type="button"
                         onClick={handleToggleVoiceDictation}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors ${
+                        className={`px-2.5 py-1 rounded-lg text-[12px] font-bold flex items-center gap-1 cursor-pointer transition-colors ${
                           isListeningVoice
                             ? 'bg-rose-600 text-white'
                             : 'bg-amber-100 hover:bg-amber-200 text-amber-900'
@@ -1863,7 +1863,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                     </div>
 
                     {voiceStatusMsg && (
-                      <p className="text-[11px] font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                      <p className="text-[12px] font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
                         {voiceStatusMsg}
                       </p>
                     )}
@@ -1880,7 +1880,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                           key={chip}
                           type="button"
                           onClick={() => setSubjectDetail(chip)}
-                          className="px-2 py-1 rounded-md bg-slate-100 hover:bg-amber-50 border border-slate-200 text-[10.5px] text-slate-700 cursor-pointer text-left"
+                          className="px-2 py-1 rounded-md bg-slate-100 hover:bg-amber-50 border border-slate-200 text-[11.5px] text-slate-700 cursor-pointer text-left"
                         >
                           {chip}
                         </button>
@@ -1893,7 +1893,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                           type="button"
                           onClick={() => handleInsertSantaliTerm(item.term)}
                           title={item.hint}
-                          className="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[10.5px] font-semibold cursor-pointer"
+                          className="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[11.5px] font-semibold cursor-pointer"
                         >
                           + {item.term}
                         </button>
@@ -1923,7 +1923,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                       <div className="space-y-2">
                         {landPlots.map((p, idx) => (
                           <div key={p.id} className="p-2.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
-                            <div className="flex items-center justify-between text-[11px] font-bold text-slate-700">
+                            <div className="flex items-center justify-between text-[12px] font-bold text-slate-700">
                               <span>भूमि खंड #{idx + 1}</span>
                               <button
                                 type="button"
@@ -1938,19 +1938,19 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                                 value={p.khataNo}
                                 onChange={(e) => handleUpdateLandPlot(p.id, 'khataNo', e.target.value)}
                                 placeholder="खाता नं."
-                                className="px-2 py-1 border border-slate-200 rounded text-[11px]"
+                                className="px-2 py-1 border border-slate-200 rounded text-[12px]"
                               />
                               <input
                                 value={p.plotNo}
                                 onChange={(e) => handleUpdateLandPlot(p.id, 'plotNo', e.target.value)}
                                 placeholder="प्लॉट / खेसरा"
-                                className="px-2 py-1 border border-slate-200 rounded text-[11px]"
+                                className="px-2 py-1 border border-slate-200 rounded text-[12px]"
                               />
                               <input
                                 value={p.area}
                                 onChange={(e) => handleUpdateLandPlot(p.id, 'area', e.target.value)}
                                 placeholder="रकबा"
-                                className="px-2 py-1 border border-slate-200 rounded text-[11px]"
+                                className="px-2 py-1 border border-slate-200 rounded text-[12px]"
                               />
                             </div>
                             <div className="grid grid-cols-2 gap-1.5">
@@ -1958,25 +1958,25 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                                 value={p.north}
                                 onChange={(e) => handleUpdateLandPlot(p.id, 'north', e.target.value)}
                                 placeholder="उत्तर चौहद्दी"
-                                className="px-2 py-1 border border-slate-200 rounded text-[11px]"
+                                className="px-2 py-1 border border-slate-200 rounded text-[12px]"
                               />
                               <input
                                 value={p.south}
                                 onChange={(e) => handleUpdateLandPlot(p.id, 'south', e.target.value)}
                                 placeholder="दक्षिण चौहद्दी"
-                                className="px-2 py-1 border border-slate-200 rounded text-[11px]"
+                                className="px-2 py-1 border border-slate-200 rounded text-[12px]"
                               />
                               <input
                                 value={p.east}
                                 onChange={(e) => handleUpdateLandPlot(p.id, 'east', e.target.value)}
                                 placeholder="पूर्व चौहद्दी"
-                                className="px-2 py-1 border border-slate-200 rounded text-[11px]"
+                                className="px-2 py-1 border border-slate-200 rounded text-[12px]"
                               />
                               <input
                                 value={p.west}
                                 onChange={(e) => handleUpdateLandPlot(p.id, 'west', e.target.value)}
                                 placeholder="पश्चिम चौहद्दी"
-                                className="px-2 py-1 border border-slate-200 rounded text-[11px]"
+                                className="px-2 py-1 border border-slate-200 rounded text-[12px]"
                               />
                             </div>
                           </div>
@@ -1984,7 +1984,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                         <button
                           type="button"
                           onClick={handleAddLandPlot}
-                          className="w-full py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-[11px] font-semibold cursor-pointer"
+                          className="w-full py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-[12px] font-semibold cursor-pointer"
                         >
                           + एक और प्लॉट / चौहद्दी जोड़ें
                         </button>
@@ -2011,7 +2011,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                           value={beneficiaryFamilies}
                           onChange={(e) => setBeneficiaryFamilies(e.target.value)}
                           placeholder="लाभान्वित परिवारों की संख्या"
-                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-[11px]"
+                          className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-[12px]"
                         />
                         {estimateRows.map((r) => (
                           <div key={r.id} className="grid grid-cols-12 gap-1.5 items-center">
@@ -2019,20 +2019,20 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                               value={r.item}
                               onChange={(e) => handleUpdateEstimateRow(r.id, 'item', e.target.value)}
                               placeholder="मद विवरण"
-                              className="col-span-5 px-2 py-1 border border-slate-200 rounded bg-white text-[11px]"
+                              className="col-span-5 px-2 py-1 border border-slate-200 rounded bg-white text-[12px]"
                             />
                             <input
                               value={r.quantity}
                               onChange={(e) => handleUpdateEstimateRow(r.id, 'quantity', e.target.value)}
                               placeholder="मात्रा"
-                              className="col-span-3 px-2 py-1 border border-slate-200 rounded bg-white text-[11px]"
+                              className="col-span-3 px-2 py-1 border border-slate-200 rounded bg-white text-[12px]"
                             />
                             <input
                               type="number"
                               value={r.amount}
                               onChange={(e) => handleUpdateEstimateRow(r.id, 'amount', Number(e.target.value))}
                               placeholder="₹ राशि"
-                              className="col-span-3 px-2 py-1 border border-slate-200 rounded bg-white text-[11px] font-mono tabular-nums"
+                              className="col-span-3 px-2 py-1 border border-slate-200 rounded bg-white text-[12px] font-mono tabular-nums"
                             />
                             <button
                               type="button"
@@ -2046,7 +2046,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                         <button
                           type="button"
                           onClick={handleAddEstimateRow}
-                          className="w-full py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-[11px] font-semibold cursor-pointer"
+                          className="w-full py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-[12px] font-semibold cursor-pointer"
                         >
                           + बजट मद जोड़ें (कुल: ₹ {totalEstimateAmount.toLocaleString('en-IN')})
                         </button>
@@ -2075,19 +2075,19 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                               value={l.generation}
                               onChange={(e) => handleUpdateLineageRow(l.id, 'generation', e.target.value)}
                               placeholder="पीढ़ी"
-                              className="col-span-4 px-2 py-1 border border-slate-200 rounded bg-white text-[11px]"
+                              className="col-span-4 px-2 py-1 border border-slate-200 rounded bg-white text-[12px]"
                             />
                             <input
                               value={l.name}
                               onChange={(e) => handleUpdateLineageRow(l.id, 'name', e.target.value)}
                               placeholder="नाम"
-                              className="col-span-4 px-2 py-1 border border-slate-200 rounded bg-white text-[11px]"
+                              className="col-span-4 px-2 py-1 border border-slate-200 rounded bg-white text-[12px]"
                             />
                             <input
                               value={l.relation}
                               onChange={(e) => handleUpdateLineageRow(l.id, 'relation', e.target.value)}
                               placeholder="संबंध"
-                              className="col-span-3 px-2 py-1 border border-slate-200 rounded bg-white text-[11px]"
+                              className="col-span-3 px-2 py-1 border border-slate-200 rounded bg-white text-[12px]"
                             />
                             <button
                               type="button"
@@ -2101,7 +2101,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                         <button
                           type="button"
                           onClick={handleAddLineageRow}
-                          className="w-full py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-[11px] font-semibold cursor-pointer"
+                          className="w-full py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-[12px] font-semibold cursor-pointer"
                         >
                           + वंशावली पीढ़ी जोड़ें
                         </button>
@@ -2116,7 +2116,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                     </label>
                     <div className="space-y-1.5">
                       {QUICK_ENCLOSURES.map((item) => (
-                        <label key={item} className="flex items-start gap-2 text-[11px] text-slate-700 cursor-pointer">
+                        <label key={item} className="flex items-start gap-2 text-[12px] text-slate-700 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={selectedEnclosures.includes(item)}
@@ -2132,12 +2132,12 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                         value={customEnclosureInput}
                         onChange={(e) => setCustomEnclosureInput(e.target.value)}
                         placeholder="अन्य संलग्नक लिखें..."
-                        className="flex-1 px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-[11px]"
+                        className="flex-1 px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-[12px]"
                       />
                       <button
                         type="button"
                         onClick={handleAddCustomEnclosure}
-                        className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-[11px] font-semibold cursor-pointer"
+                        className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-[12px] font-semibold cursor-pointer"
                       >
                         + जोड़ें
                       </button>
@@ -2159,7 +2159,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                       <button
                         type="button"
                         onClick={handleClearActiveSignature}
-                        className="text-[11px] font-semibold text-rose-700 hover:underline cursor-pointer"
+                        className="text-[12px] font-semibold text-rose-700 hover:underline cursor-pointer"
                       >
                         साफ़ करें
                       </button>
@@ -2169,7 +2169,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                       <button
                         type="button"
                         onClick={() => setActiveSigner('applicant')}
-                        className={`py-1 rounded text-[11px] font-semibold cursor-pointer ${
+                        className={`py-1 rounded text-[12px] font-semibold cursor-pointer ${
                           activeSigner === 'applicant' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                         }`}
                       >
@@ -2178,7 +2178,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                       <button
                         type="button"
                         onClick={() => setActiveSigner('majhi')}
-                        className={`py-1 rounded text-[11px] font-semibold cursor-pointer ${
+                        className={`py-1 rounded text-[12px] font-semibold cursor-pointer ${
                           activeSigner === 'majhi' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                         }`}
                       >
@@ -2196,7 +2196,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                       onPointerLeave={handleSigPointerUp}
                       className="w-full h-28 bg-white border border-dashed border-slate-300 rounded-lg touch-none cursor-crosshair"
                     />
-                    <p className="text-[10.5px] text-slate-500">
+                    <p className="text-[11.5px] text-slate-500">
                       माउस या उंगली से ऊपर बॉक्स में हस्ताक्षर करें — यह सीधे A4 प्रिंट शीट पर जुड़ जाएगा।
                     </p>
                   </div>
@@ -2218,7 +2218,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                         value={stampTitle}
                         onChange={(e) => setStampTitle(e.target.value)}
                         placeholder="मुहर शीर्षक (जैसे: मांझी हाड़ाम · ग्राम सभा)"
-                        className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-[11px]"
+                        className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-[12px]"
                       />
                     )}
                   </div>
@@ -2252,7 +2252,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
 
                     {includeAttendanceTable && (
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between text-[11px]">
+                        <div className="flex items-center justify-between text-[12px]">
                           <span className="text-slate-600 font-medium">खाली हस्ताक्षर पंक्तियाँ:</span>
                           <select
                             value={blankAttendanceRows}
@@ -2270,7 +2270,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                           {attendanceList.map((m, idx) => (
                             <div
                               key={m.id}
-                              className="flex items-center justify-between gap-2 bg-white px-2.5 py-1 rounded border border-slate-200 text-[11px]"
+                              className="flex items-center justify-between gap-2 bg-white px-2.5 py-1 rounded border border-slate-200 text-[12px]"
                             >
                               <span className="truncate">
                                 <strong className="font-mono tabular-nums">{idx + 1}.</strong> {m.name} ({m.roleOrClan})
@@ -2291,19 +2291,19 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                             value={newAttName}
                             onChange={(e) => setNewAttName(e.target.value)}
                             placeholder="सदस्य का नाम"
-                            className="px-2 py-1.5 border border-slate-200 rounded-lg bg-white text-[11px]"
+                            className="px-2 py-1.5 border border-slate-200 rounded-lg bg-white text-[12px]"
                           />
                           <input
                             value={newAttRole}
                             onChange={(e) => setNewAttRole(e.target.value)}
                             placeholder="पद / पारिस"
-                            className="px-2 py-1.5 border border-slate-200 rounded-lg bg-white text-[11px]"
+                            className="px-2 py-1.5 border border-slate-200 rounded-lg bg-white text-[12px]"
                           />
                         </div>
                         <button
                           type="button"
                           onClick={handleAddAttendanceMember}
-                          className="w-full py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
+                          className="w-full py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[12px] font-bold flex items-center justify-center gap-1 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>सदस्य जोड़ें</span>
@@ -2323,7 +2323,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                       <button
                         type="button"
                         onClick={handleAddToRegister}
-                        className="px-2.5 py-1 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-[11px] font-bold cursor-pointer"
+                        className="px-2.5 py-1 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-[12px] font-bold cursor-pointer"
                       >
                         + वर्तमान दर्ज करें
                       </button>
@@ -2331,7 +2331,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                         <button
                           type="button"
                           onClick={handleExportRegisterCsv}
-                          className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-[11px] font-bold cursor-pointer"
+                          className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-[12px] font-bold cursor-pointer"
                         >
                           CSV (Excel)
                         </button>
@@ -2350,7 +2350,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                           <div className="flex items-start justify-between gap-2">
                             <div>
                               <p className="font-bold text-slate-900 text-xs">{r.templateLabel}</p>
-                              <p className="text-[11px] text-slate-500 font-mono tabular-nums">
+                              <p className="text-[12px] text-slate-500 font-mono tabular-nums">
                                 {r.refNumber} · {formatDisplayDate(r.docDate)} · {r.applicantName}
                               </p>
                             </div>
@@ -2362,14 +2362,14 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
-                          <p className="text-[11px] text-slate-700 line-clamp-2">{r.subject}</p>
+                          <p className="text-[12px] text-slate-700 line-clamp-2">{r.subject}</p>
                           <div className="grid grid-cols-12 gap-1.5 pt-1">
                             <select
                               value={r.status}
                               onChange={(e) =>
                                 handleUpdateRegisterStatus(r.id, e.target.value as ApplicationStatus)
                               }
-                              className="col-span-5 px-2 py-1 border border-slate-200 rounded bg-white text-[11px] font-semibold"
+                              className="col-span-5 px-2 py-1 border border-slate-200 rounded bg-white text-[12px] font-semibold"
                             >
                               <option value="तैयार">तैयार</option>
                               <option value="जमा किया गया">जमा किया गया</option>
@@ -2381,7 +2381,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                               value={r.remarks}
                               onChange={(e) => handleUpdateRegisterRemarks(r.id, e.target.value)}
                               placeholder="फ़ॉलो-अप टिप्पणी..."
-                              className="col-span-7 px-2 py-1 border border-slate-200 rounded bg-white text-[11px]"
+                              className="col-span-7 px-2 py-1 border border-slate-200 rounded bg-white text-[12px]"
                             />
                           </div>
                         </div>
@@ -2391,14 +2391,14 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
 
                   {/* JSON Backup & Restore */}
                   <div className="pt-3 border-t border-slate-100 space-y-2">
-                    <span className="font-bold text-slate-700 block text-[11px]">
+                    <span className="font-bold text-slate-700 block text-[12px]">
                       डेटा बैकअप व रीस्टोर (JSON Backup)
                     </span>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={handleExportJsonBackup}
-                        className="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-[12px] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>बैकअप डाउनलोड</span>
@@ -2406,7 +2406,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                       <button
                         type="button"
                         onClick={() => backupInputRef.current?.click()}
-                        className="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-[12px] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Upload className="w-3.5 h-3.5" />
                         <span>रीस्टोर करें</span>
@@ -2518,7 +2518,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
               </div>
 
               {/* Print Layout Controls */}
-              <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+              <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-600">
                 <div className="flex items-center gap-1.5">
                   <span className="font-semibold">अक्षर आकार:</span>
                   {(['compact', 'normal', 'large'] as PrintFontSize[]).map((sz) => (
@@ -2536,7 +2536,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                     </button>
                   ))}
                 </div>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[12px] text-slate-500">
                   प्रिंट या Word/HTML में सभी चयनित तालिकाएँ, मुहर, हस्ताक्षर व पावती स्वतः शामिल होंगी।
                 </span>
               </div>
@@ -2589,7 +2589,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                     भूमि / खाता-खेसरा एवं चौहद्दी विवरण:
                   </h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full border-collapse text-[11px] text-slate-800">
+                    <table className="w-full border-collapse text-[12px] text-slate-800">
                       <thead>
                         <tr className="bg-slate-100">
                           <th className="border border-slate-300 px-2 py-1.5 text-left">खाता</th>
@@ -2625,7 +2625,7 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                   <h3 className="text-xs font-bold text-slate-900 mb-1">
                     अनुमानित कार्य / बजट विवरण व लाभार्थी कवरेज:
                   </h3>
-                  <p className="text-[11px] text-slate-700 mb-2">
+                  <p className="text-[12px] text-slate-700 mb-2">
                     लक्षित लाभार्थी: <strong>{beneficiaryFamilies}</strong>
                   </p>
                   <table className="w-full border-collapse text-xs text-slate-800">
@@ -2786,10 +2786,10 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
 
                   {includeStamp && (
                     <div className="shrink-0 w-24 h-24 rounded-full border-2 border-indigo-800/80 flex flex-col items-center justify-center text-center p-1.5 text-indigo-900 select-none">
-                      <span className="text-[8.5px] font-bold leading-tight">{stampTitle}</span>
+                      <span className="text-[10px] font-bold leading-tight">{stampTitle}</span>
                       <span className="w-14 border-t border-indigo-800/60 my-1" />
-                      <span className="text-[9px] font-extrabold leading-tight">{village}</span>
-                      <span className="text-[7.5px] font-medium leading-tight">{block}, {district}</span>
+                      <span className="text-[10.5px] font-extrabold leading-tight">{village}</span>
+                      <span className="text-[10px] font-medium leading-tight">{block}, {district}</span>
                     </div>
                   )}
                 </div>
@@ -2797,12 +2797,12 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
 
               {/* Cut-Out Office Receiving Slip */}
               {includeReceiptSlip && (
-                <div className="mt-8 pt-3.5 border-t-2 border-dashed border-slate-400 text-[11px] text-slate-800 space-y-2 break-inside-avoid">
+                <div className="mt-8 pt-3.5 border-t-2 border-dashed border-slate-400 text-[12px] text-slate-800 space-y-2 break-inside-avoid">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-950">
                     <span>✂ आवेदन पावती रसीद (Receiving Receipt — कार्यालय द्वारा आवेदक को लौटाएँ)</span>
                     <span className="font-mono tabular-nums">संदर्भ: {refNumber || '—'}</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[12px]">
                     <span>
                       आवेदक: <strong>{applicantName}</strong> ({village})
                     </span>
@@ -2810,17 +2810,17 @@ ${displayedBody}${enclosureBlock}${attendanceBlock}
                       आवेदन दिनांक: <strong>{formattedDate}</strong>
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-700 line-clamp-1">
+                  <p className="text-[12px] text-slate-700 line-clamp-1">
                     विषय: {subjectDetail}
                   </p>
-                  <div className="pt-5 flex flex-wrap items-center justify-between gap-4 text-[11px]">
+                  <div className="pt-5 flex flex-wrap items-center justify-between gap-4 text-[12px]">
                     <span>प्राप्ति दिनांक: __________________</span>
                     <span>प्राप्तकर्ता अधिकारी के हस्ताक्षर व कार्यालय मुहर: ________________________</span>
                   </div>
                 </div>
               )}
 
-              <p className="mt-5 text-[10.5px] text-slate-500 text-center print:text-slate-600">
+              <p className="mt-5 text-[11.5px] text-slate-500 text-center print:text-slate-600">
                 नोट: यह प्रारूप विभिन्न सामुदायिक स्रोतों पर आधारित है; क्षेत्रीय बोली/प्रक्रिया के अनुसार आवश्यकतानुसार संशोधित कर उपयोग करें।
               </p>
             </article>

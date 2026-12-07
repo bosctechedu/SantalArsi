@@ -378,14 +378,14 @@ export const SantaliWallpaperStudio: React.FC = () => {
                   }`}
                 >
                   <div className="font-bold text-xs text-slate-900">{q.devanagari}</div>
-                  <div className="text-[11px] text-slate-500 italic mt-0.5">{q.hindi}</div>
+                  <div className="text-[12px] text-slate-500 italic mt-0.5">{q.hindi}</div>
                 </div>
               ))}
             </div>
 
             {/* Custom Quote Input */}
             <div className="pt-2">
-              <span className="text-[11px] font-bold text-slate-600 block mb-1">
+              <span className="text-[12px] font-bold text-slate-600 block mb-1">
                 या अपना व्यक्तिगत सुविचार लिखें:
               </span>
               <input

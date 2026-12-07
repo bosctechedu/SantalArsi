@@ -345,10 +345,10 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">
                       {item.categoryHindi.split('(')[0]}
                     </span>
-                    <span className="text-[10px] font-mono font-medium text-amber-700">
+                    <span className="text-[11px] font-mono font-medium text-amber-700">
                       {item.nameRoman}
                     </span>
                   </div>
@@ -357,13 +357,13 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
                     {item.nameDevanagari}
                   </h3>
 
-                  <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
+                  <p className="text-[12px] text-slate-600 line-clamp-2 leading-relaxed">
                     {item.healthBenefits}
                   </p>
                 </div>
 
                 <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[10px] font-semibold text-slate-500 truncate max-w-[150px]">
+                  <span className="text-[11px] font-semibold text-slate-500 truncate max-w-[150px]">
                     {item.mainIngredients[0]}
                   </span>
 
@@ -414,7 +414,7 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
         <div className="lg:col-span-5 sticky top-4 bg-white rounded-3xl border border-emerald-200 p-5 md:p-6 shadow-lg space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-emerald-100">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                 पेय विधि व औषधीय गुण · Drink Spotlight
               </span>
               <h2 className="text-xl font-black text-slate-900">
@@ -440,7 +440,7 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
             <div className="absolute bottom-2.5 left-3 right-3 text-white">
-              <span className="text-[10px] font-bold uppercase tracking-wide bg-emerald-600 text-white px-2 py-0.5 rounded">
+              <span className="text-[11px] font-bold uppercase tracking-wide bg-emerald-600 text-white px-2 py-0.5 rounded">
                 वर्ग: {selectedDrink.categoryHindi}
               </span>
               <p className="text-xs font-semibold text-emerald-200 mt-1">
@@ -505,7 +505,7 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
             <form onSubmit={handleSaveForm} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     पेय का नाम (देवनागरी) *
                   </label>
                   <input
@@ -518,7 +518,7 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     पेय का नाम (Roman Script)
                   </label>
                   <input
@@ -533,7 +533,7 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     श्रेणी (Category)
                   </label>
                   <select
@@ -548,7 +548,7 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     श्रेणी लेबल (हिन्दी)
                   </label>
                   <input
@@ -562,7 +562,7 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   स्वास्थ्य लाभ व गुण (Health Benefits) *
                 </label>
                 <textarea
@@ -576,7 +576,7 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   पारंपरिक निर्माण विधि (Preparation Method)
                 </label>
                 <textarea
@@ -589,7 +589,7 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   सांस्कृतिक मर्यादा व नियम (Cultural Etiquette)
                 </label>
                 <textarea
@@ -602,7 +602,7 @@ export const SantaliTraditionalHerbalDrinks: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   तस्वीर URL (Image URL)
                 </label>
                 <input

@@ -339,10 +339,10 @@ export const SantaliInstrumentsPad: React.FC = () => {
       <div className="bg-gradient-to-r from-amber-800 via-orange-800 to-rose-900 text-white p-6 rounded-3xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[12px] font-bold uppercase tracking-wider">
               Indigenous Acoustic Studio
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">
+            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black uppercase">
               Web Audio Synthesizer
             </span>
           </div>
@@ -372,7 +372,7 @@ export const SantaliInstrumentsPad: React.FC = () => {
       {/* Rhythm Loop Controls Bar */}
       <div className="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-4 text-xs">
         <div className="flex items-center gap-2">
-          <span className="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Rhythm Mode:</span>
+          <span className="font-bold text-slate-700 uppercase tracking-wider text-[12px]">Rhythm Mode:</span>
           {(['sohrai', 'lagre', 'baha'] as const).map((beat) => (
             <button
               key={beat}
@@ -383,7 +383,7 @@ export const SantaliInstrumentsPad: React.FC = () => {
                   setTimeout(toggleBeatLoop, 100);
                 }
               }}
-              className={`px-3 py-1.5 rounded-xl font-bold uppercase text-[11px] transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-xl font-bold uppercase text-[12px] transition-all cursor-pointer ${
                 activeBeat === beat
                   ? 'bg-amber-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -451,7 +451,7 @@ export const SantaliInstrumentsPad: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                  <span className="text-[11px] font-black uppercase text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
                     {inst.type.split(' ')[0]}
                   </span>
                   <div className="flex items-center gap-1">
@@ -507,7 +507,7 @@ export const SantaliInstrumentsPad: React.FC = () => {
                   <span>Tap Primary Stroke</span>
                 </button>
 
-                <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                <div className="grid grid-cols-2 gap-1.5 text-[12px]">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
@@ -536,7 +536,7 @@ export const SantaliInstrumentsPad: React.FC = () => {
       {/* Selected Instrument Deep Dive Dossier */}
       <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         <div className="md:col-span-4 space-y-3">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
             Focused Instrument:
           </span>
           <h2 className="text-3xl font-black font-serif text-slate-900">

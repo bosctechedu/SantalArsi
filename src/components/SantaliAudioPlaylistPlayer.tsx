@@ -424,7 +424,7 @@ export const SantaliAudioPlaylistPlayer: React.FC = () => {
                 <ListMusic className="w-4 h-4 text-amber-700" />
                 <span>वर्तमान प्लेलिस्ट कतार ({queueTracks.length})</span>
               </h3>
-              <label className="text-[11px] font-semibold text-slate-600 inline-flex items-center gap-1 cursor-pointer">
+              <label className="text-[12px] font-semibold text-slate-600 inline-flex items-center gap-1 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={autoAdvance}
@@ -449,7 +449,7 @@ export const SantaliAudioPlaylistPlayer: React.FC = () => {
                       className="text-left flex-1 min-w-0 cursor-pointer"
                     >
                       <p className="text-xs font-bold text-slate-900 truncate">{t.titleDev}</p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[12px] text-slate-500">
                         {t.category} · ~{t.durationEstMin} मिनट
                       </p>
                     </button>
@@ -481,7 +481,7 @@ export const SantaliAudioPlaylistPlayer: React.FC = () => {
                 >
                   <div className="min-w-0">
                     <p className="font-semibold text-slate-800 truncate">{t.titleDev}</p>
-                    <p className="text-[11px] text-slate-500">{t.category}</p>
+                    <p className="text-[12px] text-slate-500">{t.category}</p>
                   </div>
                   <button
                     onClick={() => setQueueIds((prev) => [...prev, t.id])}

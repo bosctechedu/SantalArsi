@@ -693,7 +693,7 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
 
         {/* Category Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-          <span className="text-slate-400 font-semibold text-[11px] shrink-0 mr-1 flex items-center gap-1">
+          <span className="text-slate-400 font-semibold text-[12px] shrink-0 mr-1 flex items-center gap-1">
             <Filter className="w-3 h-3" />
             <span>श्रेणी:</span>
           </span>
@@ -733,7 +733,7 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-2">
                     <span
-                      className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${
+                      className={`text-[11px] font-black uppercase px-2 py-0.5 rounded-md ${
                         item.gender === 'boy'
                           ? 'bg-blue-100 text-blue-800'
                           : item.gender === 'girl'
@@ -743,7 +743,7 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
                     >
                       {item.gender === 'boy' ? '👦 कोड़ा (Boy)' : item.gender === 'girl' ? '👧 कुड़ी (Girl)' : '🌱 Unisex'}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono font-medium">
+                    <span className="text-[11px] text-slate-400 font-mono font-medium">
                       {item.nameRoman}
                     </span>
                   </div>
@@ -800,13 +800,13 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
                 <p className="text-xs font-bold text-amber-950">
                   <span className="text-amber-700">अर्थ:</span> {item.meaningHindi}
                 </p>
-                <p className="text-[11px] text-slate-600 italic">
+                <p className="text-[12px] text-slate-600 italic">
                   {item.meaningEnglish}
                 </p>
               </div>
 
               {/* Cultural Context Note */}
-              <p className="text-[11px] text-slate-500 leading-relaxed border-t border-slate-100 pt-2">
+              <p className="text-[12px] text-slate-500 leading-relaxed border-t border-slate-100 pt-2">
                 <span className="font-semibold text-slate-700">सांस्कृतिक महत्व: </span>
                 {item.culturalOriginNote}
               </p>
@@ -915,7 +915,7 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
             <form onSubmit={handleSaveForm} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     नाम (देवनागरी लिपि) *
                   </label>
                   <input
@@ -928,7 +928,7 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     नाम (Roman Script)
                   </label>
                   <input
@@ -943,7 +943,7 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     लिंग (Gender)
                   </label>
                   <select
@@ -957,7 +957,7 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     श्रेणी (Category)
                   </label>
                   <select
@@ -975,7 +975,7 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   हिन्दी अर्थ (Hindi Meaning) *
                 </label>
                 <input
@@ -989,7 +989,7 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   अंग्रेजी अर्थ (English Meaning)
                 </label>
                 <input
@@ -1002,7 +1002,7 @@ export const SantaliBabyNamesDirectory: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   सांस्कृतिक पृष्ठभूमि व महत्व (Cultural Context Note)
                 </label>
                 <textarea

@@ -1698,7 +1698,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
               <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
               Master CMS · सम्पूर्ण संपादन केंद्र
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-[11px] font-bold text-emerald-900">
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-[12px] font-bold text-emerald-900">
               {isSuperAdmin ? `Super Admin · ${SUPER_ADMIN_EMAIL}` : `Operator · ${adminId}`}
             </span>
           </div>
@@ -1892,7 +1892,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
             {heroSlides.length === 0 ? (
               <div className="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center">
                 <p className="text-xs font-bold text-slate-600">स्लाइडर अभी पूरी तरह खाली है (0 तस्वीरें)</p>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[12px] text-slate-400 mt-1">
                   एडमिन लॉगिन सक्रिय होने पर होमपेज स्लाइडर में "+ तस्वीर जोड़ें / नई तस्वीर अपलोड करें" बटन से लाइव अपलोड किया जा सकता है।
                 </p>
               </div>
@@ -1902,7 +1902,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                   <div key={slide.id} className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 relative group">
                     <div className="h-32 rounded-xl overflow-hidden bg-slate-100 relative">
                       <img src={slide.imageUrl} alt={slide.heading} className="w-full h-full object-cover" />
-                      <div data-preserve-visual="true" className="absolute top-1.5 left-1.5 bg-black/70 px-2 py-0.5 rounded text-[10px] text-amber-300 font-bold">
+                      <div data-preserve-visual="true" className="absolute top-1.5 left-1.5 bg-black/70 px-2 py-0.5 rounded text-[11px] text-amber-300 font-bold">
                         #{idx + 1} {slide.badge}
                       </div>
                       <button
@@ -1915,8 +1915,8 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-slate-900 truncate">{slide.heading}</h4>
-                      <p className="text-[11px] text-amber-700 font-semibold truncate">{slide.subheading}</p>
-                      <p className="text-[10px] text-slate-500 line-clamp-2 mt-1">{slide.description}</p>
+                      <p className="text-[12px] text-amber-700 font-semibold truncate">{slide.subheading}</p>
+                      <p className="text-[11px] text-slate-500 line-clamp-2 mt-1">{slide.description}</p>
                     </div>
                   </div>
                 ))}
@@ -2773,7 +2773,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
               <h3 className="font-bold text-slate-900">
                 थोक शब्द प्रबंधन (Excel / CSV Bulk Import & Export)
               </h3>
-              <p className="text-[11px] text-slate-600 mt-0.5 tabular-nums">
+              <p className="text-[12px] text-slate-600 mt-0.5 tabular-nums">
                 वर्तमान शब्दकोश: {words.length.toLocaleString()} शब्द — सैकड़ों नए शब्द १ क्लिक में जोड़ें या डाउनलोड करें।
               </p>
             </div>
@@ -2891,11 +2891,11 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                       : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-800">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-800">
                     {hero.periodOrYear}
                   </span>
                   <p className="font-black text-slate-900 text-xs mt-1.5">{hero.nameDevanagari}</p>
-                  <p className="text-[11px] text-red-700 font-semibold">{hero.titleHindi}</p>
+                  <p className="text-[12px] text-red-700 font-semibold">{hero.titleHindi}</p>
                 </div>
               ))}
             </div>
@@ -3049,7 +3049,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                   }`}
                 >
                   <p className="font-black text-slate-900 text-xs">{bapla.nameDevanagari}</p>
-                  <p className="text-[11px] text-rose-700 font-semibold">{bapla.nameHindi}</p>
+                  <p className="text-[12px] text-rose-700 font-semibold">{bapla.nameHindi}</p>
                 </div>
               ))}
             </div>
@@ -3173,7 +3173,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                       : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">
                     {item.categoryLabel}
                   </span>
                   <p className="font-black text-slate-900 text-xs mt-1.5">{item.nameDevanagari}</p>
@@ -3300,7 +3300,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                       : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">
                     {r.categoryLabel}
                   </span>
                   <p className="font-black text-slate-900 text-xs mt-1.5">{r.nameDevanagari}</p>
@@ -3428,7 +3428,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                   }`}
                 >
                   <p className="font-black text-slate-900 text-xs">{s.nameDevanagari}</p>
-                  <p className="text-[11px] text-emerald-700 font-semibold">{s.typeLabel}</p>
+                  <p className="text-[12px] text-emerald-700 font-semibold">{s.typeLabel}</p>
                 </div>
               ))}
             </div>
@@ -3552,7 +3552,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                       : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
                     {song.genreLabel}
                   </span>
                   <p className="font-black text-slate-900 text-xs mt-1.5">{song.titleDevanagari}</p>
@@ -3693,7 +3693,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                       : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">
                     {site.locationState}
                   </span>
                   <p className="font-black text-slate-900 text-xs mt-1.5">{site.nameDevanagari}</p>
@@ -3820,7 +3820,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                       : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800">
                     {rite.stageLabel}
                   </span>
                   <p className="font-black text-slate-900 text-xs mt-1.5">{rite.nameDevanagari}</p>
@@ -3935,7 +3935,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                 <h3 className="font-black text-amber-950 text-sm">
                   🛡️ आधिकारिक महापर्व लाइव टाइमर व वैश्विक सूचना (Global Admin Control)
                 </h3>
-                <p className="text-[11px] text-amber-800">
+                <p className="text-[12px] text-amber-800">
                   यहाँ से सेट की गई तारीख़ें सभी यूज़र्स के लाइव पंचांग काउंटडाउन में आधिकारिक आधार के रूप में दिखेंगी।
                 </p>
               </div>
@@ -3984,7 +3984,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                             resetOfficialFestivalDate(item.id);
                             showNotification(`${item.label} की आधिकारिक कस्टम तिथि रीसेट हो गई`);
                           }}
-                          className="text-[10px] font-bold text-rose-700 hover:underline cursor-pointer"
+                          className="text-[11px] font-bold text-rose-700 hover:underline cursor-pointer"
                         >
                           रीसेट
                         </button>
@@ -4002,7 +4002,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                           });
                           showNotification(`${item.label} की आधिकारिक तिथि अपडेट हुई!`);
                         }}
-                        className="flex-1 px-2 py-1.5 rounded-lg border border-slate-300 text-[11px] font-mono bg-slate-50"
+                        className="flex-1 px-2 py-1.5 rounded-lg border border-slate-300 text-[12px] font-mono bg-slate-50"
                       />
                       <input
                         type="time"
@@ -4015,7 +4015,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                           });
                           showNotification(`${item.label} का आधिकारिक समय अपडेट हुआ!`);
                         }}
-                        className="w-24 px-2 py-1.5 rounded-lg border border-slate-300 text-[11px] font-mono bg-slate-50"
+                        className="w-24 px-2 py-1.5 rounded-lg border border-slate-300 text-[12px] font-mono bg-slate-50"
                       />
                     </div>
                   </div>
@@ -4044,7 +4044,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                   }`}
                 >
                   <p className="font-black text-slate-900 text-xs">{fest.nameDevanagari}</p>
-                  <p className="text-[11px] text-amber-700 font-semibold">{fest.nameHindi}</p>
+                  <p className="text-[12px] text-amber-700 font-semibold">{fest.nameHindi}</p>
                 </div>
               ))}
             </div>
@@ -4195,7 +4195,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                   }`}
                 >
                   <p className="font-black text-slate-900 text-xs">{clan.nameDevanagari}</p>
-                  <p className="text-[11px] text-amber-700 font-semibold">{clan.nameHindi}</p>
+                  <p className="text-[12px] text-amber-700 font-semibold">{clan.nameHindi}</p>
                 </div>
               ))}
             </div>
@@ -4606,7 +4606,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                     className="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="flex-1 space-y-1">
-                      <span className="text-[10px] font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
+                      <span className="text-[11px] font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
                         {key}
                       </span>
                       <input
@@ -4646,7 +4646,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                   list.map((b) => (
                     <div key={b.id} className="p-4 rounded-2xl bg-emerald-50/40 border border-emerald-200 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
+                        <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
                           {mod}
                         </span>
                         <button
@@ -4716,13 +4716,13 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                   <div key={key} className="p-3 rounded-2xl bg-sky-50/50 border border-sky-200 space-y-2">
                     <img src={src} alt={key} className="w-full h-24 object-cover rounded-xl border border-slate-200" />
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-mono text-slate-600 truncate">{key}</span>
+                      <span className="text-[11px] font-mono text-slate-600 truncate">{key}</span>
                       <button
                         onClick={() => {
                           resetImageOverride(key);
                           showNotification('मूल तस्वीर बहाल हो गई!');
                         }}
-                        className="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold shrink-0 cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold shrink-0 cursor-pointer"
                       >
                         रीसेट
                       </button>
@@ -4775,7 +4775,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                   0. ऑपरेटर प्रबंधन (Operator Accounts · Only {SUPER_ADMIN_EMAIL})
                 </h3>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+              <span className="px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
                 कुल ऑपरेटर: {operators.length}
               </span>
             </div>
@@ -4785,7 +4785,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                 <Lock className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-slate-900">ऑपरेटर प्रबंधन लॉक है (केवल मुख्य एडमिन के लिए)</p>
-                  <p className="text-[11px] text-slate-600 mt-0.5">
+                  <p className="text-[12px] text-slate-600 mt-0.5">
                     केवल मुख्य एडमिन (<strong>{SUPER_ADMIN_EMAIL}</strong>) ही नए ऑपरेटर बना, पासवर्ड बदल या ऑपरेटर हटा सकते हैं। आप अभी Operator (<code>{adminId}</code>) के रूप में लॉग इन हैं।
                   </p>
                 </div>
@@ -4821,7 +4821,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <div>
-                      <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                      <label className="text-[12px] font-bold text-slate-600 block mb-1">
                         ऑपरेटर का नाम *
                       </label>
                       <input
@@ -4833,7 +4833,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                      <label className="text-[12px] font-bold text-slate-600 block mb-1">
                         Operator ID / Email *
                       </label>
                       <input
@@ -4845,7 +4845,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                      <label className="text-[12px] font-bold text-slate-600 block mb-1">
                         पासकोड / पिन (न्यूनतम 4 अक्षर) *
                       </label>
                       <input
@@ -4857,7 +4857,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                      <label className="text-[12px] font-bold text-slate-600 block mb-1">
                         भूमिका / विभाग
                       </label>
                       <input
@@ -4903,7 +4903,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                             <div className="flex items-center gap-2">
                               <span className="font-black text-xs text-slate-900">{op.name}</span>
                               <span
-                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                                   op.isActive
                                     ? 'bg-emerald-100 text-emerald-800'
                                     : 'bg-slate-200 text-slate-700'
@@ -4912,8 +4912,8 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                                 {op.isActive ? 'सक्रिय' : 'बंद'}
                               </span>
                             </div>
-                            <p className="text-[11px] font-mono text-amber-800 mt-0.5">{op.operatorId}</p>
-                            <p className="text-[10px] text-slate-500">{op.roleLabel}</p>
+                            <p className="text-[12px] font-mono text-amber-800 mt-0.5">{op.operatorId}</p>
+                            <p className="text-[11px] text-slate-500">{op.roleLabel}</p>
                           </div>
                           <div className="flex items-center gap-1.5">
                             <button
@@ -4924,7 +4924,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                                   !op.isActive ? `${op.name} सक्रिय किया गया!` : `${op.name} अस्थायी रूप से रोका गया।`
                                 );
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-bold cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold cursor-pointer"
                             >
                               {op.isActive ? 'रोकें' : 'चालू करें'}
                             </button>
@@ -4934,7 +4934,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                                 setEditingOpPassId(editingOpPassId === op.id ? null : op.id);
                                 setEditingOpNewPass('');
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                             >
                               <KeyRound className="w-3 h-3" />
                               <span>पासकोड</span>
@@ -4947,7 +4947,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                                   setConfirmDeleteOpId(null);
                                   showNotification('ऑपरेटर हटाया गया।');
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold cursor-pointer"
+                                className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold cursor-pointer"
                               >
                                 पक्का हटाएं?
                               </button>
@@ -4985,7 +4985,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                                 setEditingOpNewPass('');
                                 showNotification(`${op.name} का पासकोड अपडेट हो गया!`);
                               }}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[12px] font-bold cursor-pointer"
                             >
                               सेव करें
                             </button>
@@ -5052,7 +5052,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                 <h3 className="text-sm font-black text-slate-900">
                   2. समुदाय शब्द व बोली सुझाव समीक्षा कतार ({communitySubmissions.length})
                 </h3>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   “स्वीकृत करें” दबाते ही शब्द तुरंत लाइव १०,०००+ शब्दकोश और अनुवादक में जुड़ जाएगा।
                 </p>
               </div>
@@ -5104,7 +5104,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                           )}
                         </div>
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                          className={`px-2 py-0.5 rounded text-[11px] font-bold shrink-0 ${
                             sub.status === 'approved'
                               ? 'bg-emerald-100 text-emerald-800'
                               : sub.status === 'rejected'
@@ -5128,11 +5128,11 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                           <strong>English:</strong> {sub.meaningEnglish}
                         </p>
                         {sub.exampleSantali && (
-                          <p className="text-[11px] text-slate-500 italic">उदा. {sub.exampleSantali}</p>
+                          <p className="text-[12px] text-slate-500 italic">उदा. {sub.exampleSantali}</p>
                         )}
                       </div>
 
-                      <div className="text-[11px] text-slate-500 pt-1 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1">
+                      <div className="text-[12px] text-slate-500 pt-1 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1">
                         <span>
                           भेजने वाले: <strong>{sub.submittedByName}</strong> ({sub.submittedByEmail})
                         </span>
@@ -5191,7 +5191,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                     <div key={vn.id} className="p-3.5 rounded-xl bg-white border border-slate-200 text-xs space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <strong className="text-slate-900">{vn.wordDevanagari} ({vn.wordRoman})</strong>
-                        <span className="text-[11px] font-bold text-slate-600">{vn.status}</span>
+                        <span className="text-[12px] font-bold text-slate-600">{vn.status}</span>
                       </div>
                       <p className="text-slate-600">{vn.meaningHindi} · {vn.regionDialect}</p>
                       {vn.audioDataUrl && <audio controls src={vn.audioDataUrl} className="w-full h-8" />}
@@ -5239,7 +5239,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                     <div key={ev.id} className="p-3.5 rounded-xl bg-white border border-slate-200 text-xs space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <strong className="text-slate-900">{ev.title}</strong>
-                        <span className="text-[11px] font-bold text-slate-600">{ev.status}</span>
+                        <span className="text-[12px] font-bold text-slate-600">{ev.status}</span>
                       </div>
                       <p className="text-slate-600">{ev.eventDate} · {ev.villageDistrict}</p>
                       {ev.status === 'pending' && (
@@ -5290,7 +5290,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
             </div>
 
             {Object.keys(regionCounts).length > 0 && (
-              <div className="flex flex-wrap gap-1.5 text-[11px]">
+              <div className="flex flex-wrap gap-1.5 text-[12px]">
                 {Object.entries(regionCounts).map(([reg, cnt]) => (
                   <span
                     key={reg}
@@ -5324,21 +5324,21 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                       <tr key={u.email} className="hover:bg-slate-50">
                         <td className="py-2.5 px-3">
                           <div className="font-bold text-slate-900">{u.displayName}</div>
-                          <div className="text-[11px] font-mono text-slate-500">{u.email}</div>
+                          <div className="text-[12px] font-mono text-slate-500">{u.email}</div>
                         </td>
                         <td className="py-2.5 px-3">
                           {u.authProvider === 'google' || u.emailVerified ? (
-                            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">
+                            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[11px]">
                               ✓ Google Verified
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-[10px]">
+                            <span className="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-[11px]">
                               Email + PIN
                             </span>
                           )}
                         </td>
                         <td className="py-2.5 px-3 text-slate-700">{u.villageRegion}</td>
-                        <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600">
+                        <td className="py-2.5 px-3 font-mono text-[12px] text-slate-600">
                           ★ {u.bookmarksCount} मॉड्यूल · 📅 {u.customEventsCount} पर्व
                         </td>
                       </tr>
@@ -5446,7 +5446,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                   </p>
                 </div>
                 <span
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${
+                  className={`px-2.5 py-1 rounded-lg text-[12px] font-bold ${
                     hasAdminPasswordSet
                       ? 'bg-emerald-100 text-emerald-800'
                       : 'bg-amber-100 text-amber-900'
@@ -5548,7 +5548,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                 <span>3. push.bat (1-Click GitHub Push)</span>
               </button>
             </div>
-            <p className="text-[11px] text-slate-600">
+            <p className="text-[12px] text-slate-600">
               नोट: <strong>Source ZIP</strong> के अंदर भी <code>push.bat</code> पहले से मौजूद है — Unzip करने के बाद सिर्फ <code>push.bat</code> पर डबल-क्लिक करने से कोड GitHub और <strong>santalarsi.pages.dev</strong> पर Push हो जाएगा।
             </p>
           </div>
@@ -5597,25 +5597,25 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div className="p-3 rounded-xl bg-white border border-slate-200">
-                <div className="text-[11px] text-slate-500 font-semibold">शब्दकोश कुल शब्द</div>
+                <div className="text-[12px] text-slate-500 font-semibold">शब्दकोश कुल शब्द</div>
                 <div className="text-lg font-bold text-slate-900 tabular-nums mt-0.5">
                   {words.length.toLocaleString()}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-white border border-slate-200">
-                <div className="text-[11px] text-slate-500 font-semibold">लाइव टेक्स्ट बदलाव</div>
+                <div className="text-[12px] text-slate-500 font-semibold">लाइव टेक्स्ट बदलाव</div>
                 <div className="text-lg font-bold text-amber-700 tabular-nums mt-0.5">
                   {Object.keys(contentOverrides).length}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-white border border-slate-200">
-                <div className="text-[11px] text-slate-500 font-semibold">कस्टम जोड़े गए कार्ड</div>
+                <div className="text-[12px] text-slate-500 font-semibold">कस्टम जोड़े गए कार्ड</div>
                 <div className="text-lg font-bold text-emerald-700 tabular-nums mt-0.5">
                   {Object.values(customBlocks).reduce((acc, arr) => acc + (arr?.length || 0), 0)}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-white border border-slate-200">
-                <div className="text-[11px] text-slate-500 font-semibold">ब्राउज़र स्टोरेज उपयोग</div>
+                <div className="text-[12px] text-slate-500 font-semibold">ब्राउज़र स्टोरेज उपयोग</div>
                 <div className="text-lg font-bold text-sky-700 tabular-nums mt-0.5">
                   {(() => {
                     try {

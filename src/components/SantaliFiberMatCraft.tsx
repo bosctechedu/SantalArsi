@@ -109,7 +109,7 @@ export const SantaliFiberMatCraft: React.FC = () => {
               <span className="text-3xl">{item.icon}</span>
               <div>
                 <h3 className="text-sm font-bold text-amber-950">{item.nameDev}</h3>
-                <p className="text-[11px] font-mono text-emerald-700">{item.nameRom}</p>
+                <p className="text-[12px] font-mono text-emerald-700">{item.nameRom}</p>
                 <p className="text-xs text-stone-600 mt-1">{item.hindiName}</p>
               </div>
             </button>

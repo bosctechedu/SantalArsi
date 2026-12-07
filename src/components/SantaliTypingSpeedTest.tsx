@@ -136,19 +136,19 @@ export const SantaliTypingSpeedTest: React.FC = () => {
         {/* Live Metrics */}
         <div className="grid grid-cols-3 gap-3">
           <div className="bg-white border border-stone-200 p-4 text-center">
-            <div className="text-[11px] uppercase text-stone-600 flex items-center justify-center gap-1">
+            <div className="text-[12px] uppercase text-stone-600 flex items-center justify-center gap-1">
               <Clock className="w-3.5 h-3.5 text-amber-700" /> शेष समय
             </div>
             <div className="text-2xl font-bold font-mono text-amber-700 mt-1">{timeLeft}s</div>
           </div>
           <div className="bg-white border border-stone-200 p-4 text-center">
-            <div className="text-[11px] uppercase text-stone-600 flex items-center justify-center gap-1">
+            <div className="text-[12px] uppercase text-stone-600 flex items-center justify-center gap-1">
               <Trophy className="w-3.5 h-3.5 text-sky-700" /> गति (WPM)
             </div>
             <div className="text-2xl font-bold font-mono text-sky-700 mt-1">{wpm}</div>
           </div>
           <div className="bg-white border border-stone-200 p-4 text-center">
-            <div className="text-[11px] uppercase text-stone-600 flex items-center justify-center gap-1">
+            <div className="text-[12px] uppercase text-stone-600 flex items-center justify-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> सटीकता (Accuracy)
             </div>
             <div className="text-2xl font-bold font-mono text-emerald-700 mt-1">{accuracy}%</div>

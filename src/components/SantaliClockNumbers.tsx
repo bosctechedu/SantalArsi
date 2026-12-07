@@ -511,10 +511,10 @@ export const SantaliClockNumbers: React.FC = () => {
       <div className="bg-gradient-to-r from-amber-800 via-orange-900 to-amber-950 text-white p-6 sm:p-7 rounded-3xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[12px] font-bold uppercase tracking-wider">
               Time &amp; Numeracy
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black uppercase">
+            <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[11px] font-black uppercase">
               एल आर ओक्तो (समय, पहर व संख्याएं)
             </span>
           </div>
@@ -567,7 +567,7 @@ export const SantaliClockNumbers: React.FC = () => {
 
             {/* Grand Clock Face in Santali Devanagari */}
             <div className="p-8 bg-gradient-to-b from-amber-50 via-white to-orange-50 rounded-3xl text-slate-900 shadow-sm max-w-lg mx-auto space-y-3 border-2 border-amber-300">
-              <span className="text-[11px] uppercase font-bold tracking-widest text-amber-800 block">
+              <span className="text-[12px] uppercase font-bold tracking-widest text-amber-800 block">
                 Santali Devanagari Digits (संताली देवनागरी अंक)
               </span>
               <h2 className="text-5xl sm:text-7xl font-mono font-black tracking-wider text-amber-700">
@@ -598,7 +598,7 @@ export const SantaliClockNumbers: React.FC = () => {
               <h4 className="text-xs font-black uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-amber-700" /> तुरंत सुनें: संताली समय बोलने के व्यावहारिक रूप
               </h4>
-              <span className="text-[11px] text-amber-800 font-semibold hidden sm:inline">क्लिक कर उच्चारण सुनें</span>
+              <span className="text-[12px] text-amber-800 font-semibold hidden sm:inline">क्लिक कर उच्चारण सुनें</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
@@ -618,8 +618,8 @@ export const SantaliClockNumbers: React.FC = () => {
                   className="p-2.5 bg-white hover:bg-amber-100/60 border border-amber-200 rounded-xl text-left font-bold text-amber-950 flex items-center justify-between transition-all cursor-pointer shadow-2xs group"
                 >
                   <div>
-                    <span className="block text-[11px] text-amber-900 group-hover:text-amber-950">{item.label}</span>
-                    <span className="text-[10px] text-slate-500 font-semibold">{item.time}</span>
+                    <span className="block text-[12px] text-amber-900 group-hover:text-amber-950">{item.label}</span>
+                    <span className="text-[11px] text-slate-500 font-semibold">{item.time}</span>
                   </div>
                   <Volume2 className="w-3.5 h-3.5 text-amber-600 group-hover:scale-110 transition-transform" />
                 </button>
@@ -637,7 +637,7 @@ export const SantaliClockNumbers: React.FC = () => {
               <h3 className="font-black text-slate-900 text-base flex items-center gap-2">
                 <span>संताली समय शब्दावली कोश (घंटा, मिनट, सेकंड, सवा, पौने, पहर)</span>
                 {isAdmin && (
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold border border-amber-300">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold border border-amber-300">
                     एडमिन संपादन सक्रिय
                   </span>
                 )}
@@ -700,7 +700,7 @@ export const SantaliClockNumbers: React.FC = () => {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
                       {term.categoryLabel}
                     </span>
 
@@ -752,11 +752,11 @@ export const SantaliClockNumbers: React.FC = () => {
                 </div>
 
                 {term.sampleTime && (
-                  <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] text-amber-900 font-bold">
+                  <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[12px] text-amber-900 font-bold">
                     <span>घड़ी उदाहरण: {term.sampleTime}</span>
                     <button
                       onClick={() => speakWithFemaleVoice(term.spokenPhrase, { lang: 'hi-IN' })}
-                      className="text-[10px] text-amber-700 hover:underline flex items-center gap-1"
+                      className="text-[11px] text-amber-700 hover:underline flex items-center gap-1"
                     >
                       <Volume2 className="w-3 h-3" /> सुनें
                     </button>
@@ -847,8 +847,8 @@ export const SantaliClockNumbers: React.FC = () => {
                     {item.devanagariDigit}
                   </span>
                   <p className="text-xs font-bold text-slate-800 mt-1">{item.santaliDevanagari}</p>
-                  <p className="text-[11px] text-amber-800 font-semibold">{item.santaliRoman}</p>
-                  <p className="text-[10px] text-slate-500">{item.hindiWord}</p>
+                  <p className="text-[12px] text-amber-800 font-semibold">{item.santaliRoman}</p>
+                  <p className="text-[11px] text-slate-500">{item.hindiWord}</p>
                 </div>
               </div>
             ))}

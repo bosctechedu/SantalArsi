@@ -284,10 +284,10 @@ export const SantaliClansDirectory: React.FC = () => {
       <div className="bg-gradient-to-r from-amber-800 via-stone-800 to-red-900 text-white p-6 rounded-3xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[12px] font-bold uppercase tracking-wider">
               Ancestral Lineages &amp; Totems
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">
+            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black uppercase">
                 (12 Clans)
             </span>
           </div>
@@ -312,7 +312,7 @@ export const SantaliClansDirectory: React.FC = () => {
           )}
 
           <div className="bg-white/15 px-4 py-2 rounded-2xl border border-white/20 text-center">
-            <span className="text-[10px] uppercase font-bold text-amber-200 block">Exogamy Law</span>
+            <span className="text-[11px] uppercase font-bold text-amber-200 block">Exogamy Law</span>
             <span className="text-xs font-black text-white">Same-Clan Marriage Forbidden</span>
           </div>
         </div>
@@ -394,7 +394,7 @@ export const SantaliClansDirectory: React.FC = () => {
 
               <div className="mt-4 pt-3 border-t border-slate-100 text-xs space-y-1.5">
                 <p className="font-bold text-slate-800 line-clamp-1">{clan.traditionalRole}</p>
-                <p className="text-[11px] text-slate-500 line-clamp-2">{clan.sacredTaboo}</p>
+                <p className="text-[12px] text-slate-500 line-clamp-2">{clan.sacredTaboo}</p>
               </div>
             </div>
           );
@@ -405,7 +405,7 @@ export const SantaliClansDirectory: React.FC = () => {
       <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
         <div className="flex items-start justify-between">
           <div>
-            <span className="text-[10px] font-black uppercase text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+            <span className="text-[11px] font-black uppercase text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
               Ancestral Heritage Dossier
             </span>
             <h2 className="text-3xl font-black font-serif text-slate-900 mt-2">

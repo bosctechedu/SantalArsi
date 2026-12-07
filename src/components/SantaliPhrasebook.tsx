@@ -809,7 +809,7 @@ export const SantaliPhrasebook: React.FC<{ compact?: boolean }> = ({ compact = f
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 text-white p-5 rounded-3xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <span className="px-2.5 py-0.5 rounded-md bg-white/20 text-[11px] font-bold uppercase tracking-wider inline-block">
+          <span className="px-2.5 py-0.5 rounded-md bg-white/20 text-[12px] font-bold uppercase tracking-wider inline-block">
             Daily Indigenous Conversations
           </span>
           <h1 className="text-xl sm:text-2xl font-black mt-1 tracking-tight flex items-center gap-2">
@@ -833,7 +833,7 @@ export const SantaliPhrasebook: React.FC<{ compact?: boolean }> = ({ compact = f
           )}
 
           <div className="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-4 py-2 text-right">
-            <span className="text-[10px] uppercase font-bold text-emerald-100 block">Total Phrases</span>
+            <span className="text-[11px] uppercase font-bold text-emerald-100 block">Total Phrases</span>
             <span className="text-lg font-black text-white tabular-nums">{phrasesList.length} Spoken Dialogues</span>
           </div>
         </div>
@@ -867,7 +867,7 @@ export const SantaliPhrasebook: React.FC<{ compact?: boolean }> = ({ compact = f
             >
               <span>{cat}</span>
               <span
-                className={`text-[10px] px-1.5 py-0.5 rounded-md tabular-nums ${
+                className={`text-[11px] px-1.5 py-0.5 rounded-md tabular-nums ${
                   selectedCat === cat ? 'bg-white/20 text-white' : 'bg-white text-slate-500'
                 }`}
               >
@@ -891,7 +891,7 @@ export const SantaliPhrasebook: React.FC<{ compact?: boolean }> = ({ compact = f
               className="bg-white rounded-2xl border border-slate-200 p-4.5 shadow-2xs hover:shadow-xs hover:border-emerald-300 transition-all space-y-2.5 relative group"
             >
               <div className="flex items-center justify-between">
-                <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold uppercase tracking-wider">
                   {phrase.category}
                 </span>
 
@@ -961,7 +961,7 @@ export const SantaliPhrasebook: React.FC<{ compact?: boolean }> = ({ compact = f
               </div>
 
               {phrase.context && (
-                <p className="text-[10px] text-slate-400 italic">
+                <p className="text-[11px] text-slate-400 italic">
                   Context: {phrase.context}
                 </p>
               )}

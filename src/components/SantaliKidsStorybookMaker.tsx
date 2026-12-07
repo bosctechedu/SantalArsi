@@ -217,7 +217,7 @@ export const SantaliKidsStorybookMaker: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-sky-900 block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-900 block">
                 संताली (देवनागरी लिपि)
               </span>
               <p className="text-lg font-bold text-slate-900 leading-relaxed">
@@ -225,7 +225,7 @@ export const SantaliKidsStorybookMaker: React.FC = () => {
               </p>
             </div>
             <div className="space-y-0.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">
                 ओल चिकी लिपि (ᱚᱞ ᱪᱤᱠᱤ)
               </span>
               <p className="text-base font-bold text-amber-900 leading-relaxed">
@@ -331,7 +331,7 @@ export const SantaliKidsStorybookMaker: React.FC = () => {
               <button
                 type="button"
                 onClick={() => updateCurrentPage('santaliText', toDevanagariAuto(currentPage.santaliText))}
-                className="text-[11px] font-bold text-sky-800 hover:underline cursor-pointer"
+                className="text-[12px] font-bold text-sky-800 hover:underline cursor-pointer"
               >
                 देवनागरी में बदलें
               </button>

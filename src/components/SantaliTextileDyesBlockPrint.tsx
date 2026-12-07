@@ -219,7 +219,7 @@ export const SantaliTextileDyesBlockPrint: React.FC = () => {
                           {dye.nameSantali}
                         </span>
                       </div>
-                      <div className="text-[10px] text-slate-500 mt-1 truncate">
+                      <div className="text-[11px] text-slate-500 mt-1 truncate">
                         {dye.nameHindi}
                       </div>
                     </button>
@@ -248,7 +248,7 @@ export const SantaliTextileDyesBlockPrint: React.FC = () => {
                       <div className="text-xs font-bold text-slate-800 dark:text-slate-600">
                         {stamp.name}
                       </div>
-                      <div className="text-[10px] text-slate-500 mt-0.5 leading-tight">
+                      <div className="text-[11px] text-slate-500 mt-0.5 leading-tight">
                         {stamp.description}
                       </div>
                     </button>

@@ -365,7 +365,7 @@ export const SantaliNativeVoiceRecorder: React.FC = () => {
                 <UserCheck className="w-4 h-4 text-emerald-700" />
                 <span>सहेजी गई आवाज़ें ({clips.length})</span>
               </h2>
-              <span className="text-[11px] text-slate-500">ऑफलाइन IndexedDB में सुरक्षित</span>
+              <span className="text-[12px] text-slate-500">ऑफलाइन IndexedDB में सुरक्षित</span>
             </div>
 
             {clips.length === 0 ? (
@@ -385,7 +385,7 @@ export const SantaliNativeVoiceRecorder: React.FC = () => {
                         <span className="text-xs font-mono text-slate-500">({clip.wordRoman})</span>
                       </div>
                       <div className="text-xs text-slate-600 truncate">{clip.meaningHindi}</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5 font-mono tabular-nums">
+                      <div className="text-[12px] text-slate-500 mt-0.5 font-mono tabular-nums">
                         {clip.speakerName} · {clip.villageRegion} · {clip.durationSec}s · {clip.createdAt}
                       </div>
                     </div>

@@ -414,14 +414,14 @@ export const SantaliProficiencyCertificate: React.FC = () => {
                     >
                       <div className="space-y-1.5 flex-1">
                         <div className="flex items-start gap-2">
-                          <span className="w-5 h-5 rounded-full bg-amber-600 text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                          <span className="w-5 h-5 rounded-full bg-amber-600 text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">
                             {qIndex + 1}
                           </span>
                           <p className="text-xs font-bold text-slate-900 leading-snug">
                             {q.question}
                           </p>
                         </div>
-                        <div className="grid grid-cols-2 gap-1.5 pl-7 text-[11px]">
+                        <div className="grid grid-cols-2 gap-1.5 pl-7 text-[12px]">
                           {q.options.map((opt, oI) => (
                             <span
                               key={oI}
@@ -436,7 +436,7 @@ export const SantaliProficiencyCertificate: React.FC = () => {
                           ))}
                         </div>
                         {q.explanation && (
-                          <p className="text-[10px] text-slate-500 pl-7 italic">
+                          <p className="text-[11px] text-slate-500 pl-7 italic">
                             💡 {q.explanation}
                           </p>
                         )}
@@ -515,7 +515,7 @@ export const SantaliProficiencyCertificate: React.FC = () => {
                     }`}
                   >
                     <p className="font-bold text-xs text-slate-900">{l.title}</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{l.desc}</p>
+                    <p className="text-[12px] text-slate-500 mt-0.5">{l.desc}</p>
                   </button>
                 ))}
               </div>
@@ -540,13 +540,13 @@ export const SantaliProficiencyCertificate: React.FC = () => {
               प्रश्न {currentQIdx + 1} / {questions.length}
             </span>
             <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold uppercase text-[10px]">
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold uppercase text-[11px]">
                 {level} स्तर
               </span>
               {isAdmin && (
                 <button
                   onClick={(e) => handleOpenEdit(questions[currentQIdx], level, e)}
-                  className="px-2 py-0.5 bg-amber-200 hover:bg-amber-300 text-amber-900 rounded-md font-bold text-[10px] flex items-center gap-1 transition-colors"
+                  className="px-2 py-0.5 bg-amber-200 hover:bg-amber-300 text-amber-900 rounded-md font-bold text-[11px] flex items-center gap-1 transition-colors"
                   title="इस प्रश्न को संपादित करें"
                 >
                   <Edit2 className="w-3 h-3" /> सुधारें
@@ -584,7 +584,7 @@ export const SantaliProficiencyCertificate: React.FC = () => {
                       <span>{opt}</span>
                     </span>
                     {isSelected && (
-                      <span className="text-[10px] font-bold text-amber-800 shrink-0">चयनित</span>
+                      <span className="text-[11px] font-bold text-amber-800 shrink-0">चयनित</span>
                     )}
                   </button>
                 );
@@ -592,7 +592,7 @@ export const SantaliProficiencyCertificate: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-              <span className="text-[11px] text-slate-600">
+              <span className="text-[12px] text-slate-600">
                 उत्तीर्ण होने के लिए ७०% अंक आवश्यक हैं।
               </span>
               <button
@@ -730,20 +730,20 @@ export const SantaliProficiencyCertificate: React.FC = () => {
               {/* Badges & Signatures */}
               <div className="pt-6 border-t border-amber-200/80 flex items-center justify-between text-left text-xs">
                 <div>
-                  <p className="text-[10px] text-slate-600 uppercase font-bold">जारी तिथि</p>
+                  <p className="text-[11px] text-slate-600 uppercase font-bold">जारी तिथि</p>
                   <p className="font-bold text-slate-800">{new Date().toLocaleDateString('hi-IN')}</p>
-                  <p className="text-[10px] text-slate-500">डिजिटल सत्यापन कोड: HK-{Date.now().toString().slice(-6)}</p>
+                  <p className="text-[11px] text-slate-500">डिजिटल सत्यापन कोड: HK-{Date.now().toString().slice(-6)}</p>
                 </div>
 
                 <div className="w-16 h-16 rounded-full border-2 border-amber-600 bg-amber-100/50 flex flex-col items-center justify-center text-center p-1">
                   <Star className="w-4 h-4 text-amber-700 fill-amber-700" />
-                  <span className="text-[8px] font-black text-amber-900 leading-tight">BOSC SEAL</span>
+                  <span className="text-[10px] font-black text-amber-900 leading-tight">BOSC SEAL</span>
                 </div>
 
                 <div className="text-right">
                   <p className="font-serif italic font-black text-amber-900 text-sm">Santal आ़रसी Team</p>
-                  <p className="text-[10px] text-slate-600 uppercase font-bold">अकादमिक परिषद्</p>
-                  <p className="text-[10px] text-slate-500">HorKathaSantali.ai.studio</p>
+                  <p className="text-[11px] text-slate-600 uppercase font-bold">अकादमिक परिषद्</p>
+                  <p className="text-[11px] text-slate-500">HorKathaSantali.ai.studio</p>
                 </div>
               </div>
             </div>
@@ -834,7 +834,7 @@ export const SantaliProficiencyCertificate: React.FC = () => {
                         required
                       />
                       {formCorrectIdx === idx && (
-                        <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md shrink-0">
+                        <span className="text-[11px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md shrink-0">
                           सही उत्तर
                         </span>
                       )}

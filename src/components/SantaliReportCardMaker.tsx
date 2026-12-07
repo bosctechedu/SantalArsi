@@ -186,7 +186,7 @@ export const SantaliReportCardMaker: React.FC = () => {
                   key={idx}
                   type="button"
                   onClick={() => setRemark(p)}
-                  className="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-semibold cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[12px] font-semibold cursor-pointer"
                 >
                   टिप्पणी {idx + 1}
                 </button>
@@ -198,7 +198,7 @@ export const SantaliReportCardMaker: React.FC = () => {
         {/* Report Preview */}
         <div className="lg:col-span-6 bg-white rounded-2xl border border-amber-300 p-5 shadow-xs space-y-4">
           <div className="border-b border-amber-100 pb-3">
-            <p className="text-[11px] font-bold uppercase text-amber-800">{school}</p>
+            <p className="text-[12px] font-bold uppercase text-amber-800">{school}</p>
             <h3 className="text-lg font-black text-slate-900">त्रैमासिक प्रगति-पत्र</h3>
             <p className="text-xs text-slate-600 mt-1">
               विद्यार्थी: <strong>{studentName}</strong> · {className} · उपस्थिति: {attendance}

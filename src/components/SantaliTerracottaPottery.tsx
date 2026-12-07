@@ -113,7 +113,7 @@ export const SantaliTerracottaPottery: React.FC = () => {
               <span className="text-3xl">{v.icon}</span>
               <div>
                 <h3 className="text-sm font-bold text-amber-950">{v.nameDev}</h3>
-                <p className="text-[11px] font-mono text-orange-700">{v.nameRom}</p>
+                <p className="text-[12px] font-mono text-orange-700">{v.nameRom}</p>
                 <p className="text-xs text-stone-600 mt-1">{v.hindiName}</p>
               </div>
             </button>

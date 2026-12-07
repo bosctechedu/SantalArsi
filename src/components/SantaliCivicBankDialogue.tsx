@@ -190,7 +190,7 @@ export const SantaliCivicBankDialogue: React.FC = () => {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`text-[10px] font-bold px-2.5 py-0.5 rounded-md ${
+                    className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md ${
                       item.role === 'नागरिक / ग्राहक'
                         ? 'bg-amber-100 text-amber-900'
                         : 'bg-sky-100 text-sky-900'

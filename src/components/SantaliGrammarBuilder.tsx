@@ -224,7 +224,7 @@ export const SantaliGrammarBuilder: React.FC = () => {
               <BookOpen className="w-3.5 h-3.5 text-teal-300" />
               रोनौड़ (Ronoṛ) · संताली व्याकरण
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-teal-400/30 text-[11px] font-bold text-teal-200">
+            <span className="px-2.5 py-0.5 rounded-full bg-teal-400/30 text-[12px] font-bold text-teal-200">
               Grammar &amp; Sentence Lab
             </span>
           </div>
@@ -305,7 +305,7 @@ export const SantaliGrammarBuilder: React.FC = () => {
           {/* Output Card */}
           <div className="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-black uppercase tracking-wider text-amber-900 bg-amber-200/80 px-3 py-1 rounded-full">
+              <span className="text-[12px] font-black uppercase tracking-wider text-amber-900 bg-amber-200/80 px-3 py-1 rounded-full">
                 आपका निर्मित संताली वाक्य (Constructed Sentence)
               </span>
 
@@ -359,7 +359,7 @@ export const SantaliGrammarBuilder: React.FC = () => {
                   <span>कर्ता (Subject) चुनें</span>
                 </h3>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase">{subjects.length} विकल्प</span>
+                  <span className="text-[11px] text-slate-400 font-bold uppercase">{subjects.length} विकल्प</span>
                   {isAdmin && (
                     <button
                       onClick={() => handleOpenAddPart('subject')}
@@ -427,7 +427,7 @@ export const SantaliGrammarBuilder: React.FC = () => {
                   <span>कर्म (Object) चुनें</span>
                 </h3>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase">{objects.length} विकल्प</span>
+                  <span className="text-[11px] text-slate-400 font-bold uppercase">{objects.length} विकल्प</span>
                   {isAdmin && (
                     <button
                       onClick={() => handleOpenAddPart('object')}
@@ -495,7 +495,7 @@ export const SantaliGrammarBuilder: React.FC = () => {
                   <span>क्रिया (Verb) चुनें</span>
                 </h3>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase">{verbs.length} क्रियाएं</span>
+                  <span className="text-[11px] text-slate-400 font-bold uppercase">{verbs.length} क्रियाएं</span>
                   {isAdmin && (
                     <button
                       onClick={() => handleOpenAddPart('verb')}
@@ -685,7 +685,7 @@ export const SantaliGrammarBuilder: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <span className="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[11px] font-black uppercase">
+              <span className="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[12px] font-black uppercase">
                 १. वर्तमान काल (Present Continuous)
               </span>
               <h4 className="text-lg font-black text-slate-900">-काना (-kana)</h4>
@@ -699,7 +699,7 @@ export const SantaliGrammarBuilder: React.FC = () => {
             </div>
 
             <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 space-y-2.5">
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[11px] font-black uppercase">
+              <span className="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[12px] font-black uppercase">
                 २. भूतकाल (Past Tense)
               </span>
               <h4 className="text-lg font-black text-slate-900">-केदा (-keda) / -एना (-ena)</h4>
@@ -713,7 +713,7 @@ export const SantaliGrammarBuilder: React.FC = () => {
             </div>
 
             <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2.5">
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900 text-[11px] font-black uppercase">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900 text-[12px] font-black uppercase">
                 ३. भविष्यत काल (Future Tense)
               </span>
               <h4 className="text-lg font-black text-slate-900">-आ (-a)</h4>

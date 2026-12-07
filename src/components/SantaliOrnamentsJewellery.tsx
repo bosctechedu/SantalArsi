@@ -395,10 +395,10 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
                       {ornament.bodyPartHindi}
                     </span>
-                    <span className="text-[10px] font-mono font-medium text-amber-700">
+                    <span className="text-[11px] font-mono font-medium text-amber-700">
                       {ornament.nameRoman}
                     </span>
                   </div>
@@ -407,13 +407,13 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
                     {ornament.nameDevanagari}
                   </h3>
 
-                  <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
+                  <p className="text-[12px] text-slate-600 line-clamp-2 leading-relaxed">
                     {ornament.significanceHindi}
                   </p>
                 </div>
 
                 <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[10px] font-semibold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-semibold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full">
                     {ornament.metal.split('/')[0]}
                   </span>
 
@@ -464,7 +464,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
         <div className="lg:col-span-5 sticky top-4 bg-white rounded-3xl border border-amber-300/80 p-5 md:p-6 shadow-lg space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-amber-100">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
                 गहन आभूषण विवरण · Ornament Spotlight
               </span>
               <h2 className="text-xl font-black text-slate-900">
@@ -490,7 +490,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
             <div className="absolute bottom-2.5 left-3 right-3 text-white">
-              <span className="text-[10px] font-bold uppercase tracking-wide bg-amber-500 text-slate-950 px-2 py-0.5 rounded">
+              <span className="text-[11px] font-bold uppercase tracking-wide bg-amber-500 text-slate-950 px-2 py-0.5 rounded">
                 अंग: {selectedOrnament.bodyPartHindi}
               </span>
               <p className="text-xs font-semibold text-amber-200 mt-1">
@@ -529,7 +529,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
               {selectedOrnament.festivalsAssociated.map((fest, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-medium border border-slate-200"
+                  className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-[12px] font-medium border border-slate-200"
                 >
                   🌾 {fest}
                 </span>
@@ -560,7 +560,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
             <form onSubmit={handleSaveForm} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     आभूषण नाम (देवनागरी) *
                   </label>
                   <input
@@ -573,7 +573,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     आभूषण नाम (Roman Script)
                   </label>
                   <input
@@ -588,7 +588,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     शरीर का अंग (Category)
                   </label>
                   <select
@@ -605,7 +605,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     अंग विवरण (हिन्दी)
                   </label>
                   <input
@@ -617,7 +617,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     पारंपरिक धातु
                   </label>
                   <input
@@ -631,7 +631,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   सांस्कृतिक व दार्शनिक महत्व (Cultural Significance) *
                 </label>
                 <textarea
@@ -645,7 +645,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   पहनने की विधि व अवसर (Wearing Ritual)
                 </label>
                 <input
@@ -658,7 +658,7 @@ export const SantaliOrnamentsJewellery: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   तस्वीर URL (Image URL)
                 </label>
                 <input

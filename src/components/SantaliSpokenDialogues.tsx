@@ -527,7 +527,7 @@ export const SantaliSpokenDialogues: React.FC = () => {
                     </div>
 
                     {feedback[idx] && (
-                      <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                      <span className="text-[12px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                         <Award size={13} />
                         {feedback[idx]}
                       </span>

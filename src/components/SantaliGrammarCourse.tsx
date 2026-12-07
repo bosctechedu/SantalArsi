@@ -284,7 +284,7 @@ export const SantaliGrammarCourse: React.FC = () => {
         <button
           type="button"
           onClick={() => setTierFilter('all')}
-          className={`px-2 py-1.5 text-[11px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap truncate ${
+          className={`px-2 py-1.5 text-[12px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap truncate ${
             tierFilter === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -293,7 +293,7 @@ export const SantaliGrammarCourse: React.FC = () => {
         <button
           type="button"
           onClick={() => setTierFilter('foundations')}
-          className={`px-2 py-1.5 text-[11px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap truncate ${
+          className={`px-2 py-1.5 text-[12px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap truncate ${
             tierFilter === 'foundations' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -302,7 +302,7 @@ export const SantaliGrammarCourse: React.FC = () => {
         <button
           type="button"
           onClick={() => setTierFilter('parts_of_speech')}
-          className={`px-2 py-1.5 text-[11px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap truncate ${
+          className={`px-2 py-1.5 text-[12px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap truncate ${
             tierFilter === 'parts_of_speech' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -311,7 +311,7 @@ export const SantaliGrammarCourse: React.FC = () => {
         <button
           type="button"
           onClick={() => setTierFilter('syntax_verbs')}
-          className={`px-2 py-1.5 text-[11px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap truncate ${
+          className={`px-2 py-1.5 text-[12px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap truncate ${
             tierFilter === 'syntax_verbs' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -320,7 +320,7 @@ export const SantaliGrammarCourse: React.FC = () => {
         <button
           type="button"
           onClick={() => setTierFilter('composition')}
-          className={`col-span-2 px-2 py-1.5 text-[11px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap truncate ${
+          className={`col-span-2 px-2 py-1.5 text-[12px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap truncate ${
             tierFilter === 'composition' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -335,7 +335,7 @@ export const SantaliGrammarCourse: React.FC = () => {
           if (tierItems.length === 0) return null;
           return (
             <div key={tier.id} className="space-y-1.5">
-              <div className="px-1 flex items-center justify-between text-[11px] text-slate-500">
+              <div className="px-1 flex items-center justify-between text-[12px] text-slate-500">
                 <span className="font-semibold text-slate-700">{tier.labelHi}</span>
                 <span className="tabular-nums">{tier.range}</span>
               </div>
@@ -365,7 +365,7 @@ export const SantaliGrammarCourse: React.FC = () => {
                         <div className={`text-xs font-semibold leading-snug ${isActive ? 'text-teal-950' : 'text-slate-900'}`}>
                           {ch.titleSantaliDev}
                         </div>
-                        <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                        <div className="text-[12px] text-slate-500 truncate mt-0.5">
                           {ch.titleHi}
                         </div>
                       </div>
@@ -654,7 +654,7 @@ export const SantaliGrammarCourse: React.FC = () => {
                                 >
                                   <div>{cell}</div>
                                   {showOlChiki && cIdx === 0 && /[\u0900-\u097F]/.test(cell) && (
-                                    <div className="text-[11px] text-amber-800 mt-0.5">
+                                    <div className="text-[12px] text-amber-800 mt-0.5">
                                       {toOlChikiAuto(cell.split('(')[0].trim())}
                                     </div>
                                   )}
@@ -708,7 +708,7 @@ export const SantaliGrammarCourse: React.FC = () => {
                               <span className="text-slate-500">{ex.english}</span>
                             </div>
                             {ex.note && (
-                              <div className="text-[11px] font-medium text-teal-800 pt-0.5">
+                              <div className="text-[12px] font-medium text-teal-800 pt-0.5">
                                 टिप्पणी: {ex.note}
                               </div>
                             )}
@@ -1279,7 +1279,7 @@ export const SantaliGrammarCourse: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => handleSelectChapter(ch.id)}
-                                className="text-[11px] font-semibold text-teal-700 hover:underline cursor-pointer"
+                                className="text-[12px] font-semibold text-teal-700 hover:underline cursor-pointer"
                               >
                                 अध्याय {ch.number} ({ch.titleSantaliDev}) दोबारा पढ़ें →
                               </button>

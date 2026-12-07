@@ -266,7 +266,7 @@ export const LegalPoliciesModal: React.FC<LegalPoliciesModalProps> = ({
               <CulturalTree variant="emblem" className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-[11px] font-bold text-emerald-700 uppercase tracking-widest leading-none">
+              <p className="text-[12px] font-bold text-emerald-700 uppercase tracking-widest leading-none">
                 Santal आ़रसी LEGAL &amp; GOVERNANCE · v3.7.4 Pro Ultra
               </p>
               <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight mt-1">
@@ -298,7 +298,7 @@ export const LegalPoliciesModal: React.FC<LegalPoliciesModalProps> = ({
           {/* Left Sidebar: Document Selector (4 cols on md) */}
           <div className="md:col-span-4 p-4 border-r border-slate-200 flex flex-col justify-between space-y-4 overflow-y-auto bg-slate-50">
             <div className="space-y-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-2 block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-2 block">
                 SELECT DOCUMENT
               </span>
 
@@ -329,10 +329,10 @@ export const LegalPoliciesModal: React.FC<LegalPoliciesModalProps> = ({
 
             {/* Bottom Commitment Box */}
             <div className="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs space-y-1">
-              <span className="text-[11px] font-bold text-emerald-800 block">
+              <span className="text-[12px] font-bold text-emerald-800 block">
                 BOSC Tech &amp; Edu Commitment:
               </span>
-              <p className="text-[11px] text-slate-700 leading-relaxed">
+              <p className="text-[12px] text-slate-700 leading-relaxed">
                 100% Free educational platform for indigenous language rights. Zero ads, zero tracking.
               </p>
             </div>
@@ -351,7 +351,7 @@ export const LegalPoliciesModal: React.FC<LegalPoliciesModalProps> = ({
                     {currentDoc.hindiHeadline}
                   </p>
                 </div>
-                <span className="text-[10px] font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-full border border-slate-300">
+                <span className="text-[11px] font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-full border border-slate-300">
                   {currentDoc.versionDate}
                 </span>
               </div>

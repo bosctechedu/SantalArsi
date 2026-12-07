@@ -124,7 +124,7 @@ export const SantaliLiteraryArchives: React.FC = () => {
                   : 'bg-white border-stone-200 hover:border-amber-200'
               }`}
             >
-              <div className="flex items-center justify-between text-[11px] text-amber-700 font-mono mb-1">
+              <div className="flex items-center justify-between text-[12px] text-amber-700 font-mono mb-1">
                 <span>{work.year}</span>
                 <span>{work.genre}</span>
               </div>
@@ -151,7 +151,7 @@ export const SantaliLiteraryArchives: React.FC = () => {
             </div>
 
             <div className="bg-stone-50 border border-amber-200 p-5">
-              <span className="text-[11px] uppercase tracking-wider text-amber-500 font-bold block mb-2">
+              <span className="text-[12px] uppercase tracking-wider text-amber-500 font-bold block mb-2">
                 संताली मूल उद्धरण (Devanagari Script):
               </span>
               <p className="text-xl font-bold text-amber-950 leading-relaxed">
@@ -163,14 +163,14 @@ export const SantaliLiteraryArchives: React.FC = () => {
             </div>
 
             <div className="bg-stone-50 border border-stone-200 p-4">
-              <span className="text-[11px] uppercase tracking-wider text-emerald-700 font-bold block mb-1">
+              <span className="text-[12px] uppercase tracking-wider text-emerald-700 font-bold block mb-1">
                 हिन्दी भावार्थ:
               </span>
               <p className="text-sm text-stone-900 leading-relaxed">{selectedWork.hindiTranslation}</p>
             </div>
 
             <div className="bg-amber-50 border border-amber-200 p-4">
-              <span className="text-[11px] uppercase tracking-wider text-amber-700 font-bold block mb-1 flex items-center gap-1.5">
+              <span className="text-[12px] uppercase tracking-wider text-amber-700 font-bold block mb-1 flex items-center gap-1.5">
                 <Scroll className="w-4 h-4" /> ऐतिहासिक व साहित्यिक महत्व:
               </span>
               <p className="text-xs text-stone-700 leading-relaxed">{selectedWork.historicalSignificance}</p>

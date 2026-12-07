@@ -344,7 +344,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
 
       {/* TOP CATEGORIES FILTER BAR */}
       <div className="mt-4 pt-1 pb-2 space-y-2.5">
-        <div className="text-[11px] font-bold tracking-wider text-slate-500 flex items-center justify-between flex-wrap gap-2">
+        <div className="text-[12px] font-bold tracking-wider text-slate-500 flex items-center justify-between flex-wrap gap-2">
           <span>Categories &amp; Filter Tabs</span>
           <span className="text-slate-500 font-medium tabular-nums">
             Showing {filteredWords.length.toLocaleString()} of {words.length.toLocaleString()} entries
@@ -373,7 +373,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
               >
                 <span>{cat.icon}</span>
                 <span className="font-semibold">{cat.labelEnglish}</span>
-                <span className={`text-[10px] tabular-nums opacity-85 ${isActive ? 'text-amber-100' : 'text-slate-500'}`}>
+                <span className={`text-[11px] tabular-nums opacity-85 ${isActive ? 'text-amber-100' : 'text-slate-500'}`}>
                   ({cat.labelHindi} · {catCount.toLocaleString()})
                 </span>
               </button>
@@ -397,7 +397,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                   setEntryTypeFilter(t.id as 'all' | 'core' | 'numbers' | 'derived');
                   setDisplayLimit(60);
                 }}
-                className={`px-2.5 py-1 text-[11px] font-semibold rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 text-[12px] font-semibold rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   entryTypeFilter === t.id
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -417,7 +417,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                   setAlphaFilter(letter);
                   setDisplayLimit(60);
                 }}
-                className={`px-2 py-1 rounded-md text-[10px] font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-2 py-1 rounded-md text-[11px] font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   alphaFilter === letter
                     ? 'bg-slate-900 text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -479,7 +479,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
               }`}
             >
               <Mic className={`w-3.5 h-3.5 ${isListening ? 'animate-bounce text-white' : 'text-amber-800'}`} />
-              <span className="text-[11px]">
+              <span className="text-[12px]">
                 {isListening ? 'सुन रहे...' : 'वॉइस'}
               </span>
             </button>
@@ -502,12 +502,12 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                 )}
               </span>
             </div>
-            <div className="flex items-center gap-1 text-[11px]">
+            <div className="flex items-center gap-1 text-[12px]">
               <span className="text-slate-500 font-medium">भाषा:</span>
               <button
                 type="button"
                 onClick={() => setVoiceLang('hi-IN')}
-                className={`px-2 py-0.5 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
+                className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                   voiceLang === 'hi-IN'
                     ? 'bg-rose-600 text-white shadow-xs'
                     : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
@@ -518,7 +518,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
               <button
                 type="button"
                 onClick={() => setVoiceLang('en-IN')}
-                className={`px-2 py-0.5 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
+                className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                   voiceLang === 'en-IN'
                     ? 'bg-rose-600 text-white shadow-xs'
                     : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
@@ -579,7 +579,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                         <span className="text-xs text-slate-500">
                           ({word.wordRoman})
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400">
+                        <span className="text-[11px] font-mono text-slate-400">
                           {word.phonetic}
                         </span>
                       </div>
@@ -655,19 +655,19 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
               <div className="flex items-start justify-between pb-3 border-b border-amber-100 gap-3">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
+                    <span className="text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
                       {selectedWord.category || 'General'}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-500">
+                    <span className="text-[11px] font-mono text-slate-500">
                       {selectedWord.partOfSpeech || 'Noun'}
                     </span>
-                    <span className="text-[10px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">
+                    <span className="text-[11px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">
                       🗣️ Indian Female Voice
                     </span>
                   </div>
 
                   <div className="mt-2 space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">
                       संताली देवनागरी लिपि (Santali Devanagari)
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-extrabold text-amber-950">
@@ -718,7 +718,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
               {/* Meanings */}
               <div className="space-y-3">
                 <div className="bg-white p-3 rounded-xl border border-slate-100 shadow-2xs">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide block mb-1">
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wide block mb-1">
                     English Meaning
                   </span>
                   <p className="text-sm font-semibold text-slate-800">
@@ -727,7 +727,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                 </div>
 
                 <div className="bg-white p-3 rounded-xl border border-slate-100 shadow-2xs">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide block mb-1">
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wide block mb-1">
                     Hindi Meaning (हिन्दी अर्थ)
                   </span>
                   <p className="text-sm font-semibold text-slate-800">
@@ -739,7 +739,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
               {/* Example Sentences */}
               {selectedWord.exampleSantali ? (
               <div className="bg-amber-100/40 p-4 rounded-xl border border-amber-200/60 space-y-2">
-                <span className="text-[10px] font-bold text-amber-900 uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-amber-900 uppercase tracking-wider block">
                   Example Usage in Santali (संताली देवनागरी व ओल चिकी वाक्य)
                 </span>
                 <p className="text-base font-bold text-slate-900">
@@ -775,7 +775,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
           {/* Bottom Send to Keyboard shortcut */}
           {onSelectWordForKeyboard && selectedWord && (
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[12px] text-slate-500">
                 इस शब्द को कीबोर्ड में टाइप करना चाहते हैं?
               </span>
               <button
@@ -838,7 +838,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => setFormDevanagari(toDevanagariAuto(formRoman.trim()))}
-                      className="mt-1 text-[11px] font-semibold text-amber-800 hover:underline cursor-pointer"
+                      className="mt-1 text-[12px] font-semibold text-amber-800 hover:underline cursor-pointer"
                     >
                       रोमन से देवनागरी भरें
                     </button>

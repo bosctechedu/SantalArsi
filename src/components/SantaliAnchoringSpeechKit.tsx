@@ -159,14 +159,14 @@ export const SantaliAnchoringSpeechKit: React.FC = () => {
             </div>
 
             <div className="bg-stone-50 p-5 border border-amber-200">
-              <span className="text-[10px] uppercase tracking-wider text-amber-700 font-bold block mb-2">
+              <span className="text-[11px] uppercase tracking-wider text-amber-700 font-bold block mb-2">
                 संताली मंच भाषण (Devanagari Script):
               </span>
               <p className="text-lg font-bold text-amber-950 leading-relaxed">{generatedSpeech}</p>
             </div>
 
             <div className="bg-stone-50 p-4 border border-stone-200">
-              <span className="text-[10px] uppercase tracking-wider text-emerald-700 font-bold block mb-1">
+              <span className="text-[11px] uppercase tracking-wider text-emerald-700 font-bold block mb-1">
                 हिन्दी भावार्थ:
               </span>
               <p className="text-xs text-stone-700 leading-relaxed">{selectedTemplate.hindiSummary}</p>

@@ -417,10 +417,10 @@ export const SantaliWaterHarvesting: React.FC = () => {
             <div>
               {/* Header Badge & Category */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="px-2.5 py-0.5 rounded-full bg-teal-100 border border-teal-500/30 text-teal-700 text-[11px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-teal-100 border border-teal-500/30 text-teal-700 text-[12px] font-bold">
                   {item.badge}
                 </span>
-                <span className="text-stone-600 text-[11px] font-medium">{item.categoryLabel}</span>
+                <span className="text-stone-600 text-[12px] font-medium">{item.categoryLabel}</span>
               </div>
 
               {/* Title & Phonetic */}

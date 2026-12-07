@@ -210,7 +210,7 @@ export const SantaliAudioMemoryGame: React.FC = () => {
             >
               {isFlipped ? (
                 <>
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide mb-1.5">
+                  <div className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide mb-1.5">
                     {isMatched ? (
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                     ) : (

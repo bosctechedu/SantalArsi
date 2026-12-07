@@ -113,7 +113,7 @@ export const SantaliMaternalChildHealth: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-rose-700 uppercase tracking-wider">
+                <span className="text-[12px] font-bold text-rose-700 uppercase tracking-wider">
                   {h.stage}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -132,7 +132,7 @@ export const SantaliMaternalChildHealth: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => toggleTick(h.id)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-[12px] font-bold flex items-center gap-1 cursor-pointer ${
                       done ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700'
                     }`}
                   >

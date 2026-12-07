@@ -266,10 +266,10 @@ export const PronunciationCoach: React.FC = () => {
       <div className="bg-gradient-to-r from-teal-700 via-cyan-800 to-blue-900 text-white p-6 rounded-3xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[12px] font-bold uppercase tracking-wider">
               Speech AI &amp; Phonetics
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">
+            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black uppercase">
               Pronunciation Coach
             </span>
           </div>
@@ -289,7 +289,7 @@ export const PronunciationCoach: React.FC = () => {
               <Award className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-[10px] uppercase font-bold text-cyan-200 block">Accent Score</span>
+              <span className="text-[11px] uppercase font-bold text-cyan-200 block">Accent Score</span>
               <span className="text-lg font-black text-white">{accuracyScore}%</span>
             </div>
           </div>
@@ -445,7 +445,7 @@ export const PronunciationCoach: React.FC = () => {
             <p className="text-xs font-bold text-slate-800">{feedback}</p>
 
             {spokenTranscript && (
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[12px] text-slate-500">
                 Detected Speech: <strong className="text-slate-800 font-mono">"{spokenTranscript}"</strong>
               </p>
             )}

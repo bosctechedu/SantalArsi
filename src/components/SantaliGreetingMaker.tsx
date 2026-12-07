@@ -358,7 +358,7 @@ export const SantaliGreetingMaker: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5 text-rose-300" />
               डिजिटल ई-कार्ड स्टूडियो
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-rose-400/30 text-[11px] font-bold text-rose-200">
+            <span className="px-2.5 py-0.5 rounded-full bg-rose-400/30 text-[12px] font-bold text-rose-200">
               Santali E-Card Creator
             </span>
           </div>
@@ -424,7 +424,7 @@ export const SantaliGreetingMaker: React.FC = () => {
               {isAdmin && (
                 <button
                   onClick={handleOpenAdd}
-                  className="text-[11px] text-rose-700 font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-[12px] text-rose-700 font-bold hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3 h-3" />
                   <span>नया जोड़ें</span>
@@ -453,7 +453,7 @@ export const SantaliGreetingMaker: React.FC = () => {
                         <span className="text-xl">{tmpl.symbol}</span>
                         <div>
                           <div className="font-black text-slate-900 text-xs">{tmpl.festivalDev}</div>
-                          <div className="text-[10px] text-slate-500 font-semibold">{tmpl.festivalName}</div>
+                          <div className="text-[11px] text-slate-500 font-semibold">{tmpl.festivalName}</div>
                         </div>
                       </div>
 
@@ -548,7 +548,7 @@ export const SantaliGreetingMaker: React.FC = () => {
             {/* Top Border & Header */}
             <div className="relative z-10 space-y-3 border-b border-white/20 pb-6">
               <div className="flex items-center justify-between">
-                <span className="px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-black uppercase tracking-wider text-amber-200 border border-white/25">
+                <span className="px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-[12px] font-black uppercase tracking-wider text-amber-200 border border-white/25">
                   {selectedTemplate.festiveTag}
                 </span>
                 <span className="text-2xl">{selectedTemplate.symbol}</span>
@@ -582,7 +582,7 @@ export const SantaliGreetingMaker: React.FC = () => {
             {/* Bottom: Signature & Watermark */}
             <div className="relative z-10 border-t border-white/20 pt-4 flex items-end justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold text-white/70 block">
+                <span className="text-[11px] uppercase font-bold text-white/70 block">
                   सादर सप्रेम प्रेषक:
                 </span>
                 <span className="text-base sm:text-xl font-black text-amber-200">
@@ -591,10 +591,10 @@ export const SantaliGreetingMaker: React.FC = () => {
               </div>
 
               <div className="text-right">
-                <span className="text-[10px] font-semibold text-white/60 block">
+                <span className="text-[11px] font-semibold text-white/60 block">
                   BOSC Santal आ़रसी
                 </span>
-                <span className="text-[11px] font-bold text-white/90">
+                <span className="text-[12px] font-bold text-white/90">
                   Santal आ़रसी
                 </span>
               </div>

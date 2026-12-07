@@ -266,7 +266,7 @@ export const SantaliCuisineRecipes: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${recipe.badgeColor}`}>
+                    <span className={`text-[12px] font-bold px-2 py-0.5 rounded-md border ${recipe.badgeColor}`}>
                       {recipe.categoryLabel}
                     </span>
                     <button
@@ -292,7 +292,7 @@ export const SantaliCuisineRecipes: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[12px]">
                   <span className="text-slate-400 flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5 text-slate-400" />
                     {recipe.prepTime}
@@ -332,13 +332,13 @@ export const SantaliCuisineRecipes: React.FC = () => {
           {/* Quick Meta */}
           <div className="grid grid-cols-2 gap-3 bg-amber-50/50 p-3.5 rounded-2xl border border-amber-100 text-xs">
             <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase flex items-center gap-1">
+              <p className="text-[12px] font-bold text-slate-500 uppercase flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" /> पकाने का समय
               </p>
               <p className="font-bold text-slate-800 mt-0.5">{selectedRecipe.prepTime}</p>
             </div>
             <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase flex items-center gap-1">
+              <p className="text-[12px] font-bold text-slate-500 uppercase flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" /> मुख्य पर्व व अवसर
               </p>
               <p className="font-bold text-slate-800 mt-0.5 truncate">{selectedRecipe.festiveOccasion.split(',')[0]}</p>
@@ -383,11 +383,11 @@ export const SantaliCuisineRecipes: React.FC = () => {
           {/* Folklore Quote */}
           {selectedRecipe.proverbSantali && (
             <div className="bg-gradient-to-r from-amber-50 to-orange-50 p-3.5 rounded-2xl border border-amber-200 space-y-1">
-              <p className="text-[11px] font-bold text-amber-900 uppercase">पारंपरिक लोक कहावत</p>
+              <p className="text-[12px] font-bold text-amber-900 uppercase">पारंपरिक लोक कहावत</p>
               <p className="text-xs font-bold text-slate-900 italic">
                 "{selectedRecipe.proverbSantali}"
               </p>
-              <p className="text-[11px] text-slate-600">
+              <p className="text-[12px] text-slate-600">
                 भावार्थ: {selectedRecipe.proverbHindi}
               </p>
             </div>

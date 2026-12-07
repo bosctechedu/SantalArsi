@@ -573,8 +573,8 @@ export const SantaliRoleplaySimulator: React.FC = () => {
                     }`}
                   >
                     <p className="text-xs font-bold text-slate-900">{sc.title}</p>
-                    <p className="text-[11px] text-slate-600 mt-1">{sc.subtitle}</p>
-                    <div className="flex items-center gap-2 text-[11px] text-slate-500 mt-2">
+                    <p className="text-[12px] text-slate-600 mt-1">{sc.subtitle}</p>
+                    <div className="flex items-center gap-2 text-[12px] text-slate-500 mt-2">
                       <span>{sc.location}</span>
                       <span aria-hidden="true">·</span>
                       <span>स्तर: {sc.difficulty}</span>
@@ -634,7 +634,7 @@ export const SantaliRoleplaySimulator: React.FC = () => {
                       }`}
                     >
                       <div className="flex items-center justify-between gap-4 mb-1.5">
-                        <span className="text-[11px] font-bold text-slate-600">{item.speakerName}</span>
+                        <span className="text-[12px] font-bold text-slate-600">{item.speakerName}</span>
                         <button
                           onClick={() => speakWithFemaleVoice(item.santaliDev, { autoDetectLanguage: true })}
                           className="text-xs text-amber-800 hover:text-amber-950 font-semibold inline-flex items-center gap-1 cursor-pointer"
@@ -654,7 +654,7 @@ export const SantaliRoleplaySimulator: React.FC = () => {
                         </p>
                       )}
                       {item.feedback && (
-                        <div className="mt-2 pt-2 border-t border-sky-200/70 text-[11px] font-medium text-emerald-800 flex items-start gap-1.5">
+                        <div className="mt-2 pt-2 border-t border-sky-200/70 text-[12px] font-medium text-emerald-800 flex items-start gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                           <span>{item.feedback}</span>
                         </div>

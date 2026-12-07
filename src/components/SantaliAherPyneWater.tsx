@@ -90,7 +90,7 @@ export const SantaliAherPyneWater: React.FC = () => {
               <span className="text-3xl">{rule.icon}</span>
               <div>
                 <h3 className="text-sm font-bold text-amber-950">{rule.titleDev}</h3>
-                <p className="text-[11px] font-mono text-blue-700">{rule.titleRom}</p>
+                <p className="text-[12px] font-mono text-blue-700">{rule.titleRom}</p>
               </div>
             </button>
           ))}

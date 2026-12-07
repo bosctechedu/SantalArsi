@@ -224,7 +224,7 @@ export const SantaliInstrumentTuner: React.FC = () => {
                       setWaveform(w.id);
                       if (isPlayingTone) playPitchTone(activeNote);
                     }}
-                    className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg border text-[12px] font-semibold cursor-pointer ${
                       waveform === w.id
                         ? 'bg-sky-600 text-white border-sky-600'
                         : 'bg-white border-slate-200 text-slate-700'
@@ -288,7 +288,7 @@ export const SantaliInstrumentTuner: React.FC = () => {
                         </span>
                       </div>
                       <div className="text-sm font-bold text-slate-900 mt-1">{note.name}</div>
-                      <div className="text-[11px] text-amber-800 font-semibold">{note.santaliName}</div>
+                      <div className="text-[12px] text-amber-800 font-semibold">{note.santaliName}</div>
 
                       {note.holePattern && (
                         <div className="mt-2 text-xs font-mono tracking-widest text-slate-700">
@@ -296,7 +296,7 @@ export const SantaliInstrumentTuner: React.FC = () => {
                         </div>
                       )}
 
-                      <p className="text-[11px] text-slate-500 mt-1 leading-snug">{note.description}</p>
+                      <p className="text-[12px] text-slate-500 mt-1 leading-snug">{note.description}</p>
                     </div>
 
                     <button

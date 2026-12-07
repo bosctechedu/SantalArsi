@@ -198,7 +198,7 @@ export const SantaliAudioListeningTest: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-amber-800">
               {clip.level} · पाठ {clipIndex + 1} / {LISTENING_CLIPS.length}
             </span>
             <h3 className="text-base font-black text-slate-900">{clip.titleHi}</h3>
@@ -293,7 +293,7 @@ export const SantaliAudioListeningTest: React.FC = () => {
         {/* Revealed Transcript */}
         {showTranscript && (
           <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 block">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-amber-900 block">
               पूर्ण श्रवण प्रतिलेख (संताली देवनागरी व ओल चिकी)
             </span>
             <p className="text-sm font-black text-slate-900 leading-relaxed">{clip.audioScriptDev}</p>

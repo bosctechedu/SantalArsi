@@ -156,7 +156,7 @@ export const SantaliPilgrimageSites: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${site.badgeColor}`}>
+                    <span className={`text-[12px] font-bold px-2 py-0.5 rounded-md border ${site.badgeColor}`}>
                       {site.locationState}
                     </span>
                     <button
@@ -164,7 +164,7 @@ export const SantaliPilgrimageSites: React.FC = () => {
                         e.stopPropagation();
                         speakWithFemaleVoice(`${site.nameDevanagari}। ${site.districtPlace}, ${site.locationState}। ${site.historyAndSignificance}`);
                       }}
-                      className="px-2 py-1 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-800 cursor-pointer flex items-center gap-1 text-[11px] font-bold"
+                      className="px-2 py-1 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-800 cursor-pointer flex items-center gap-1 text-[12px] font-bold"
                       title="पूरा विवरण सुनें"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
@@ -183,7 +183,7 @@ export const SantaliPilgrimageSites: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[12px]">
                   <span className="text-slate-600 flex items-center gap-1 truncate max-w-[150px]">
                     <MapPin className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                     {site.districtPlace}
@@ -226,7 +226,7 @@ export const SantaliPilgrimageSites: React.FC = () => {
 
           {/* Quick Meta */}
           <div className="bg-teal-50/50 p-3.5 rounded-2xl border border-teal-100 text-xs space-y-1">
-            <p className="text-[11px] font-bold text-slate-500 uppercase flex items-center gap-1">
+            <p className="text-[12px] font-bold text-slate-500 uppercase flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" /> मुख्य मेला व दर्शन का समय
             </p>
             <p className="font-bold text-slate-800">{selectedSite.annualFairOrMaha}</p>

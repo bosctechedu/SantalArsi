@@ -111,7 +111,7 @@ export const SantaliPahadaTables: React.FC = () => {
                   {selectedTable} × {row.multiplier} = <strong className="text-lg text-emerald-700">{row.product}</strong>
                 </div>
                 <div className="text-base font-bold text-amber-950 mt-1">{row.chantDev}</div>
-                <div className="text-[11px] font-mono text-stone-600">{row.chantRom}</div>
+                <div className="text-[12px] font-mono text-stone-600">{row.chantRom}</div>
               </div>
               <button
                 onClick={() => speakWithFemaleVoice(row.spoken, { lang: 'hi-IN' })}

@@ -258,7 +258,7 @@ export const SantaliMarriageBapla: React.FC = () => {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200">
+                      <span className="text-[12px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200">
                         {bapla.nameRoman}
                       </span>
                       <button
@@ -284,7 +284,7 @@ export const SantaliMarriageBapla: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                  <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[12px]">
                     <span className="text-slate-400">मांझी भूमिका उपलब्ध</span>
                     <span className="text-rose-700 font-bold hover:underline">
                       विस्तार देखें →
@@ -362,7 +362,7 @@ export const SantaliMarriageBapla: React.FC = () => {
             {selectedBapla.baplaSerenSantali && (
               <div className="bg-gradient-to-r from-pink-50 to-rose-50 p-4 rounded-2xl border border-rose-200 space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-rose-900 uppercase">पारंपरिक बापला सेरेञ (विवाह गीत)</span>
+                  <span className="text-[12px] font-bold text-rose-900 uppercase">पारंपरिक बापला सेरेञ (विवाह गीत)</span>
                   <button
                     onClick={() => speakWithFemaleVoice(selectedBapla.baplaSerenSantali || '')}
                     className="p-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 cursor-pointer"
@@ -373,7 +373,7 @@ export const SantaliMarriageBapla: React.FC = () => {
                 <p className="text-xs font-bold text-slate-900 italic">
                   "{selectedBapla.baplaSerenSantali}"
                 </p>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   हिंदी भावार्थ: {selectedBapla.baplaSerenHindi}
                 </p>
               </div>

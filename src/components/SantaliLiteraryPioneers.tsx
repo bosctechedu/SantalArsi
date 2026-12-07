@@ -103,7 +103,7 @@ export const SantaliLiteraryPioneers: React.FC = () => {
               }`}
             >
               <div className="text-xs font-black text-slate-900">{p.nameDev}</div>
-              <div className="text-[11px] text-amber-800 font-semibold mt-0.5">{p.honor}</div>
+              <div className="text-[12px] text-amber-800 font-semibold mt-0.5">{p.honor}</div>
             </button>
           ))}
         </div>
@@ -111,7 +111,7 @@ export const SantaliLiteraryPioneers: React.FC = () => {
         <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
-              <span className="text-[11px] font-bold text-amber-800">{active.era}</span>
+              <span className="text-[12px] font-bold text-amber-800">{active.era}</span>
               <h3 className="text-lg font-black text-slate-900">{active.nameDev}</h3>
               <p className="text-sm font-bold text-indigo-900">{toOlChikiAuto(active.nameDev)}</p>
             </div>

@@ -1156,7 +1156,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                     : 'bg-amber-50 border-amber-300 text-amber-950'
                 }`}
               >
-                <div className="text-[11px] font-bold flex items-center justify-end gap-1">
+                <div className="text-[12px] font-bold flex items-center justify-end gap-1">
                   <Clock className="w-3.5 h-3.5" /> शेष समय (Countdown)
                 </div>
                 <div className="font-mono tabular-nums text-xl font-black">{formatTime(secondsLeft)}</div>
@@ -1165,7 +1165,7 @@ export const SantaliExamPrepHub: React.FC = () => {
           ) : (
             <div className="flex items-center gap-3 shrink-0 text-xs">
               <div className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800">
-                <div className="text-[11px] text-slate-500 font-medium">कुल प्रश्न बैंक · अनदेखे (No-Repeat)</div>
+                <div className="text-[12px] text-slate-500 font-medium">कुल प्रश्न बैंक · अनदेखे (No-Repeat)</div>
                 <div className="font-mono tabular-nums font-bold text-base text-emerald-800">
                   {unseenCount} / {filteredBank.length} प्रश्न
                 </div>
@@ -1318,7 +1318,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                             : 'bg-white border-transparent hover:bg-slate-50 hover:border-slate-200 text-slate-800'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                        <div className="flex items-center justify-between gap-2 text-[12px] text-slate-500">
                           <span className="font-semibold text-slate-700">
                             {exam.region === 'india' ? 'अखिल भारतीय' : 'झारखंड राज्य'}
                           </span>
@@ -1391,7 +1391,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                           </div>
                         </div>
                         <p className="text-xs text-slate-600">{paper.subjects}</p>
-                        <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 pt-1">
+                        <div className="flex flex-wrap items-center gap-3 text-[12px] text-slate-500 pt-1">
                           <span>समय: <strong className="font-mono text-slate-800">{paper.durationMin} मिनट</strong></span>
                           <span aria-hidden="true">·</span>
                           <span>नेगेटिव मार्किंग: <strong className="text-slate-800">{paper.negativeMarking}</strong></span>
@@ -1413,7 +1413,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                         className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3"
                       >
                         <div>
-                          <div className="text-[11px] font-mono text-amber-800 font-semibold">
+                          <div className="text-[12px] font-mono text-amber-800 font-semibold">
                             {slotMeta.yearOrSet}
                           </div>
                           <div className="text-xs font-bold text-slate-900 mt-0.5">{slotMeta.label}</div>
@@ -1598,7 +1598,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                       ✗ गलत: {previewScoreStats.wrong}
                     </span>
                   </div>
-                  <span className="text-[11px] text-slate-600">
+                  <span className="text-[12px] text-slate-600">
                     किसी भी विकल्प पर क्लिक करते ही तुरंत सही/गलत परिणाम व व्याख्या दिखेगी (विकल्प शफ़ल हैं)।
                   </span>
                 </div>
@@ -1628,7 +1628,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                   <div key={q.id} className={idx > 0 ? 'pt-5 space-y-3' : 'space-y-3'}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                        <div className="flex flex-wrap items-center gap-2 text-[12px] text-slate-500">
                           <span className="font-mono font-bold text-slate-800">Q.{idx + 1}</span>
                           <span aria-hidden="true">·</span>
                           <span className="font-semibold text-amber-800">{q.examTag}</span>
@@ -1710,13 +1710,13 @@ export const SantaliExamPrepHub: React.FC = () => {
                               {opt}
                             </span>
                             {isAnsHighlight && (
-                              <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-700 shrink-0">
+                              <span className="flex items-center gap-1 text-[12px] font-bold text-emerald-700 shrink-0">
                                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                                 <span>सही</span>
                               </span>
                             )}
                             {isWrongChosen && (
-                              <span className="flex items-center gap-1 text-[11px] font-bold text-rose-700 shrink-0">
+                              <span className="flex items-center gap-1 text-[12px] font-bold text-rose-700 shrink-0">
                                 <XCircle className="w-4 h-4 text-rose-600" />
                                 <span>गलत</span>
                               </span>
@@ -1918,7 +1918,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                   }`}
                 >
                   <div className="font-bold">1. लाइव CBT स्क्रीन (1 प्रश्न प्रति स्क्रीन)</div>
-                  <div className={`text-[11px] mt-0.5 ${examDisplayMode === 'cbt' ? 'text-slate-300' : 'text-slate-500'}`}>
+                  <div className={`text-[12px] mt-0.5 ${examDisplayMode === 'cbt' ? 'text-slate-300' : 'text-slate-500'}`}>
                     SSC / JSSC ऑनलाइन परीक्षा जैसा प्रश्न पैलेट व नेविगेशन
                   </div>
                 </button>
@@ -1934,7 +1934,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                   <Grid className="w-4 h-4 mt-0.5 shrink-0" />
                   <div>
                     <div className="font-bold">2. ऑफ़लाइन OMR बबल शीट (A/B/C/D गोले)</div>
-                    <div className={`text-[11px] mt-0.5 ${examDisplayMode === 'omr' ? 'text-slate-300' : 'text-slate-500'}`}>
+                    <div className={`text-[12px] mt-0.5 ${examDisplayMode === 'omr' ? 'text-slate-300' : 'text-slate-500'}`}>
                       UPSC / JPSC पेन-पेपर जैसी पूरी OMR बबल शीट पर गोला भरें
                     </div>
                   </div>
@@ -1955,7 +1955,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                   }`}
                 >
                   <div className="font-bold">✓ तुरंत सही / गलत + व्याख्या (Recommended)</div>
-                  <div className={`text-[11px] mt-0.5 ${instantCheckMode ? 'text-emerald-100' : 'text-slate-500'}`}>
+                  <div className={`text-[12px] mt-0.5 ${instantCheckMode ? 'text-emerald-100' : 'text-slate-500'}`}>
                     हर विकल्प चुनते ही तुरंत सही (हरा) या गलत (लाल) + सटीक व्याख्या दिखेगी
                   </div>
                 </button>
@@ -1969,7 +1969,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                   }`}
                 >
                   <div className="font-bold">अंतिम सबमिट पर जाँच (Strict Exam Mode)</div>
-                  <div className={`text-[11px] mt-0.5 ${!instantCheckMode ? 'text-slate-300' : 'text-slate-500'}`}>
+                  <div className={`text-[12px] mt-0.5 ${!instantCheckMode ? 'text-slate-300' : 'text-slate-500'}`}>
                     परीक्षा समाप्त कर सबमिट करने के बाद पूरा परिणाम व व्याख्या खुलेगी
                   </div>
                 </button>
@@ -1986,7 +1986,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                   · समय: <span className="font-mono tabular-nums">{durationMinutes} मिनट</span> · नेगेटिव:{' '}
                   <span className="font-mono tabular-nums">{negativeMark === 0 ? 'नहीं' : `-${negativeMark}`}</span>
                 </div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   * सभी विकल्प और प्रश्न हर टेस्ट में शफ़ल होंगे और पहले पूछे जा चुके सवाल दोबारा नहीं आएँगे।
                 </p>
               </div>
@@ -2012,7 +2012,7 @@ export const SantaliExamPrepHub: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3">
                 <span className="font-bold text-slate-800">{activeCbtTitle}</span>
                 {instantCheckMode && (
-                  <div className="flex flex-wrap items-center gap-2 font-mono tabular-nums text-[11px] bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg">
+                  <div className="flex flex-wrap items-center gap-2 font-mono tabular-nums text-[12px] bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg">
                     <span className="text-emerald-700 font-bold">✓ सही: {resultMetrics.correct}</span>
                     <span aria-hidden="true">·</span>
                     <span className="text-rose-700 font-bold">✗ गलत: {resultMetrics.wrong}</span>
@@ -2028,7 +2028,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setInstantCheckMode((v) => !v)}
-                  className={`px-3 py-1.5 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg border text-[12px] font-bold cursor-pointer ${
                     instantCheckMode
                       ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
                       : 'bg-slate-100 border-slate-200 text-slate-700'
@@ -2236,7 +2236,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                                   })
                                 }
                                 title="साफ़ करें"
-                                className="px-1.5 py-1 rounded text-[11px] font-bold text-slate-500 hover:text-rose-700 cursor-pointer"
+                                className="px-1.5 py-1 rounded text-[12px] font-bold text-slate-500 hover:text-rose-700 cursor-pointer"
                               >
                                 ✕
                               </button>
@@ -2269,7 +2269,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                 <div className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 border-b border-slate-100 pb-3">
                     <div className="space-y-1">
-                      <div className="text-[11px] font-semibold text-slate-500">{activeCbtTitle}</div>
+                      <div className="text-[12px] font-semibold text-slate-500">{activeCbtTitle}</div>
                       <div className="flex flex-wrap items-center gap-2 font-bold text-slate-800">
                         <span className="px-2.5 py-0.5 rounded-md bg-slate-100 font-mono tabular-nums">
                           प्रश्न {currentIdx + 1} / {examQuestions.length}
@@ -2376,7 +2376,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                                     <span>गलत{negativeMark > 0 ? ` (-${negativeMark})` : ''}</span>
                                   </span>
                                 ) : isSelected ? (
-                                  <span className="text-[11px] font-bold text-sky-700 shrink-0">
+                                  <span className="text-[12px] font-bold text-sky-700 shrink-0">
                                     चयनित (सबमिट पर जाँच)
                                   </span>
                                 ) : null}
@@ -2420,7 +2420,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                                     { autoDetectLanguage: true }
                                   )
                                 }
-                                className="px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white border border-slate-200 text-slate-800 text-[11px] font-semibold flex items-center gap-1 cursor-pointer shrink-0"
+                                className="px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white border border-slate-200 text-slate-800 text-[12px] font-semibold flex items-center gap-1 cursor-pointer shrink-0"
                               >
                                 <Volume2 className="w-3.5 h-3.5 text-sky-700" />
                                 <span>व्याख्या सुनें</span>
@@ -2542,7 +2542,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                     })}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600 pt-2 border-t border-slate-100">
+                  <div className="grid grid-cols-2 gap-1.5 text-[12px] text-slate-600 pt-2 border-t border-slate-100">
                     {instantCheckMode ? (
                       <>
                         <span className="flex items-center gap-1.5">
@@ -2679,31 +2679,31 @@ export const SantaliExamPrepHub: React.FC = () => {
 
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
                 <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
-                  <div className="text-[11px] font-semibold text-amber-800">प्राप्तांक (Score)</div>
+                  <div className="text-[12px] font-semibold text-amber-800">प्राप्तांक (Score)</div>
                   <div className="text-xl font-black font-mono tabular-nums text-amber-950">
                     {resultMetrics.rawScore} / {resultMetrics.totalMarks}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
-                  <div className="text-[11px] font-semibold text-emerald-800">सही उत्तर</div>
+                  <div className="text-[12px] font-semibold text-emerald-800">सही उत्तर</div>
                   <div className="text-xl font-black font-mono tabular-nums text-emerald-700">
                     {resultMetrics.correct}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
-                  <div className="text-[11px] font-semibold text-rose-800">गलत उत्तर</div>
+                  <div className="text-[12px] font-semibold text-rose-800">गलत उत्तर</div>
                   <div className="text-xl font-black font-mono tabular-nums text-rose-700">
                     {resultMetrics.wrong}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-slate-100 border border-slate-200">
-                  <div className="text-[11px] font-semibold text-slate-600">अनुत्तरित</div>
+                  <div className="text-[12px] font-semibold text-slate-600">अनुत्तरित</div>
                   <div className="text-xl font-black font-mono tabular-nums text-slate-800">
                     {resultMetrics.unattempted}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
-                  <div className="text-[11px] font-semibold text-sky-800">सटीकता (Accuracy)</div>
+                  <div className="text-[12px] font-semibold text-sky-800">सटीकता (Accuracy)</div>
                   <div className="text-xl font-black font-mono tabular-nums text-sky-900">
                     {resultMetrics.accuracy}%
                   </div>
@@ -2723,7 +2723,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                     <div className="flex items-start justify-between gap-2">
                       <div className="space-y-1">
                         <span
-                          className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                          className={`inline-block text-[11px] font-bold px-2 py-0.5 rounded-md ${
                             isSkipped
                               ? 'bg-slate-100 text-slate-700'
                               : isCorrect
@@ -2854,7 +2854,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                             style={{ width: `${acc}%` }}
                           />
                         </div>
-                        <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono tabular-nums text-slate-600">
+                        <div className="flex flex-wrap items-center gap-3 text-[12px] font-mono tabular-nums text-slate-600">
                           <span>कुल हल: {st.attempted}</span>
                           <span aria-hidden="true">·</span>
                           <span className="text-emerald-700 font-semibold">सही: {st.correct}</span>
@@ -2922,7 +2922,7 @@ export const SantaliExamPrepHub: React.FC = () => {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                          <div className="flex flex-wrap items-center gap-2 text-[12px] text-slate-500">
                             <span className="font-mono font-bold text-slate-800">#{idx + 1}</span>
                             <span aria-hidden="true">·</span>
                             <span className="font-semibold text-amber-800">{m.examTag}</span>

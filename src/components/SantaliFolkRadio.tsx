@@ -317,7 +317,7 @@ export const SantaliFolkRadio: React.FC = () => {
               </span>
               <button
                 onClick={() => setIsAmbientOn(!isAmbientOn)}
-                className={`px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer transition-colors ${
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
                   isAmbientOn
                     ? 'bg-emerald-600 text-white'
                     : 'bg-slate-200 text-slate-700'
@@ -329,7 +329,7 @@ export const SantaliFolkRadio: React.FC = () => {
 
             {isAmbientOn && (
               <div className="space-y-1">
-                <div className="flex items-center justify-between text-[10px] text-slate-600">
+                <div className="flex items-center justify-between text-[11px] text-slate-600">
                   <span>ध्वनि वॉल्यूम</span>
                   <span>{Math.round(ambientVolume * 100)}%</span>
                 </div>
@@ -375,7 +375,7 @@ export const SantaliFolkRadio: React.FC = () => {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                    <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
                       {story.genre.split(' ')[0]}
                     </span>
                     <h3 className="font-bold text-sm text-slate-900 mt-1.5">

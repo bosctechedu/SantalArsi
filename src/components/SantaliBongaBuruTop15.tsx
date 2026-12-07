@@ -327,7 +327,7 @@ export const SantaliBongaBuruTop15: React.FC = () => {
               <Flame className="w-3.5 h-3.5 text-amber-700" />
               बोंगा-बुरु (Bonga Buru) · पवित्र आध्यात्मिक परंपरा
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-amber-400/30 text-[11px] font-bold text-amber-700">
+            <span className="px-2.5 py-0.5 rounded-full bg-amber-400/30 text-[12px] font-bold text-amber-700">
               Top 15 Sacred Deities &amp; Rituals
             </span>
           </div>
@@ -416,7 +416,7 @@ export const SantaliBongaBuruTop15: React.FC = () => {
                     <p className="text-xs text-amber-800 font-bold">
                       {deity.nameRoman}
                     </p>
-                    <span className="text-[10px] text-slate-500 font-medium line-clamp-1">
+                    <span className="text-[11px] text-slate-500 font-medium line-clamp-1">
                       {deity.titleHindi}
                     </span>
                   </div>
@@ -435,7 +435,7 @@ export const SantaliBongaBuruTop15: React.FC = () => {
         <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-5 flex items-start justify-between gap-4">
             <div>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-black uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[12px] font-black uppercase tracking-wider">
                 {selectedDeity.categoryLabel}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-2">
@@ -458,7 +458,7 @@ export const SantaliBongaBuruTop15: React.FC = () => {
           {/* Shrine & Priest Info Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
                 <Landmark className="w-3.5 h-3.5 text-amber-600" />
                 <span>पवित्र पूजा स्थल (Sacred Shrine):</span>
               </span>
@@ -468,7 +468,7 @@ export const SantaliBongaBuruTop15: React.FC = () => {
             </div>
 
             <div className="p-4 rounded-2xl bg-sky-50/60 border border-sky-100 space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-800 flex items-center gap-1.5">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-sky-800 flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5 text-sky-600" />
                 <span>मुख्य पुजारी / अर्चक (Priest):</span>
               </span>
@@ -481,7 +481,7 @@ export const SantaliBongaBuruTop15: React.FC = () => {
           {/* Offerings & Festivals */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                 <span>पारंपरिक पवित्र भोग व नैवेद्य (Offerings):</span>
               </span>
@@ -489,7 +489,7 @@ export const SantaliBongaBuruTop15: React.FC = () => {
                 {selectedDeity.sacredOfferings.map((off, i) => (
                   <span
                     key={i}
-                    className="px-2.5 py-1 rounded-xl bg-white text-[11px] font-bold text-slate-800 border border-slate-200 shadow-2xs"
+                    className="px-2.5 py-1 rounded-xl bg-white text-[12px] font-bold text-slate-800 border border-slate-200 shadow-2xs"
                   >
                     {off}
                   </span>
@@ -498,7 +498,7 @@ export const SantaliBongaBuruTop15: React.FC = () => {
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
                 <TreePine className="w-3.5 h-3.5 text-emerald-600" />
                 <span>प्रमुख पावन पर्व (Main Festivals):</span>
               </span>
@@ -506,7 +506,7 @@ export const SantaliBongaBuruTop15: React.FC = () => {
                 {selectedDeity.mainFestivals.map((fest, i) => (
                   <span
                     key={i}
-                    className="px-2.5 py-1 rounded-xl bg-emerald-50 text-[11px] font-bold text-emerald-900 border border-emerald-200"
+                    className="px-2.5 py-1 rounded-xl bg-emerald-50 text-[12px] font-bold text-emerald-900 border border-emerald-200"
                   >
                     {fest}
                   </span>
@@ -531,7 +531,7 @@ export const SantaliBongaBuruTop15: React.FC = () => {
 
           {/* Spiritual Significance */}
           <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
               <Info className="w-3.5 h-3.5 text-stone-500" />
               <span>आध्यात्मिक एवं दार्शनिक महत्व:</span>
             </span>

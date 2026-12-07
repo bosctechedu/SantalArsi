@@ -218,11 +218,11 @@ export const SantaliTalaMetronome: React.FC = () => {
                     className={`w-14 h-14 md:w-16 md:h-16 rounded-2xl border-2 flex flex-col items-center justify-center transition-all ${circleClass}`}
                   >
                     <span className="text-lg md:text-xl font-mono font-bold">{beatNumber}</span>
-                    <span className="text-[9px] font-semibold uppercase">
+                    <span className="text-[10.5px] font-semibold uppercase">
                       {isAccent ? 'सम/ताल' : 'ताली'}
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-700 font-mono">
+                  <span className="text-[12px] font-semibold text-slate-700 font-mono">
                     {tala.bolPattern[idx] || '—'}
                   </span>
                 </div>
@@ -263,7 +263,7 @@ export const SantaliTalaMetronome: React.FC = () => {
               </button>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+            <div className="flex items-center justify-between text-[12px] text-slate-500 pt-1">
               <span>धीमी (विलंबित)</span>
               <span>मध्यम लय</span>
               <span>द्रुत (तीव्र)</span>
@@ -308,7 +308,7 @@ export const SantaliTalaMetronome: React.FC = () => {
               <div key={idx} className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-0.5">
                 <div className="text-slate-400 font-mono">मात्रा {idx + 1}</div>
                 <div className="font-bold text-slate-900 text-sm">{bol}</div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[12px] text-slate-500">
                   {tala.accentBeats.includes(idx + 1) ? 'भारी थाप (खुला स्वर)' : 'हल्की थाप (कसा स्वर)'}
                 </div>
               </div>

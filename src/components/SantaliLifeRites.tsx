@@ -156,7 +156,7 @@ export const SantaliLifeRites: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${rite.badgeColor}`}>
+                    <span className={`text-[12px] font-bold px-2 py-0.5 rounded-md border ${rite.badgeColor}`}>
                       {rite.stageLabel}
                     </span>
                     <button
@@ -182,7 +182,7 @@ export const SantaliLifeRites: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[12px]">
                   <span className="text-slate-600 truncate max-w-[150px]">{rite.presidingElders.split(',')[0]}</span>
                   <span className="text-rose-800 font-bold hover:underline">
                     विधान देखें →
@@ -218,7 +218,7 @@ export const SantaliLifeRites: React.FC = () => {
 
           {/* Presiding Elders */}
           <div className="bg-rose-50/50 p-3.5 rounded-2xl border border-rose-100 text-xs space-y-1">
-            <p className="text-[11px] font-bold text-slate-500 uppercase flex items-center gap-1">
+            <p className="text-[12px] font-bold text-slate-500 uppercase flex items-center gap-1">
               <Users className="w-3.5 h-3.5" /> मुख्य संचालक व बुजुर्ग (Presiding Elders)
             </p>
             <p className="font-bold text-slate-800">{selectedRite.presidingElders}</p>
@@ -248,7 +248,7 @@ export const SantaliLifeRites: React.FC = () => {
           {selectedRite.sacredBakherSantali && (
             <div className="bg-gradient-to-r from-rose-50 to-amber-50 p-4 rounded-2xl border border-rose-200 space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-rose-900 uppercase">पवित्र बाखेर (प्रार्थना मंत्र)</span>
+                <span className="text-[12px] font-bold text-rose-900 uppercase">पवित्र बाखेर (प्रार्थना मंत्र)</span>
                 <button
                   onClick={() => speakWithFemaleVoice(selectedRite.sacredBakherSantali || '')}
                   className="p-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 cursor-pointer"
@@ -260,7 +260,7 @@ export const SantaliLifeRites: React.FC = () => {
               <p className="text-xs font-bold text-slate-900 italic">
                 "{selectedRite.sacredBakherSantali}"
               </p>
-              <p className="text-[11px] text-slate-600">
+              <p className="text-[12px] text-slate-600">
                 हिंदी भावार्थ: {selectedRite.sacredBakherHindi}
               </p>
             </div>

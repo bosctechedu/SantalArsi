@@ -105,7 +105,7 @@ export const SantaliFoodPreservationLore: React.FC = () => {
               <span className="text-3xl">{food.icon}</span>
               <div>
                 <h3 className="text-sm font-bold text-amber-950">{food.nameDev}</h3>
-                <p className="text-[11px] font-mono text-amber-700">{food.nameRom}</p>
+                <p className="text-[12px] font-mono text-amber-700">{food.nameRom}</p>
                 <p className="text-xs text-stone-600 mt-1">सुरक्षित अवधि: {food.shelfLife}</p>
               </div>
             </button>

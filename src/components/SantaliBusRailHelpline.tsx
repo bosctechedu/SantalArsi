@@ -245,14 +245,14 @@ export const SantaliBusRailHelpline: React.FC = () => {
             className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col justify-between gap-3"
           >
             <div className="space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-sky-700">
                 {p.category}
               </span>
               <h4 className="text-base font-black text-slate-900 leading-snug">{p.santaliDev}</h4>
               <p className="text-sm font-bold text-amber-800">{toOlChikiAuto(p.santaliDev)}</p>
               <p className="text-xs text-slate-500">Roman: {p.roman}</p>
               <p className="text-xs text-slate-800 font-semibold">हिन्दी: {p.hindi}</p>
-              <p className="text-[11px] text-slate-500">English: {p.english}</p>
+              <p className="text-[12px] text-slate-500">English: {p.english}</p>
             </div>
 
             <div className="flex items-center gap-2 pt-2 border-t border-slate-100">

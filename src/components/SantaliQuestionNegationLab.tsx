@@ -105,7 +105,7 @@ export const SantaliQuestionNegationLab: React.FC = () => {
               }`}
             >
               <div className="text-sm font-black">{w.dev}</div>
-              <div className={`text-[10px] ${activeWh.id === w.id ? 'text-sky-100' : 'text-slate-500'}`}>
+              <div className={`text-[11px] ${activeWh.id === w.id ? 'text-sky-100' : 'text-slate-500'}`}>
                 {w.meaningHi}
               </div>
             </button>

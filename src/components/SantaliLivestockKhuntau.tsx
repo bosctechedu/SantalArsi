@@ -320,7 +320,7 @@ export const SantaliLivestockKhuntau: React.FC = () => {
                   )}
                 </div>
                 <div className="text-xs font-bold text-stone-900">{st.santaliTerm}</div>
-                <div className="text-[11px] text-stone-600 truncate mt-1">{st.desc}</div>
+                <div className="text-[12px] text-stone-600 truncate mt-1">{st.desc}</div>
               </button>
             ))}
           </div>
@@ -400,10 +400,10 @@ export const SantaliLivestockKhuntau: React.FC = () => {
             <div>
               {/* Header Badge & Category */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="px-2.5 py-0.5 rounded-full bg-orange-100 border border-orange-500/30 text-orange-700 text-[11px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-orange-100 border border-orange-500/30 text-orange-700 text-[12px] font-bold">
                   {item.badge}
                 </span>
-                <span className="text-stone-600 text-[11px] font-medium">{item.categoryLabel}</span>
+                <span className="text-stone-600 text-[12px] font-medium">{item.categoryLabel}</span>
               </div>
 
               {/* Title & Phonetic */}

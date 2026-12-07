@@ -261,7 +261,7 @@ export const SantaliAttireOrnaments: React.FC = () => {
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${item.badgeColor}`}>
+                    <span className={`text-[12px] font-bold px-2 py-0.5 rounded-md border ${item.badgeColor}`}>
                       {item.categoryLabel}
                     </span>
                     <button
@@ -290,7 +290,7 @@ export const SantaliAttireOrnaments: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[12px] text-slate-500">
                   <span className="font-semibold text-slate-700 truncate max-w-[140px]">
                     सामग्री: {item.material.split(' ')[0]}
                   </span>
@@ -329,11 +329,11 @@ export const SantaliAttireOrnaments: React.FC = () => {
           {/* Quick Fact Badges */}
           <div className="grid grid-cols-2 gap-3 bg-amber-50/60 p-3.5 rounded-2xl border border-amber-100 text-xs">
             <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase">निर्माण सामग्री (Material)</p>
+              <p className="text-[12px] font-bold text-slate-500 uppercase">निर्माण सामग्री (Material)</p>
               <p className="font-bold text-slate-800 mt-0.5">{selectedItem.material}</p>
             </div>
             <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase">धारक (Worn By)</p>
+              <p className="text-[12px] font-bold text-slate-500 uppercase">धारक (Worn By)</p>
               <p className="font-bold text-slate-800 mt-0.5">{selectedItem.wornBy}</p>
             </div>
           </div>
@@ -371,7 +371,7 @@ export const SantaliAttireOrnaments: React.FC = () => {
           {/* Folklore Quote / Song */}
           {selectedItem.santaliProverbOrSong && (
             <div className="bg-gradient-to-r from-orange-50 to-amber-50 p-3.5 rounded-2xl border border-amber-200 space-y-1">
-              <p className="text-[11px] font-bold text-amber-900 uppercase">पारंपरिक संथाली लोक कहावत / गीत</p>
+              <p className="text-[12px] font-bold text-amber-900 uppercase">पारंपरिक संथाली लोक कहावत / गीत</p>
               <p className="text-xs font-bold text-slate-900 italic">
                 "{selectedItem.santaliProverbOrSong}"
               </p>

@@ -204,7 +204,7 @@ export const SantaliWeeklyBulletinMaker: React.FC = () => {
                 setNoticeTwo((p) => toDevanagariAuto(p));
                 setNoticeThree((p) => toDevanagariAuto(p));
               }}
-              className="text-[11px] font-bold text-sky-800 hover:underline cursor-pointer"
+              className="text-[12px] font-bold text-sky-800 hover:underline cursor-pointer"
             >
               देवनागरी लिपि में बदलें
             </button>
@@ -284,7 +284,7 @@ export const SantaliWeeklyBulletinMaker: React.FC = () => {
 
           <div className="p-6 space-y-5">
             <div className="space-y-2 pb-4 border-b border-slate-200">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800 block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-800 block">
                 संताली (देवनागरी लिपि)
               </span>
               <h3 className="text-2xl font-bold text-slate-900 leading-snug">

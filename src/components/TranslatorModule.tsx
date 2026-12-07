@@ -357,7 +357,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
               : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
           }`}
         >
-          <span className="block text-[10px] text-slate-400 font-normal">
+          <span className="block text-[11px] text-slate-400 font-normal">
             {mode === 'hindi_to_santali_roman' ? 'Reverse Mode' : 'Mode 1'}
           </span>
           {mode === 'hindi_to_santali_roman' ? 'Hindi → Santali (R)' : 'Santali (R) → Hindi'}
@@ -371,7 +371,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
               : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
           }`}
         >
-          <span className="block text-[10px] text-slate-400 font-normal">
+          <span className="block text-[11px] text-slate-400 font-normal">
             {mode === 'hindi_to_santali_dev' ? 'Reverse Mode' : 'Mode 2'}
           </span>
           {mode === 'hindi_to_santali_dev' ? 'Hindi → Santali (Dev)' : 'Santali (Dev) → Hindi'}
@@ -385,7 +385,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
               : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
           }`}
         >
-          <span className="block text-[10px] text-slate-400 font-normal">
+          <span className="block text-[11px] text-slate-400 font-normal">
             {mode === 'english_to_santali' ? 'Reverse Mode' : 'Mode 3'}
           </span>
           {mode === 'english_to_santali' ? 'English → Santali (R)' : 'Santali (R) → English'}
@@ -399,7 +399,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
               : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
           }`}
         >
-          <span className="block text-[10px] text-slate-400 font-normal">
+          <span className="block text-[11px] text-slate-400 font-normal">
             {mode === 'english_to_hindi' ? 'Reverse Mode' : 'Mode 4'}
           </span>
           {mode === 'english_to_hindi' ? 'English → Hindi' : 'Hindi → English'}
@@ -409,7 +409,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
       {/* Quick Preset Words & Image OCR Scanner Button */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          <span className="text-slate-400 font-medium shrink-0 flex items-center gap-1 text-[11px]">
+          <span className="text-slate-400 font-medium shrink-0 flex items-center gap-1 text-[12px]">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" /> Quick Try:
           </span>
           {quickPresets.map((preset) => (
@@ -468,7 +468,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
               <div className="font-bold text-sky-950">
                 {ocrRunning ? `इमेज OCR विश्लेषण जारी... ${ocrProgress}%` : 'फ़ोटो OCR स्कैनर (Hindi + English)'}
               </div>
-              {ocrNotice && <p className="text-[11px] text-sky-800">{ocrNotice}</p>}
+              {ocrNotice && <p className="text-[12px] text-sky-800">{ocrNotice}</p>}
               {ocrRunning && (
                 <div className="w-48 h-1.5 bg-sky-200 rounded-full overflow-hidden mt-1">
                   <div
@@ -500,7 +500,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
         {/* Input Box */}
         <div className="flex flex-col justify-between p-4 bg-slate-50 rounded-2xl border border-slate-200 focus-within:ring-2 focus-within:ring-rose-500/20 focus-within:border-rose-400 transition-all">
           <div>
-            <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+            <div className="flex items-center justify-between text-[12px] font-bold uppercase tracking-wider text-slate-500 mb-2">
               <span>
                 {mode === 'santali_roman_to_hindi' && 'Source: Santali (Roman)'}
                 {mode === 'santali_dev_to_hindi' && 'Source: Santali (Devanagari)'}
@@ -528,7 +528,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
           </div>
 
           <div className="flex items-center justify-between pt-2 border-t border-slate-200/60 mt-2 text-xs">
-            <span className="text-slate-400 text-[11px]">{inputText.length} characters</span>
+            <span className="text-slate-400 text-[12px]">{inputText.length} characters</span>
             <button
               onClick={() => handleTranslate()}
               disabled={!inputText || isTranslating}
@@ -543,7 +543,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
         {/* Output Box */}
         <div className="flex flex-col justify-between p-4 bg-rose-50/50 rounded-2xl border border-rose-200 transition-all">
           <div>
-            <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-rose-800 mb-2">
+            <div className="flex items-center justify-between text-[12px] font-bold uppercase tracking-wider text-rose-800 mb-2">
               <span className="flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5 text-rose-500" />
                 <span>
@@ -559,7 +559,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
               <button
                 onClick={handleReverseTranslation}
                 title="Swap source & target"
-                className="p-1 hover:bg-rose-100 rounded-md text-rose-700 text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                className="p-1 hover:bg-rose-100 rounded-md text-rose-700 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
               >
                 <ArrowRightLeft className="w-3 h-3" />
                 <span>Swap</span>
@@ -572,7 +572,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
 
             {secondaryText && (
               <div className="mt-3 p-2.5 bg-white/90 rounded-xl border border-rose-100 text-xs text-slate-700">
-                <span className="text-[10px] text-slate-400 font-bold uppercase block mb-0.5">
+                <span className="text-[11px] text-slate-400 font-bold uppercase block mb-0.5">
                   Phonetics &amp; Reference
                 </span>
                 <p className="font-semibold text-rose-950">
@@ -584,7 +584,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
             {santaliDevanagariPreview && (
               <div className="mt-2.5 p-2.5 bg-sky-50/90 rounded-xl border border-sky-200 text-xs flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-[10px] text-sky-900 font-bold uppercase block">
+                  <span className="text-[11px] text-sky-900 font-bold uppercase block">
                     संताली देवनागरी लिपि (Santali Devanagari)
                   </span>
                   <p className="font-bold text-slate-900 text-sm truncate">
@@ -598,7 +598,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
                     setCopiedDev(true);
                     setTimeout(() => setCopiedDev(false), 1800);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-300 text-sky-900 font-bold text-[10px] shrink-0 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-300 text-sky-900 font-bold text-[11px] shrink-0 cursor-pointer"
                 >
                   {copiedDev ? '✓ कॉपी हुआ' : 'कॉपी देवनागरी'}
                 </button>
@@ -608,7 +608,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
             {olChikiPreview && (
               <div className="mt-2.5 p-2.5 bg-amber-50/90 rounded-xl border border-amber-200 text-xs flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-[10px] text-amber-800 font-bold uppercase block">
+                  <span className="text-[11px] text-amber-800 font-bold uppercase block">
                     ओल चिकि लिपि (ᱚᱞ ᱪᱤᱠᱤ Preview)
                   </span>
                   <p className="font-bold text-amber-950 text-sm truncate">
@@ -622,7 +622,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
                     setCopiedOlChiki(true);
                     setTimeout(() => setCopiedOlChiki(false), 1800);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-[10px] shrink-0 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-[11px] shrink-0 cursor-pointer"
                 >
                   {copiedOlChiki ? '✓ कॉपी हुआ' : 'कॉपी Ol Chiki'}
                 </button>
@@ -662,7 +662,7 @@ export const TranslatorModule: React.FC<TranslatorModuleProps> = ({
               </button>
             </div>
 
-            <span className="text-[10px] text-rose-700 font-semibold">
+            <span className="text-[11px] text-rose-700 font-semibold">
               BOSC Engine · Bidirectional
             </span>
           </div>

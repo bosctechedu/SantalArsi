@@ -436,7 +436,7 @@ export const AdminCulturalModulesStudio: React.FC<{
       <div className="bg-gradient-to-r from-amber-50 via-white to-stone-50 border border-amber-200 text-slate-900 p-5 rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold">
+            <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[12px] font-bold">
               कंटेंट एडिटर
             </span>
             <span className="text-xs text-slate-600 font-mono">
@@ -523,7 +523,7 @@ export const AdminCulturalModulesStudio: React.FC<{
                         {displayName}
                       </h4>
                       {displayRoman && (
-                        <p className="text-[10px] text-amber-700 font-mono truncate">
+                        <p className="text-[11px] text-amber-700 font-mono truncate">
                           {displayRoman}
                         </p>
                       )}
@@ -548,7 +548,7 @@ export const AdminCulturalModulesStudio: React.FC<{
         <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
                 आइटम #{selectedItemIndex + 1} संपादन
               </span>
               <h3 className="text-base font-black text-slate-900">
@@ -576,7 +576,7 @@ export const AdminCulturalModulesStudio: React.FC<{
               selectedItem.idiomDevanagari !== undefined ||
               selectedItem.santaliDevanagari !== undefined) && (
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   नाम / पद (देवनागरी लिपि) *
                 </label>
                 <input
@@ -603,7 +603,7 @@ export const AdminCulturalModulesStudio: React.FC<{
               selectedItem.idiomRoman !== undefined ||
               selectedItem.santaliRoman !== undefined) && (
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   नाम / पद (Roman Script)
                 </label>
                 <input
@@ -628,7 +628,7 @@ export const AdminCulturalModulesStudio: React.FC<{
             {/* Title Hindi */}
             {selectedItem.titleHindi !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   हिन्दी शीर्षक / भावार्थ (Title Hindi)
                 </label>
                 <input
@@ -643,7 +643,7 @@ export const AdminCulturalModulesStudio: React.FC<{
             {/* Category / Badge */}
             {selectedItem.categoryLabel !== undefined && (
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   श्रेणी लेबल (Category Label)
                 </label>
                 <input
@@ -657,7 +657,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.badge !== undefined && (
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   बैज (Badge)
                 </label>
                 <input
@@ -672,7 +672,7 @@ export const AdminCulturalModulesStudio: React.FC<{
             {/* Figurative meaning or Description */}
             {selectedItem.figurativeMeaningHindi !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   लाक्षणिक भावार्थ (Figurative Meaning in Hindi)
                 </label>
                 <textarea
@@ -686,7 +686,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.deepMeaningHindi !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   गहन सांस्कृतिक भावार्थ (Deep Meaning)
                 </label>
                 <textarea
@@ -700,7 +700,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.description !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   विस्तृत विवरण (Description)
                 </label>
                 <textarea
@@ -714,7 +714,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.significance !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   सांस्कृतिक महत्व (Significance)
                 </label>
                 <textarea
@@ -728,7 +728,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.culturalSignificance !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   सांस्कृतिक महत्व व दर्शन (Cultural Significance)
                 </label>
                 <textarea
@@ -743,7 +743,7 @@ export const AdminCulturalModulesStudio: React.FC<{
             {/* Natural Pigment / Materials */}
             {selectedItem.naturalPigment !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   प्राकृतिक रंग व सामग्री (Natural Pigment)
                 </label>
                 <input
@@ -757,7 +757,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.symbolism !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   प्रतीकात्मक अर्थ (Symbolism)
                 </label>
                 <textarea
@@ -771,7 +771,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.metricEquivalent !== undefined && (
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   मीट्रिक समतुल्य (Metric Equivalent)
                 </label>
                 <input
@@ -785,7 +785,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.culturalUsage !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   पारंपरिक उपयोग (Cultural Usage)
                 </label>
                 <textarea
@@ -799,7 +799,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.healthBenefits !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   स्वास्थ्य लाभ (Health Benefits)
                 </label>
                 <textarea
@@ -813,7 +813,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.preparationMethod !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   तैयारी विधि (Preparation Method)
                 </label>
                 <textarea
@@ -827,7 +827,7 @@ export const AdminCulturalModulesStudio: React.FC<{
 
             {selectedItem.imageUrl !== undefined && (
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   तस्वीर URL (Image URL)
                 </label>
                 <input

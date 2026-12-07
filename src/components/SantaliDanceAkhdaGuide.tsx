@@ -442,12 +442,12 @@ export const SantaliDanceAkhdaGuide: React.FC = () => {
                         <span className="font-mono font-bold text-amber-900">
                           कदम #{step.beat} · {step.santaliCue}
                         </span>
-                        {isActive && <span className="text-[11px] font-bold text-amber-700">सक्रिय</span>}
+                        {isActive && <span className="text-[12px] font-bold text-amber-700">सक्रिय</span>}
                       </div>
                       <div className="text-xs font-semibold text-slate-900 mt-1">
                         पैर: {step.footwork}
                       </div>
-                      <div className="text-[11px] text-slate-600 mt-0.5">
+                      <div className="text-[12px] text-slate-600 mt-0.5">
                         हाथ/मुद्रा: {step.handHold}
                       </div>
                     </button>

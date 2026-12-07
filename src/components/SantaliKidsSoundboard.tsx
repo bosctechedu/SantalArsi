@@ -388,7 +388,7 @@ export const SantaliKidsSoundboard: React.FC = () => {
               🎯
             </div>
             <div>
-              <span className="text-[11px] font-bold text-amber-700 uppercase tracking-wider block">
+              <span className="text-[12px] font-bold text-amber-700 uppercase tracking-wider block">
                 क्विज़ प्रश्न (नीचे सही चित्र पर क्लिक करें):
               </span>
               <div className="text-lg font-black text-slate-900 flex items-center gap-2 mt-0.5">
@@ -419,7 +419,7 @@ export const SantaliKidsSoundboard: React.FC = () => {
               </span>
             )}
             <div className="text-right">
-              <span className="text-[10px] text-slate-600 block">स्कोर</span>
+              <span className="text-[11px] text-slate-600 block">स्कोर</span>
               <span className="text-xl font-black text-amber-700">{quizScore} अंक</span>
             </div>
           </div>
@@ -467,7 +467,7 @@ export const SantaliKidsSoundboard: React.FC = () => {
               }`}
             >
               {/* Category mini tag */}
-              <span className="text-[9px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full mb-1">
+              <span className="text-[10.5px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full mb-1">
                 {card.categoryLabelHindi}
               </span>
 
@@ -481,10 +481,10 @@ export const SantaliKidsSoundboard: React.FC = () => {
                 <div className="font-black text-sm text-slate-900 group-hover:text-rose-700">
                   {card.nameDev}
                 </div>
-                <div className="text-[11px] font-bold text-amber-800 font-mono">
+                <div className="text-[12px] font-bold text-amber-800 font-mono">
                   {card.nameRoman}
                 </div>
-                <div className="text-[10px] text-slate-500 italic mt-0.5">
+                <div className="text-[11px] text-slate-500 italic mt-0.5">
                   {card.hindiMeaning}
                 </div>
               </div>

@@ -225,7 +225,7 @@ export const SantaliVillageLayoutMap: React.FC = () => {
                     {renderIcon(lm.iconKey, 'w-5 h-5')}
                   </div>
                   <span
-                    className={`mt-1 px-2 py-0.5 rounded-lg text-[11px] font-bold shadow-sm border whitespace-nowrap ${
+                    className={`mt-1 px-2 py-0.5 rounded-lg text-[12px] font-bold shadow-sm border whitespace-nowrap ${
                       isActive
                         ? 'bg-slate-900 text-white border-slate-900'
                         : 'bg-white/95 text-slate-900 border-slate-200'
@@ -260,7 +260,7 @@ export const SantaliVillageLayoutMap: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 h-fit shadow-sm">
           <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold mb-1">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[12px] font-bold mb-1">
                 {selected.zone}
               </span>
               <h2 className="text-xl font-extrabold text-slate-900">{selected.santali}</h2>

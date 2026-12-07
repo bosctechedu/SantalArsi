@@ -678,7 +678,7 @@ function AppContent() {
               {globalTickerEnabled && globalTickerText.trim() && (
                 <div className="mb-4 px-4 py-2.5 bg-amber-50 border border-amber-300 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs text-amber-950 shadow-2xs">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="px-2 py-0.5 rounded-md bg-amber-700 text-white font-black text-[10px] uppercase tracking-wider shrink-0 inline-flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-md bg-amber-700 text-white font-black text-[11px] uppercase tracking-wider shrink-0 inline-flex items-center gap-1">
                       <Megaphone className="w-3 h-3" />
                       ताज़ा सूचना
                     </span>
@@ -692,7 +692,7 @@ function AppContent() {
                         setAdminInitialTab('users_approvals');
                         setActiveTab('admin_cms');
                       }}
-                      className="text-[11px] font-bold text-amber-800 hover:underline shrink-0 cursor-pointer"
+                      className="text-[12px] font-bold text-amber-800 hover:underline shrink-0 cursor-pointer"
                     >
                       टिकर बदलें →
                     </button>
@@ -719,7 +719,7 @@ function AppContent() {
                           setAdminInitialTab('find_replace');
                           setActiveTab('admin_cms');
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all"
+                        className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[12px] flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all"
                       >
                         <Replace className="w-3.5 h-3.5 text-amber-400" />
                         <span>खोजें व बदलें (Find & Replace All)</span>
@@ -732,7 +732,7 @@ function AppContent() {
                           if (mapped) setAdminInitialTab(mapped);
                           setActiveTab('admin_cms');
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all hover:scale-105"
+                        className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-[12px] flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all hover:scale-105"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                         <span>इस सेक्शन को CMS में संपादित / नया जोड़ें →</span>
@@ -743,7 +743,7 @@ function AppContent() {
                         setAdminInitialTab('live_overrides');
                         setActiveTab('admin_cms');
                       }}
-                      className="font-bold underline text-amber-800 hover:text-amber-950 text-[11px] cursor-pointer"
+                      className="font-bold underline text-amber-800 hover:text-amber-950 text-[12px] cursor-pointer"
                     >
                       मास्टर एडमिन स्टूडियो →
                     </button>
@@ -762,7 +762,7 @@ function AppContent() {
                   </div>
                   <button
                     onClick={() => setUserAuthModalOpen(true)}
-                    className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-[11px] cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-[12px] cursor-pointer shrink-0"
                   >
                     मेरी सेटिंग्स / नोट्स खोलें →
                   </button>
@@ -808,7 +808,7 @@ function AppContent() {
                       <QrCode className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-sky-700">
+                      <div className="text-[12px] font-bold uppercase tracking-wider text-sky-700">
                         QR फ़्लैशकार्ड शब्द परिणाम
                       </div>
                       {qrMatchedWord ? (
@@ -1800,7 +1800,7 @@ function AppContent() {
                             <Volume2 className="w-4 h-4 text-sky-600" />
                             <span>शीर्ष १० आवाज़ मॉडल (Top 10 Voice Models — 5 Female + 5 Male)</span>
                           </span>
-                          <span className="text-slate-500 text-[11px]">
+                          <span className="text-slate-500 text-[12px]">
                             पूरे ऐप के स्पीकर, सेक्शन रीडर और परीक्षा उच्चारण के लिए पसंदीदा आवाज़ चुनें
                           </span>
                         </div>
@@ -1811,7 +1811,7 @@ function AppContent() {
                               { autoDetectLanguage: true }
                             )
                           }
-                          className="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-[11px] font-bold shrink-0 cursor-pointer"
+                          className="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-[12px] font-bold shrink-0 cursor-pointer"
                         >
                           3-भाषा आवाज़ जांचें
                         </button>
@@ -1836,7 +1836,7 @@ function AppContent() {
                               <div className="flex items-center justify-between gap-1">
                                 <span className="font-bold text-slate-900 text-xs">{model.labelHi}</span>
                                 <span
-                                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                                  className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
                                     model.gender === 'female'
                                       ? 'bg-pink-100 text-pink-800'
                                       : 'bg-indigo-100 text-indigo-800'
@@ -1845,7 +1845,7 @@ function AppContent() {
                                   {model.gender === 'female' ? 'Female' : 'Male'}
                                 </span>
                               </div>
-                              <div className="text-[11px] text-slate-500 mt-0.5">{model.role}</div>
+                              <div className="text-[12px] text-slate-500 mt-0.5">{model.role}</div>
                             </button>
                           );
                         })}
@@ -1855,7 +1855,7 @@ function AppContent() {
                     <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
                       <div>
                         <span className="font-bold text-slate-800 block">Admin Control Panel</span>
-                        <span className="text-slate-500 text-[11px]">
+                        <span className="text-slate-500 text-[12px]">
                           {isAdmin ? 'Currently authenticated as Administrator' : 'Access Add/Edit/Delete permissions'}
                         </span>
                       </div>

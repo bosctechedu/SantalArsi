@@ -701,10 +701,10 @@ export const KudumProverbs: React.FC = () => {
       <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-sky-800 text-white p-6 rounded-3xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md bg-white/20 text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-md bg-white/20 text-[12px] font-bold uppercase tracking-wider">
               Oral Folklore &amp; Wisdom
             </span>
-            <span className="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-black uppercase">
+            <span className="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[11px] font-black uppercase">
               Kudum &amp; Bhent-Katha
             </span>
           </div>
@@ -829,7 +829,7 @@ export const KudumProverbs: React.FC = () => {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
                       Category: {kudum.category}
                     </span>
 
@@ -879,12 +879,12 @@ export const KudumProverbs: React.FC = () => {
                   {isRevealed ? (
                     <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-3.5 space-y-1.5 animate-fadeIn">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-black uppercase text-amber-800 tracking-wider">
+                        <span className="text-[11px] font-black uppercase text-amber-800 tracking-wider">
                           Answer / उत्तर:
                         </span>
                         <button
                           onClick={() => toggleReveal(kudum.id)}
-                          className="text-[11px] font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1 cursor-pointer"
+                          className="text-[12px] font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1 cursor-pointer"
                         >
                           <EyeOff className="w-3 h-3" />
                           <span>Hide</span>
@@ -924,7 +924,7 @@ export const KudumProverbs: React.FC = () => {
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
                     Theme: {item.category}
                   </span>
                   <h3 className="text-base sm:text-lg font-black font-serif text-slate-900 pt-1">
@@ -974,7 +974,7 @@ export const KudumProverbs: React.FC = () => {
 
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs space-y-1">
                 <p className="font-bold text-slate-800">"{item.hindi}"</p>
-                <p className="text-slate-600 text-[11px] leading-relaxed">
+                <p className="text-slate-600 text-[12px] leading-relaxed">
                   <strong>भावार्थ:</strong> {item.meaning}
                 </p>
               </div>

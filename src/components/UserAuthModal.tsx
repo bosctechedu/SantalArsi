@@ -194,11 +194,11 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                   ? 'मेरा स्व-कस्टमाइज़ेशन (Self-Customize)'
                   : 'यूज़र ईमेल लॉगिन (User Email Login)'}
               </h3>
-              <span className="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-bold uppercase tracking-wider">
+              <span className="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold uppercase tracking-wider">
                 Self-Customize Only
               </span>
               {isLoggedIn && currentUser?.emailVerified && (
-                <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold inline-flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold inline-flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
                   Google Verified
                 </span>
@@ -221,7 +221,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
               <p className="font-bold text-sky-900">
                 निजी स्व-कस्टमाइज़ेशन सुरक्षा नियम (User Scope Only)
               </p>
-              <p className="text-[11px] text-sky-800 leading-relaxed">
+              <p className="text-[12px] text-sky-800 leading-relaxed">
                 यह लॉगिन केवल <strong>आपके अपने अनुभव</strong> (पसंदीदा लिपि, आवाज़, फ़ॉन्ट साइज, निजी पंचांग तिथियाँ, और अध्ययन नोट्स) को आपके ईमेल पर सहेजता है। मुख्य वेबसाइट के लेख, शब्दकोश या स्लाइड्स में कोई बदलाव नहीं होगा — वैश्विक नियंत्रण केवल <strong>Admin</strong> के पास रहता है।
               </p>
             </div>
@@ -265,14 +265,14 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                   </svg>
                   <span>{isSyncing ? 'Google से जुड़ रहा है...' : 'Sign in with Google'}</span>
                 </button>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[12px] text-slate-500">
                   आपकी अनुमति से केवल आपका असली नाम व ईमेल पता निजी सेटिंग्स सेव करने हेतु उपयोग होगा।
                 </p>
               </div>
 
               <div className="relative flex items-center py-1">
                 <div className="flex-grow border-t border-slate-200" />
-                <span className="shrink mx-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="shrink mx-3 text-[12px] font-bold text-slate-400 uppercase tracking-wider">
                   अथवा ऑफ़लाइन ईमेल + PIN से प्रवेश करें
                 </span>
                 <div className="flex-grow border-t border-slate-200" />
@@ -362,12 +362,12 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                     setDisplayName('परिश्रम सोरेन');
                     setPasscode('1234');
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[12px] flex items-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-sky-600" />
                   <span>डेमो ईमेल भरें</span>
                 </button>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[12px] text-slate-500">
                   पहली बार लॉगिन करने पर आपका निजी प्रोफ़ाइल स्वतः बन जाएगा।
                 </span>
               </div>
@@ -451,25 +451,25 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                         <div className="text-base font-black text-amber-800 font-mono tabular-nums">
                           {currentUser.preferences.bookmarkedTabs.length}
                         </div>
-                        <div className="text-[10px] font-bold text-amber-900">पसंदीदा मॉड्यूल</div>
+                        <div className="text-[11px] font-bold text-amber-900">पसंदीदा मॉड्यूल</div>
                       </div>
                       <div className="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-center">
                         <div className="text-base font-black text-sky-800 font-mono tabular-nums">
                           {(currentUser.preferences.personalCustomEvents || []).length}
                         </div>
-                        <div className="text-[10px] font-bold text-sky-900">निजी पंचांग पर्व</div>
+                        <div className="text-[11px] font-bold text-sky-900">निजी पंचांग पर्व</div>
                       </div>
                       <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
                         <div className="text-base font-black text-emerald-800 font-mono tabular-nums">
                           {currentUser.preferences.dailyStudyGoalWords} शब्द
                         </div>
-                        <div className="text-[10px] font-bold text-emerald-900">दैनिक अध्ययन लक्ष्य</div>
+                        <div className="text-[11px] font-bold text-emerald-900">दैनिक अध्ययन लक्ष्य</div>
                       </div>
                       <div className="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-center">
                         <div className="text-base font-black text-indigo-800 font-mono tabular-nums">
                           {mySubmissions.filter((s) => s.status === 'approved').length}/{mySubmissions.length}
                         </div>
-                        <div className="text-[10px] font-bold text-indigo-900">स्वीकृत शब्द योगदान</div>
+                        <div className="text-[11px] font-bold text-indigo-900">स्वीकृत शब्द योगदान</div>
                       </div>
                     </div>
 
@@ -480,7 +480,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                           <User className="w-4 h-4 text-sky-600" />
                           <span>मेरी पहचान व क्षेत्रीय बोली</span>
                         </h4>
-                        <span className="font-mono text-[11px] bg-white px-2 py-0.5 rounded-md border border-slate-200 text-slate-600">
+                        <span className="font-mono text-[12px] bg-white px-2 py-0.5 rounded-md border border-slate-200 text-slate-600">
                           {currentUser.email}
                         </span>
                       </div>
@@ -627,7 +627,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                           <FileText className="w-4 h-4 text-emerald-700" />
                           <span>मेरे निजी अध्ययन नोट्स व लक्ष्य</span>
                         </h4>
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-800">
+                        <div className="flex items-center gap-1.5 text-[12px] font-bold text-emerald-800">
                           <Target className="w-3.5 h-3.5" />
                           <span>दैनिक लक्ष्य:</span>
                           <select
@@ -678,7 +678,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                               onClose();
                               onNavigateTab('lunar_calendar');
                             }}
-                            className="text-[11px] font-bold text-amber-800 hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-[12px] font-bold text-amber-800 hover:underline flex items-center gap-1 cursor-pointer"
                           >
                             <Calendar className="w-3.5 h-3.5" />
                             <span>मेरा निजी चंद्र पंचांग खोलें</span>
@@ -695,7 +695,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                               key={tabId}
                               type="button"
                               onClick={() => toggleBookmarkTab(tabId)}
-                              className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold cursor-pointer transition-colors ${
+                              className={`px-2.5 py-1.5 rounded-lg border text-[12px] font-semibold cursor-pointer transition-colors ${
                                 active
                                   ? 'bg-amber-50 border-amber-400 text-amber-900'
                                   : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
@@ -747,7 +747,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                           <BookPlus className="w-4 h-4 text-emerald-700" />
                           <span>अपने क्षेत्र का संताली शब्द / कहावत सुझाव भेजें</span>
                         </h4>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
                           Admin समीक्षा के बाद शब्दकोश में जुड़ेगा
                         </span>
                       </div>
@@ -854,7 +854,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                       )}
 
                       <div className="flex items-center justify-between gap-2 pt-1">
-                        <span className="text-[11px] text-slate-600">
+                        <span className="text-[12px] text-slate-600">
                           क्षेत्र: <strong>{currentUser.villageRegion}</strong>
                         </span>
                         <button
@@ -876,7 +876,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                       </h4>
 
                       {mySubmissions.length === 0 ? (
-                        <p className="text-[11px] text-slate-500 py-2">
+                        <p className="text-[12px] text-slate-500 py-2">
                           अभी तक आपने कोई नया शब्द नहीं भेजा है। ऊपर दिए फ़ॉर्म से अपने क्षेत्र का पहला संताली शब्द जोड़ने हेतु भेजें!
                         </p>
                       ) : (
@@ -894,12 +894,12 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                                     <span className="ml-1.5 text-amber-800">{item.olChiki}</span>
                                   )}
                                 </div>
-                                <div className="text-[11px] text-slate-600 truncate">
+                                <div className="text-[12px] text-slate-600 truncate">
                                   {item.meaningHindi} · {item.meaningEnglish}
                                 </div>
                               </div>
                               <span
-                                className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${
+                                className={`px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ${
                                   item.status === 'approved'
                                     ? 'bg-emerald-100 text-emerald-800'
                                     : item.status === 'rejected'

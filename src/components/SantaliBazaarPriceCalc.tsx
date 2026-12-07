@@ -279,7 +279,7 @@ export const SantaliBazaarPriceCalc: React.FC = () => {
               className="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-left transition-colors cursor-pointer"
             >
               <div className="text-xs font-black text-slate-900">{p.dev}</div>
-              <div className="text-[10px] text-slate-500">
+              <div className="text-[11px] text-slate-500">
                 {p.hindi} · <span className="tabular-nums font-bold text-emerald-700">₹{p.defaultRate}/{p.unit}</span>
               </div>
             </button>
@@ -381,7 +381,7 @@ export const SantaliBazaarPriceCalc: React.FC = () => {
                 <tr key={l.id}>
                   <td className="py-2 px-2">
                     <div className="font-black text-slate-900">{l.nameDev}</div>
-                    <div className="text-[11px] text-amber-800 font-semibold">
+                    <div className="text-[12px] text-amber-800 font-semibold">
                       {toOlChikiAuto(l.nameDev)} · {l.nameHi}
                     </div>
                   </td>
@@ -427,12 +427,12 @@ export const SantaliBazaarPriceCalc: React.FC = () => {
         {/* Summary Card */}
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 block">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-amber-900 block">
               संताली कुल दाम (इसी व शब्दों में)
             </span>
             <p className="text-base font-black text-slate-900">{kodiBreakdown.santaliWords} टाका</p>
             <p className="text-sm font-bold text-amber-800">{toOlChikiAuto(`${kodiBreakdown.santaliWords} टाका`)}</p>
-            <p className="text-[11px] text-slate-600 tabular-nums">
+            <p className="text-[12px] text-slate-600 tabular-nums">
               {kodiBreakdown.kodi} इसी (×20) + {kodiBreakdown.rem} खुले रुपये
             </p>
           </div>
@@ -484,7 +484,7 @@ export const SantaliBazaarPriceCalc: React.FC = () => {
               <div key={r.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between">
                 <div>
                   <div className="font-bold text-slate-900">{r.customerName}</div>
-                  <div className="text-[10px] text-slate-500">{r.dateStr} · {r.itemsCount} वस्तु</div>
+                  <div className="text-[11px] text-slate-500">{r.dateStr} · {r.itemsCount} वस्तु</div>
                 </div>
                 <span className="font-black text-emerald-800 tabular-nums">₹{r.total}</span>
               </div>

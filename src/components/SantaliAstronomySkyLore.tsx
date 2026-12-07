@@ -275,7 +275,7 @@ export const SantaliAstronomySkyLore: React.FC = () => {
       {/* Simulated Night Sky Viewer Bar */}
       <div className="bg-gradient-to-r from-indigo-50 via-white to-sky-50 border border-indigo-200 p-5 rounded-3xl text-slate-900 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="space-y-1 text-center sm:text-left">
-          <span className="text-[10px] font-black uppercase tracking-wider text-amber-800 flex items-center gap-1 justify-center sm:justify-start">
+          <span className="text-[11px] font-black uppercase tracking-wider text-amber-800 flex items-center gap-1 justify-center sm:justify-start">
             <Moon className="w-3.5 h-3.5 text-amber-700" /> संताली रात्रि आकाश दर्शन (Night Sky Observation)
           </span>
           <h4 className="text-sm font-black text-slate-900">
@@ -317,7 +317,7 @@ export const SantaliAstronomySkyLore: React.FC = () => {
         </div>
 
         {isAdmin && (
-          <span className="text-[10px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-300">
+          <span className="text-[11px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-300">
             एडमिन संपादन सक्रिय
           </span>
         )}
@@ -339,7 +339,7 @@ export const SantaliAstronomySkyLore: React.FC = () => {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900 border border-indigo-200">
+                  <span className="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900 border border-indigo-200">
                     {item.badge}
                   </span>
 
@@ -380,11 +380,11 @@ export const SantaliAstronomySkyLore: React.FC = () => {
                     {item.nameDevanagari}
                   </h4>
                   <p className="text-xs font-bold text-indigo-800">{item.nameRoman}</p>
-                  <p className="text-[11px] text-slate-500 font-semibold">{item.titleHindi}</p>
+                  <p className="text-[12px] text-slate-500 font-semibold">{item.titleHindi}</p>
                 </div>
 
                 <div className="bg-indigo-50/60 p-2.5 rounded-xl border border-indigo-100 text-xs space-y-0.5">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase block">आधुनिक खगोलीय नाम:</span>
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block">आधुनिक खगोलीय नाम:</span>
                   <p className="font-bold text-indigo-950">{item.modernEquivalent}</p>
                 </div>
 
@@ -393,7 +393,7 @@ export const SantaliAstronomySkyLore: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+              <div className="pt-2 border-t border-slate-100 text-[12px] text-slate-500">
                 <p className="text-slate-600 italic">"{item.ancestralMythology}"</p>
               </div>
             </div>

@@ -267,7 +267,7 @@ export const SantaliVerbConjugator: React.FC = () => {
                   }`}
                 >
                   <div className="text-sm font-bold">{p.labelDevanagari} ({p.labelRoman})</div>
-                  <div className={`text-[10px] mt-0.5 ${selectedPronoun.id === p.id ? 'text-stone-900' : 'text-stone-600'}`}>
+                  <div className={`text-[11px] mt-0.5 ${selectedPronoun.id === p.id ? 'text-stone-900' : 'text-stone-600'}`}>
                     {p.hindiLabel}
                   </div>
                 </button>
@@ -292,7 +292,7 @@ export const SantaliVerbConjugator: React.FC = () => {
                   }`}
                 >
                   <div className="text-sm font-bold">{v.rootDevanagari} ({v.rootRoman})</div>
-                  <div className={`text-[10px] mt-0.5 ${selectedVerb.id === v.id ? 'text-sky-950' : 'text-stone-600'}`}>
+                  <div className={`text-[11px] mt-0.5 ${selectedVerb.id === v.id ? 'text-sky-950' : 'text-stone-600'}`}>
                     {v.hindiMeaning}
                   </div>
                 </button>
@@ -317,7 +317,7 @@ export const SantaliVerbConjugator: React.FC = () => {
                   }`}
                 >
                   <div className="text-xs font-bold">{t.nameDevanagari}</div>
-                  <div className={`text-[10px] mt-1 ${selectedTense.id === t.id ? 'text-emerald-950' : 'text-stone-600'}`}>
+                  <div className={`text-[11px] mt-1 ${selectedTense.id === t.id ? 'text-emerald-950' : 'text-stone-600'}`}>
                     {t.nameHindi}
                   </div>
                 </button>
@@ -334,29 +334,29 @@ export const SantaliVerbConjugator: React.FC = () => {
                 <Sparkles className="w-4 h-4" />
                 <span>निर्मित संताली वाक्य (Live Result)</span>
               </span>
-              <span className="text-[11px] bg-stone-50 px-2 py-0.5 border border-stone-200 text-sky-700">
+              <span className="text-[12px] bg-stone-50 px-2 py-0.5 border border-stone-200 text-sky-700">
                 {selectedVerb.transitivity === 'transitive' ? 'सकर्मक (Transitive)' : 'अकर्मक (Intransitive)'}
               </span>
             </div>
 
             <div className="space-y-4">
               <div className="bg-stone-50 border border-amber-200 p-4">
-                <span className="text-[10px] uppercase text-stone-600 block mb-1">संताली देवनागरी:</span>
+                <span className="text-[11px] uppercase text-stone-600 block mb-1">संताली देवनागरी:</span>
                 <p className="text-2xl font-bold text-amber-800 tracking-wide">{result.dev}</p>
               </div>
 
               <div className="bg-stone-50 border border-stone-200 p-3">
-                <span className="text-[10px] uppercase text-stone-600 block mb-1">रोमन लिप्यंतरण (Roman Phonetics):</span>
+                <span className="text-[11px] uppercase text-stone-600 block mb-1">रोमन लिप्यंतरण (Roman Phonetics):</span>
                 <p className="text-sm font-mono text-sky-700">{result.rom}</p>
               </div>
 
               <div className="bg-stone-50 border border-stone-200 p-3">
-                <span className="text-[10px] uppercase text-stone-600 block mb-1">हिन्दी अर्थ:</span>
+                <span className="text-[11px] uppercase text-stone-600 block mb-1">हिन्दी अर्थ:</span>
                 <p className="text-sm font-semibold text-emerald-700">{result.hi}</p>
               </div>
 
               <div className="bg-indigo-50 border border-indigo-200 p-3">
-                <span className="text-[10px] uppercase text-indigo-700 font-bold block mb-1 flex items-center gap-1">
+                <span className="text-[11px] uppercase text-indigo-700 font-bold block mb-1 flex items-center gap-1">
                   <Info className="w-3.5 h-3.5" /> व्याकरणिक विश्लेषण (Morphology Breakdown):
                 </span>
                 <p className="text-xs text-stone-900 leading-relaxed">{result.verbDecomp}</p>

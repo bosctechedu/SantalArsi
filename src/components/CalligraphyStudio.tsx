@@ -234,10 +234,10 @@ export const CalligraphyStudio: React.FC = () => {
       <div className="bg-gradient-to-r from-amber-700 via-orange-700 to-rose-700 text-white p-6 rounded-3xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[12px] font-bold uppercase tracking-wider">
               Cultural Art &amp; Typography
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">
+            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black uppercase">
               HD Festival Poster Studio
             </span>
           </div>
@@ -311,7 +311,7 @@ export const CalligraphyStudio: React.FC = () => {
               {isAdmin && (
                 <button
                   onClick={handleOpenAdd}
-                  className="text-[11px] text-amber-800 font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-[12px] text-amber-800 font-bold hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3 h-3" />
                   <span>नया जोड़ें</span>
@@ -331,7 +331,7 @@ export const CalligraphyStudio: React.FC = () => {
                       {quote.santaliDevanagari}
                     </span>
                     <div className="flex items-center gap-1">
-                      <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-medium">
+                      <span className="text-[11px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-medium">
                         {quote.occasion}
                       </span>
                       {isAdmin && (
@@ -354,7 +354,7 @@ export const CalligraphyStudio: React.FC = () => {
                       )}
                     </div>
                   </div>
-                  <p className="text-[11px] text-slate-500 truncate mt-0.5">{quote.roman} · {quote.hindi}</p>
+                  <p className="text-[12px] text-slate-500 truncate mt-0.5">{quote.roman} · {quote.hindi}</p>
                 </div>
               ))}
             </div>
@@ -365,7 +365,7 @@ export const CalligraphyStudio: React.FC = () => {
             <div>
               <label className="text-xs font-bold text-slate-700 flex items-center justify-between mb-1">
                 <span>Santali Devanagari Headline (मुख्य शीर्षक)</span>
-                <span className="text-[10px] text-amber-700 font-bold">संताली देवनागरी</span>
+                <span className="text-[11px] text-amber-700 font-bold">संताली देवनागरी</span>
               </label>
               <input
                 type="text"
@@ -447,7 +447,7 @@ export const CalligraphyStudio: React.FC = () => {
                   }`}
                 >
                   <span className="text-sm">{sym.char}</span>
-                  <span className="text-[11px]">{sym.label.split(' ')[1]}</span>
+                  <span className="text-[12px]">{sym.label.split(' ')[1]}</span>
                 </button>
               ))}
             </div>
@@ -501,7 +501,7 @@ export const CalligraphyStudio: React.FC = () => {
 
             {/* Top Ornamental Header */}
             <div className="text-center pt-2 relative z-10">
-              <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-bold tracking-widest uppercase" style={{ color: selectedTheme.textColor }}>
+              <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[12px] font-bold tracking-widest uppercase" style={{ color: selectedTheme.textColor }}>
                 <span>{selectedSymbol}</span>
                 <span>Santal आ़रसी · SANTALI HERITAGE</span>
                 <span>{selectedSymbol}</span>
@@ -541,10 +541,10 @@ export const CalligraphyStudio: React.FC = () => {
 
             {/* Bottom Credit Footer */}
             <div className="text-center pb-2 pt-4 border-t border-white/15 relative z-10 space-y-1">
-              <p className="text-[11px] font-semibold tracking-wider uppercase opacity-85" style={{ color: selectedTheme.textColor }}>
+              <p className="text-[12px] font-semibold tracking-wider uppercase opacity-85" style={{ color: selectedTheme.textColor }}>
                 {authorText}
               </p>
-              <p className="text-[10px] font-mono opacity-50" style={{ color: selectedTheme.textColor }}>
+              <p className="text-[11px] font-mono opacity-50" style={{ color: selectedTheme.textColor }}>
                 Digitally Authored with Santali Devanagari · Free &amp; Open Indigenous Heritage
               </p>
             </div>

@@ -176,7 +176,7 @@ export const SantaliJoraKathaLab: React.FC = () => {
         {visiblePairs.map((item) => (
           <div key={item.id} className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-amber-800">{item.type}</span>
+              <span className="text-[12px] font-bold text-amber-800">{item.type}</span>
               <button
                 type="button"
                 onClick={() =>

@@ -411,7 +411,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
 
         {/* Category Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-          <span className="text-slate-400 font-semibold text-[11px] shrink-0 mr-1 flex items-center gap-1">
+          <span className="text-slate-400 font-semibold text-[12px] shrink-0 mr-1 flex items-center gap-1">
             <Filter className="w-3 h-3" />
             <span>विषय:</span>
           </span>
@@ -450,7 +450,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
               {/* Header: Idiom & Actions */}
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
                     {item.categoryHindi}
                   </span>
                   <h3 className="text-lg font-black text-slate-900 mt-1.5 flex items-center gap-2">
@@ -505,13 +505,13 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
 
               {/* Figurative Meaning (भावार्थ) */}
               <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">
                   लाक्षणिक भावार्थ (Idiomatic Meaning):
                 </span>
                 <p className="text-xs font-black text-amber-950">
                   {item.figurativeMeaningHindi}
                 </p>
-                <p className="text-[11px] text-slate-600 italic">
+                <p className="text-[12px] text-slate-600 italic">
                   {item.meaningEnglish}
                 </p>
               </div>
@@ -524,14 +524,14 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
 
               {/* Example Sentence */}
               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
-                <div className="flex items-center gap-1 text-[11px] font-bold text-slate-700">
+                <div className="flex items-center gap-1 text-[12px] font-bold text-slate-700">
                   <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
                   <span>दैनिक बोलचाल में प्रयोग:</span>
                 </div>
                 <p className="font-serif text-slate-900 font-medium">
                   "{item.exampleSentenceDev}"
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[12px] text-slate-500">
                   ({item.exampleSentenceHindi})
                 </p>
               </div>
@@ -561,7 +561,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
             <form onSubmit={handleSaveForm} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     मुहावरा (देवनागरी) *
                   </label>
                   <input
@@ -574,7 +574,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     मुहावरा (Roman Script)
                   </label>
                   <input
@@ -589,7 +589,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     श्रेणी (Category)
                   </label>
                   <select
@@ -605,7 +605,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     श्रेणी लेबल (हिन्दी)
                   </label>
                   <input
@@ -619,7 +619,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   लाक्षणिक भावार्थ (Figurative Meaning in Hindi) *
                 </label>
                 <textarea
@@ -633,7 +633,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   शाब्दिक अर्थ (Literal Meaning)
                 </label>
                 <input
@@ -646,7 +646,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[12px] font-bold text-slate-700 mb-1">
                   अंग्रेजी अर्थ (English Meaning)
                 </label>
                 <input
@@ -660,7 +660,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     उदाहरण वाक्य (संताली देवनागरी)
                   </label>
                   <input
@@ -672,7 +672,7 @@ export const SantaliIdiomsMenkatha: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[12px] font-bold text-slate-700 mb-1">
                     उदाहरण वाक्य का हिन्दी अनुवाद
                   </label>
                   <input

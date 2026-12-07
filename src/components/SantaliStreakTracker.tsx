@@ -177,7 +177,7 @@ export const SantaliStreakTracker: React.FC = () => {
           <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center gap-3.5">
             <Flame className="w-9 h-9 text-orange-600 shrink-0" />
             <div>
-              <span className="text-[11px] text-slate-500 font-semibold block">निरंतर दिन (Streak)</span>
+              <span className="text-[12px] text-slate-500 font-semibold block">निरंतर दिन (Streak)</span>
               <span className="text-xl font-black font-mono tabular-nums text-slate-900">{streakDays} दिन</span>
             </div>
           </div>
@@ -185,7 +185,7 @@ export const SantaliStreakTracker: React.FC = () => {
           <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center gap-3.5">
             <Trophy className="w-9 h-9 text-emerald-600 shrink-0" />
             <div>
-              <span className="text-[11px] text-slate-500 font-semibold block">आज की पूर्णता</span>
+              <span className="text-[12px] text-slate-500 font-semibold block">आज की पूर्णता</span>
               <span className="text-xl font-black font-mono tabular-nums text-emerald-700">{totalScore}%</span>
             </div>
           </div>
@@ -193,14 +193,14 @@ export const SantaliStreakTracker: React.FC = () => {
           <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center gap-3.5">
             <Timer className="w-9 h-9 text-sky-600 shrink-0" />
             <div>
-              <span className="text-[11px] text-slate-500 font-semibold block">आज का फोकस समय</span>
+              <span className="text-[12px] text-slate-500 font-semibold block">आज का फोकस समय</span>
               <span className="text-xl font-black font-mono tabular-nums text-sky-800">{focusMinutesToday} मिनट</span>
             </div>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-2">
             <div>
-              <span className="text-[11px] text-slate-500 font-semibold block">उपस्थिति दर्ज</span>
+              <span className="text-[12px] text-slate-500 font-semibold block">उपस्थिति दर्ज</span>
               <span className="text-xs font-bold text-slate-900">दैनिक चेक-इन</span>
             </div>
             <button
@@ -313,7 +313,7 @@ export const SantaliStreakTracker: React.FC = () => {
                 <div>
                   <div className="text-sm font-bold text-slate-900 flex flex-wrap items-center gap-2">
                     <span>{goal.labelDev}</span>
-                    <span className="text-[11px] font-mono text-amber-800">+{goal.points} अंक</span>
+                    <span className="text-[12px] font-mono text-amber-800">+{goal.points} अंक</span>
                   </div>
                   <p className="text-xs text-slate-600 mt-1">{goal.hindiDesc}</p>
                 </div>

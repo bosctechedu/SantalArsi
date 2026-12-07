@@ -242,10 +242,10 @@ export const SantaliWordleGame: React.FC = () => {
       <div className="bg-gradient-to-r from-purple-700 via-indigo-700 to-sky-700 text-white p-5 rounded-3xl shadow-sm flex items-center justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">
               Daily Vocabulary Game
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">
+            <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black uppercase">
               5 Letters
             </span>
           </div>
@@ -256,7 +256,7 @@ export const SantaliWordleGame: React.FC = () => {
         </div>
 
         <div className="bg-white/15 px-3 py-1.5 rounded-xl border border-white/20 text-center shrink-0">
-          <span className="text-[10px] uppercase font-bold text-purple-200 block">Streak</span>
+          <span className="text-[11px] uppercase font-bold text-purple-200 block">Streak</span>
           <span className="text-base font-black text-amber-300">🔥 {streak}</span>
         </div>
       </div>
@@ -367,7 +367,7 @@ export const SantaliWordleGame: React.FC = () => {
                   onClick={() => handleKeyPress(key)}
                   className={`h-10 rounded-lg font-bold text-xs flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95 ${
                     isAction
-                      ? 'px-3 bg-purple-600 text-white hover:bg-purple-700 text-[11px]'
+                      ? 'px-3 bg-purple-600 text-white hover:bg-purple-700 text-[12px]'
                       : 'w-8 sm:w-9 bg-white text-slate-800 hover:bg-slate-200 border border-slate-300'
                   }`}
                 >
@@ -461,7 +461,7 @@ export const SantaliWordleGame: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, word: e.target.value.toUpperCase() })}
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 font-black tracking-widest text-purple-900 uppercase focus:outline-purple-500"
                   />
-                  <p className="text-[10px] text-slate-400 mt-0.5">ठीक ५ अंग्रेजी अक्षर (A-Z)</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">ठीक ५ अंग्रेजी अक्षर (A-Z)</p>
                 </div>
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">संताली देवनागरी *</label>

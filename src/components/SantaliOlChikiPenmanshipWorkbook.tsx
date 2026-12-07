@@ -265,7 +265,7 @@ export const SantaliOlChikiPenmanshipWorkbook: React.FC = () => {
                       }`}
                     >
                       <span className="text-xl font-bold leading-none">{item.char}</span>
-                      <span className="text-[10px] opacity-80 mt-1 font-mono truncate max-w-full px-1">
+                      <span className="text-[11px] opacity-80 mt-1 font-mono truncate max-w-full px-1">
                         {item.devanagariEquiv.split(' ')[0]}
                       </span>
                     </button>

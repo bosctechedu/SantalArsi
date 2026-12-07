@@ -364,7 +364,7 @@ export const SantaliPhoneticsLab: React.FC = () => {
             <div>
               {/* Header Badge & Ol Chiki representation */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="px-2.5 py-0.5 rounded-full bg-violet-100 border border-violet-500/30 text-violet-700 text-[11px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-violet-100 border border-violet-500/30 text-violet-700 text-[12px] font-bold">
                   {item.badge}
                 </span>
                 <span className="text-amber-700 text-xs font-mono font-bold bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
@@ -403,7 +403,7 @@ export const SantaliPhoneticsLab: React.FC = () => {
               <div className="mb-3 p-3 rounded-xl bg-violet-50 border border-violet-200 text-xs">
                 <div className="text-amber-700 font-bold mb-1">न्यूनतम युग्म तुलना (Minimal Pair Contrast):</div>
                 <div className="text-stone-900 font-semibold mb-1">{item.santaliWordPair}</div>
-                <div className="text-stone-700 text-[11px] leading-relaxed">{item.meaningContrast}</div>
+                <div className="text-stone-700 text-[12px] leading-relaxed">{item.meaningContrast}</div>
               </div>
 
               {/* Phonetic Rules & Tips */}

@@ -386,11 +386,11 @@ export const SantaliKrishiCropLedger: React.FC = () => {
                     <td className="py-2.5 pr-2 text-slate-600 tabular-nums whitespace-nowrap">{item.date}</td>
                     <td className="py-2.5 px-2">
                       <p className="font-bold text-slate-900">{item.cropSantali}</p>
-                      <p className="text-[11px] text-amber-800">{toOlChikiAuto(item.cropSantali.split('(')[0])}</p>
+                      <p className="text-[12px] text-amber-800">{toOlChikiAuto(item.cropSantali.split('(')[0])}</p>
                     </td>
                     <td className="py-2.5 px-2 text-slate-700">
                       <p className="font-semibold">{item.quantityLabel}</p>
-                      {item.note && <p className="text-[11px] text-slate-500">{item.note}</p>}
+                      {item.note && <p className="text-[12px] text-slate-500">{item.note}</p>}
                     </td>
                     <td
                       className={`py-2.5 px-2 text-right font-bold tabular-nums whitespace-nowrap ${

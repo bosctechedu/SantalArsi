@@ -289,7 +289,7 @@ export const SantaliPanchayatSchemeGuide: React.FC = () => {
                     : 'bg-white border-slate-200 hover:border-indigo-300'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                <div className="flex items-center justify-between gap-2 text-[12px] font-bold">
                   <span className="text-indigo-700">{s.category}</span>
                   <span className="text-emerald-700 tabular-nums">
                     कागज़ात तैयार: {done}/{s.docsChecklist.length}
@@ -305,7 +305,7 @@ export const SantaliPanchayatSchemeGuide: React.FC = () => {
         {/* Selected Scheme Detail */}
         <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
           <div className="border-b border-slate-100 pb-3 space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-indigo-700">
               {activeScheme.category} · {activeScheme.officeWhere}
             </span>
             <h3 className="text-lg font-black text-slate-900">{activeScheme.titleDev}</h3>
@@ -359,7 +359,7 @@ export const SantaliPanchayatSchemeGuide: React.FC = () => {
           {/* Office Dialogue in Santali Devanagari + Ol Chiki */}
           <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-amber-900">
                 कार्यालय / प्रज्ञा केंद्र में बोलने का संताली वाक्य
               </span>
               <button
@@ -369,7 +369,7 @@ export const SantaliPanchayatSchemeGuide: React.FC = () => {
                     autoDetectLanguage: true
                   })
                 }
-                className="px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-[12px] font-bold flex items-center gap-1 cursor-pointer"
               >
                 <Volume2 className="w-3.5 h-3.5" />
                 <span>संवाद सुनें</span>

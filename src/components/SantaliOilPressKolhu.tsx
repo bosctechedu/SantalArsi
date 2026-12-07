@@ -104,7 +104,7 @@ export const SantaliOilPressKolhu: React.FC = () => {
               <span className="text-3xl">{seed.icon}</span>
               <div>
                 <h3 className="text-sm font-bold text-amber-950">{seed.nameDev}</h3>
-                <p className="text-[11px] font-mono text-yellow-700">{seed.nameRom}</p>
+                <p className="text-[12px] font-mono text-yellow-700">{seed.nameRom}</p>
                 <p className="text-xs text-stone-600 mt-1">औसत तेल मात्रा: {seed.oilYieldPercent}%</p>
               </div>
             </button>

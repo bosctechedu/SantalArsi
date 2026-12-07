@@ -371,7 +371,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
                   key={grp.id}
                   type="button"
                   onClick={() => setActiveGroup(grp.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border ${
+                  className={`px-2.5 py-1 rounded-lg text-[12px] font-bold transition-colors cursor-pointer border ${
                     activeGroup === grp.id
                       ? 'bg-sky-600 text-white border-sky-600 shadow-2xs'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50 hover:border-sky-300'
@@ -407,11 +407,11 @@ export const SantaliUniversalTextReader: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold text-sky-700 uppercase tracking-wider truncate">
+                      <span className="text-[11px] font-bold text-sky-700 uppercase tracking-wider truncate">
                         {doc.category}
                       </span>
                       <span
-                        className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md shrink-0 ${
+                        className={`text-[11px] font-mono font-bold px-1.5 py-0.5 rounded-md shrink-0 ${
                           isSelected
                             ? 'bg-sky-600 text-white'
                             : 'bg-slate-100 text-slate-600 border border-slate-200'
@@ -423,10 +423,10 @@ export const SantaliUniversalTextReader: React.FC = () => {
                     <span className="font-bold text-slate-900 text-xs block mt-1 leading-snug">
                       {doc.title}
                     </span>
-                    <span className="text-[11px] text-amber-800 font-semibold block mt-0.5 truncate">
+                    <span className="text-[12px] text-amber-800 font-semibold block mt-0.5 truncate">
                       {doc.santaliDevanagariTitle}
                     </span>
-                    <span className="text-[10px] text-slate-500 font-mono italic block mt-0.5 truncate">
+                    <span className="text-[11px] text-slate-500 font-mono italic block mt-0.5 truncate">
                       {doc.santaliTitle}
                     </span>
                   </button>
@@ -452,7 +452,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
                     handleStop();
                     setCustomText((prev) => toDevanagariAuto(prev));
                   }}
-                  className="text-[11px] font-bold text-sky-700 hover:underline cursor-pointer shrink-0"
+                  className="text-[12px] font-bold text-sky-700 hover:underline cursor-pointer shrink-0"
                 >
                   देवनागरी में बदलें
                 </button>
@@ -483,7 +483,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
                 <p className="text-xs text-amber-800 font-bold mt-0.5">
                   {selectedDoc.santaliDevanagariTitle}
                 </p>
-                <span className="text-[11px] text-sky-700 font-medium">
+                <span className="text-[12px] text-sky-700 font-medium">
                   {selectedDoc.santaliTitle}
                 </span>
               </div>
@@ -587,7 +587,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <label className="space-y-1 block">
-                  <span className="text-[11px] font-bold text-slate-700 block">
+                  <span className="text-[12px] font-bold text-slate-700 block">
                     हिन्दी + संताली महिला आवाज़:
                   </span>
                   <select
@@ -611,7 +611,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
                 </label>
 
                 <label className="space-y-1 block">
-                  <span className="text-[11px] font-bold text-slate-700 block">
+                  <span className="text-[12px] font-bold text-slate-700 block">
                     English महिला आवाज़:
                   </span>
                   <select
@@ -635,7 +635,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
                 </label>
               </div>
 
-              <p className="text-[11px] text-emerald-900 leading-snug">
+              <p className="text-[12px] text-emerald-900 leading-snug">
                 सर्वश्रेष्ठ प्राकृतिक महिला आवाज़ के लिए Microsoft Edge (Swara + Neerja Natural) या Chrome (Google हिन्दी) में यह ऑटोमैटिक चलता है।
               </p>
             </div>
@@ -643,7 +643,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
             {/* Live Active Spoken Words Display Banner */}
             {(isPlaying || isPaused) && activeSpokenLine && (
               <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 shadow-2xs space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-bold text-amber-900 uppercase tracking-wider">
+                <div className="flex items-center justify-between text-[12px] font-bold text-amber-900 uppercase tracking-wider">
                   <span className="flex items-center gap-1.5">
                     <Volume2 className="w-4 h-4 text-amber-600" />
                     <span>अभी पढ़ा जा रहा पाठ (Live Spoken Words):</span>
@@ -660,7 +660,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
 
             {/* Reading Viewport with Clickable Line-by-Line Karaoke Highlight — Pure Light Theme */}
             <div className="p-5 sm:p-6 rounded-2xl bg-amber-50/40 border border-amber-200/80 max-h-96 overflow-y-auto leading-relaxed space-y-2 font-serif">
-              <div className="text-[11px] font-sans font-bold text-slate-500 mb-2">
+              <div className="text-[12px] font-sans font-bold text-slate-500 mb-2">
                 किसी भी वाक्य पर क्लिक करके वहीं से पूरा वाचन सुनें (Click any line to start reading):
               </div>
               <div className="leading-loose">
@@ -688,7 +688,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
             {/* Dual Script Preview or English Mode Status */}
             {customText.trim() && readingLangMode === 'english' ? (
               <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1 text-xs">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-900 block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-900 block">
                   English Reading Mode Active (en-IN / en-US Natural Voice)
                 </span>
                 <p className="text-slate-800 font-medium leading-relaxed line-clamp-3">
@@ -698,7 +698,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
             ) : customText.trim() ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 <div className="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-sky-900 block">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-sky-900 block">
                     संताली देवनागरी लिपि (Santali Devanagari)
                   </span>
                   <p className="text-slate-900 font-medium leading-relaxed line-clamp-4">
@@ -706,7 +706,7 @@ export const SantaliUniversalTextReader: React.FC = () => {
                   </p>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900 block">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 block">
                     ओल चिकी लिपि (ᱚᱞ ᱪᱤᱠᱤ)
                   </span>
                   <p className="text-amber-950 font-semibold leading-relaxed line-clamp-4">

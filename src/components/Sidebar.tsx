@@ -395,7 +395,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
             </div>
             <div>
               <h2 className="text-xs font-black text-slate-900 leading-tight">Santal आ़रसी</h2>
-              <p className="text-[10px] text-amber-800 font-bold">संताली देवनागरी मंच</p>
+              <p className="text-[11px] text-amber-800 font-bold">संताली देवनागरी मंच</p>
             </div>
           </div>
 
@@ -418,7 +418,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
             value={sidebarQuery}
             onChange={(e) => setSidebarQuery(e.target.value)}
             placeholder="मेनू में तुरंत खोजें (Filter 169)..."
-            className="w-full pl-8 pr-7 py-1.5 text-[11px] bg-white border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/60 focus:border-amber-400"
+            className="w-full pl-8 pr-7 py-1.5 text-[12px] bg-white border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/60 focus:border-amber-400"
           />
           {sidebarQuery && (
             <button
@@ -435,13 +435,13 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
         {isAdmin && (
           <button
             onClick={() => onTabChange('admin_cms')}
-            className="w-full px-2.5 py-1.5 bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/10 hover:from-amber-500/25 rounded-xl border border-amber-300 text-[11px] font-bold text-amber-950 flex items-center justify-between shadow-2xs transition-all cursor-pointer"
+            className="w-full px-2.5 py-1.5 bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/10 hover:from-amber-500/25 rounded-xl border border-amber-300 text-[12px] font-bold text-amber-950 flex items-center justify-between shadow-2xs transition-all cursor-pointer"
           >
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
               <span>Admin Master CMS</span>
             </span>
-            <span className="text-[10px] font-bold text-emerald-700">सक्रिय</span>
+            <span className="text-[11px] font-bold text-emerald-700">सक्रिय</span>
           </button>
         )}
       </div>
@@ -452,7 +452,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
         {/* Pinned Favorites Quick-Access Dock */}
         {!normalizedQuery && pinnedItems.length > 0 && (
           <div className="space-y-1 pb-2 border-b border-slate-100">
-            <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-amber-800 flex items-center justify-between">
+            <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-amber-800 flex items-center justify-between">
               <span className="flex items-center gap-1">
                 <Star className="w-3 h-3 fill-amber-500 text-amber-600" />
                 पिन किए गए (Pinned)
@@ -470,18 +470,18 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
                         href={SANTALI_KEYBOARD_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 min-w-0 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer text-slate-700 hover:bg-amber-50/80 hover:text-amber-950"
+                        className="flex-1 min-w-0 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-semibold transition-all cursor-pointer text-slate-700 hover:bg-amber-50/80 hover:text-amber-950"
                       >
                         <span className="flex items-center gap-2 min-w-0">
                           <Icon className="w-3.5 h-3.5 shrink-0 text-amber-600" />
                           <span className="truncate">{item.label}</span>
                         </span>
-                        <span className="text-[10px] font-bold text-sky-600 shrink-0">↗</span>
+                        <span className="text-[11px] font-bold text-sky-600 shrink-0">↗</span>
                       </a>
                     ) : (
                       <button
                         onClick={() => onTabChange(item.id)}
-                        className={`flex-1 min-w-0 flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                        className={`flex-1 min-w-0 flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
                           isActive
                             ? 'bg-amber-100/80 text-amber-950 border border-amber-300 font-bold'
                             : 'text-slate-700 hover:bg-amber-50/80 hover:text-amber-950'
@@ -509,7 +509,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
         {/* Recent Tabs Quick-Launch Dock */}
         {!normalizedQuery && recentItems.length > 0 && (
           <div className="space-y-1 pb-2 border-b border-slate-100">
-            <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1">
+            <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1">
               <Clock className="w-3 h-3" />
               हाल के मॉड्यूल (Recent)
             </span>
@@ -521,7 +521,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
                   <button
                     key={`recent_${item.id}`}
                     onClick={() => onTabChange(item.id)}
-                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-emerald-50 text-emerald-900 border border-emerald-300 font-bold'
                         : 'text-slate-700 hover:bg-emerald-50/60 hover:text-emerald-900'
@@ -541,7 +541,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
         {/* Section 1: मुख्य साधन (Core Tools) */}
         {filteredMainNav.length > 0 && (
           <div className="space-y-1">
-            <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
               मुख्य साधन
             </span>
             <nav className="space-y-0.5">
@@ -562,7 +562,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
                         <Icon className="w-4 h-4 shrink-0 text-sky-600" />
                         <span className="truncate">{item.label}</span>
                       </div>
-                      <span className="text-[10px] font-bold text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded shrink-0">
+                      <span className="text-[11px] font-bold text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded shrink-0">
                         ↗
                       </span>
                     </a>
@@ -580,7 +580,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
                         <span className="truncate">{item.label}</span>
                       </div>
                       {isAdmin && (
-                        <span title="एडमिन संपादन अधिकार सक्रिय" className="text-[9px] px-1 py-0.2 rounded bg-amber-100 text-amber-900 font-bold shrink-0">
+                        <span title="एडमिन संपादन अधिकार सक्रिय" className="text-[10.5px] px-1 py-0.2 rounded bg-amber-100 text-amber-900 font-bold shrink-0">
                           ✏️
                         </span>
                       )}
@@ -608,7 +608,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
         {/* Section 2: संस्कृति, पर्व व समाज (Culture & Festivals) */}
         {filteredCulturalNav.length > 0 && (
           <div className="space-y-1 pt-1 border-t border-slate-100">
-            <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-amber-800 block">
+            <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-amber-800 block">
               संस्कृति, पर्व व समाज
             </span>
             <nav className="space-y-0.5">
@@ -632,12 +632,12 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       {item.badge && (
-                        <span className="text-[9px] px-1.5 py-0.2 rounded-md bg-amber-200 text-amber-900 font-bold">
+                        <span className="text-[10.5px] px-1.5 py-0.2 rounded-md bg-amber-200 text-amber-900 font-bold">
                           {item.badge}
                         </span>
                       )}
                       {isAdmin && (
-                        <span title="एडमिन संपादन अधिकार सक्रिय" className="text-[9px] px-1 py-0.2 rounded bg-amber-100 text-amber-900 font-bold">
+                        <span title="एडमिन संपादन अधिकार सक्रिय" className="text-[10.5px] px-1 py-0.2 rounded bg-amber-100 text-amber-900 font-bold">
                           ✏️
                         </span>
                       )}
@@ -665,7 +665,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
         {/* Section 3: भाषा, ऑडियो व बालगीत (Language & Media) */}
         {filteredLearningNav.length > 0 && (
           <div className="space-y-1 pt-1 border-t border-slate-100">
-            <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
               भाषा, संगीत व बालगीत
             </span>
             <nav className="space-y-0.5">
@@ -689,12 +689,12 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       {item.badge && (
-                        <span className="text-[9px] px-1.5 py-0.2 rounded-md bg-sky-100 text-sky-800 font-bold">
+                        <span className="text-[10.5px] px-1.5 py-0.2 rounded-md bg-sky-100 text-sky-800 font-bold">
                           {item.badge}
                         </span>
                       )}
                       {isAdmin && (
-                        <span title="एडमिन संपादन अधिकार सक्रिय" className="text-[9px] px-1 py-0.2 rounded bg-amber-100 text-amber-900 font-bold">
+                        <span title="एडमिन संपादन अधिकार सक्रिय" className="text-[10.5px] px-1 py-0.2 rounded bg-amber-100 text-amber-900 font-bold">
                           ✏️
                         </span>
                       )}
@@ -777,8 +777,8 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
       <div className="p-2.5 border-t border-slate-100 bg-slate-50/90 shrink-0">
         <CulturalTree variant="silhouette" className="w-full h-7 mb-1 opacity-70" />
         <div className="text-center">
-          <p className="text-[10px] font-black text-slate-800">BOSC Tech &amp; Education</p>
-          <p className="text-[9px] text-amber-800 font-bold">संताली देवनागरी डिजिटल प्रतिष्ठान</p>
+          <p className="text-[11px] font-black text-slate-800">BOSC Tech &amp; Education</p>
+          <p className="text-[10.5px] text-amber-800 font-bold">संताली देवनागरी डिजिटल प्रतिष्ठान</p>
         </div>
       </div>
     </aside>

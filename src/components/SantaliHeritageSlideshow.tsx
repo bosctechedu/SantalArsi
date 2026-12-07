@@ -484,7 +484,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
             </div>
 
             <div>
-              <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 mb-2">
+              <span className="inline-block text-[12px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 mb-2">
                 {isAdmin ? 'स्लाइडर रिक्त है · एडमिन नियंत्रण' : 'केवल एडमिन अपलोड · Admin Curated'}
               </span>
               <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
@@ -568,15 +568,15 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
           <div className="absolute top-3 left-3 right-3 z-20 flex items-center justify-between gap-2">
             {/* Badges */}
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-sans shadow-md flex items-center gap-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-sans shadow-md flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-slate-950" />
                 <span>{currentSlide.badge}</span>
               </span>
-              <span className="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-black/60 text-amber-200 backdrop-blur-xs border border-white/10">
+              <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-black/60 text-amber-200 backdrop-blur-xs border border-white/10">
                 {currentIndex + 1} / {slides.length}
               </span>
               {currentSlide.locationOrDate && (
-                <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-black/50 text-slate-200 border border-white/10">
+                <span className="hidden md:inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-black/50 text-slate-200 border border-white/10">
                   <MapPin className="w-2.5 h-2.5 text-amber-400" />
                   <span>{currentSlide.locationOrDate}</span>
                 </span>
@@ -591,7 +591,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                   <button
                     onClick={openAddModal}
                     title="एक और तस्वीर व विवरण जोड़ें (Admin Only)"
-                    className="px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-black text-[11px] shadow-md border border-amber-200 flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
+                    className="px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-black text-[12px] shadow-md border border-amber-200 flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5 stroke-[3]" />
                     <span className="hidden sm:inline">तस्वीर जोड़ें</span>
@@ -601,7 +601,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                   <button
                     onClick={() => openEditModal(currentSlide)}
                     title="इस तस्वीर का शीर्षक, उप-शीर्षक या विवरण बदलें"
-                    className="p-1.5 sm:px-2 sm:py-1 rounded-xl bg-black/60 hover:bg-black/90 text-amber-200 border border-white/15 text-[11px] font-bold flex items-center gap-1 backdrop-blur-xs transition-all cursor-pointer"
+                    className="p-1.5 sm:px-2 sm:py-1 rounded-xl bg-black/60 hover:bg-black/90 text-amber-200 border border-white/15 text-[12px] font-bold flex items-center gap-1 backdrop-blur-xs transition-all cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5 text-amber-300" />
                     <span className="hidden sm:inline">संपादित करें</span>
@@ -611,7 +611,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                   <button
                     onClick={() => handleDeleteSlide(currentSlide.id)}
                     title="इस स्लाइड को हटाएं"
-                    className="p-1.5 rounded-xl bg-black/60 hover:bg-red-950/80 text-rose-300 border border-white/15 hover:border-rose-400 text-[11px] transition-all cursor-pointer"
+                    className="p-1.5 rounded-xl bg-black/60 hover:bg-red-950/80 text-rose-300 border border-white/15 hover:border-rose-400 text-[12px] transition-all cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -623,7 +623,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                 <button
                   onClick={() => setIsPaused(!isPaused)}
                   title={isPaused ? 'स्लाइड शो पुनः चालू करें' : 'रोकें'}
-                  className="p-1.5 rounded-xl bg-black/60 hover:bg-black/90 text-white border border-white/15 text-[11px] backdrop-blur-xs transition-colors cursor-pointer"
+                  className="p-1.5 rounded-xl bg-black/60 hover:bg-black/90 text-white border border-white/15 text-[12px] backdrop-blur-xs transition-colors cursor-pointer"
                 >
                   {isPaused ? <Play className="w-3.5 h-3.5 text-amber-300" /> : <Pause className="w-3.5 h-3.5" />}
                 </button>
@@ -633,7 +633,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
               <button
                 onClick={() => setFullscreenSlide(currentSlide)}
                 title="पूरा विवरण व बड़ी तस्वीर देखें (Full Page Theater)"
-                className="p-1.5 sm:px-2.5 sm:py-1 rounded-xl bg-black/60 hover:bg-black/90 text-white font-bold text-[11px] backdrop-blur-xs border border-white/20 hover:border-white/50 flex items-center gap-1 cursor-pointer transition-all active:scale-95"
+                className="p-1.5 sm:px-2.5 sm:py-1 rounded-xl bg-black/60 hover:bg-black/90 text-white font-bold text-[12px] backdrop-blur-xs border border-white/20 hover:border-white/50 flex items-center gap-1 cursor-pointer transition-all active:scale-95"
               >
                 <Maximize2 className="w-3.5 h-3.5 text-amber-300" />
                 <span className="hidden sm:inline">फुल पेज</span>
@@ -645,7 +645,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
           <div className="absolute bottom-3 left-3 right-3 z-20 space-y-1">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 flex-wrap min-w-0">
-                <span className="text-[10px] font-bold text-amber-400 tracking-wide uppercase px-2 py-0.5 rounded-md bg-amber-950/70 border border-amber-600/30">
+                <span className="text-[11px] font-bold text-amber-400 tracking-wide uppercase px-2 py-0.5 rounded-md bg-amber-950/70 border border-amber-600/30">
                   {currentSlide.category}
                 </span>
                 <h3 className="text-white text-base sm:text-lg md:text-xl font-black tracking-tight drop-shadow-md truncate">
@@ -657,7 +657,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
               <button
                 onClick={() => handleSpeak(`${currentSlide.heading}. ${currentSlide.subheading}. ${currentSlide.description}`)}
                 title="महिला स्वर में सुनें (Pronounce with Female Voice)"
-                className="p-1.5 text-amber-200 hover:text-white rounded-lg shrink-0 bg-black/60 hover:bg-amber-950/80 border border-white/10 flex items-center gap-1 text-[11px] font-semibold cursor-pointer transition-colors"
+                className="p-1.5 text-amber-200 hover:text-white rounded-lg shrink-0 bg-black/60 hover:bg-amber-950/80 border border-white/10 flex items-center gap-1 text-[12px] font-semibold cursor-pointer transition-colors"
               >
                 <Volume2 className="w-3.5 h-3.5 text-amber-300" />
                 <span className="hidden sm:inline">सुनें</span>
@@ -675,7 +675,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
               className="group/desc cursor-pointer pt-0.5"
               title="पूरा अनूठा विवरण पढ़ने के लिए क्लिक करें"
             >
-              <p className="text-[11px] text-slate-200/95 line-clamp-2 leading-relaxed bg-black/40 hover:bg-black/60 p-2 rounded-lg border border-white/10 transition-colors">
+              <p className="text-[12px] text-slate-200/95 line-clamp-2 leading-relaxed bg-black/40 hover:bg-black/60 p-2 rounded-lg border border-white/10 transition-colors">
                 {currentSlide.description}
               </p>
             </div>
@@ -708,7 +708,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
       )}
 
       {/* Slide Status Strip Under Box */}
-      <div className="px-3.5 py-1.5 bg-amber-50 border-t border-amber-200 flex items-center justify-between text-[11px]">
+      <div className="px-3.5 py-1.5 bg-amber-50 border-t border-amber-200 flex items-center justify-between text-[12px]">
         <div className="flex items-center gap-2">
           <span className="text-amber-900 font-semibold">
             {slides.length === 0
@@ -718,7 +718,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
           {isAdmin && slides.length > 0 && (
             <button
               onClick={handleClearAll}
-              className="text-[10px] text-rose-700 hover:text-rose-800 underline font-medium cursor-pointer ml-1"
+              className="text-[11px] text-rose-700 hover:text-rose-800 underline font-medium cursor-pointer ml-1"
             >
               सभी खाली करें (Clear)
             </button>
@@ -729,13 +729,13 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
           {isAdmin ? (
             <button
               onClick={openAddModal}
-              className="text-[11px] font-bold text-amber-800 hover:text-amber-950 flex items-center gap-1 cursor-pointer"
+              className="text-[12px] font-bold text-amber-800 hover:text-amber-950 flex items-center gap-1 cursor-pointer"
             >
               <Plus className="w-3 h-3" />
               <span>अपलोड करें</span>
             </button>
           ) : (
-            <span className="text-[10.5px] font-medium text-slate-700 flex items-center gap-1">
+            <span className="text-[11.5px] font-medium text-slate-700 flex items-center gap-1">
               <Lock className="w-3 h-3 text-amber-600" />
               <span>सिर्फ़ एडमिन अपलोड कर सकते हैं</span>
             </span>
@@ -759,7 +759,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                   <h3 className="text-base font-black text-slate-900">
                     {editingSlideId ? 'स्लाइड संपादित करें (Edit Slide)' : 'स्लाइडर में तस्वीर व अनूठी जानकारी अपलोड करें'}
                   </h3>
-                  <p className="text-[11px] text-slate-600">
+                  <p className="text-[12px] text-slate-600">
                     तस्वीर, मुख्य शीर्षक, उप-शीर्षक व अनूठा प्रारूप दर्ज करें
                   </p>
                 </div>
@@ -795,7 +795,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                     <button
                       type="button"
                       onClick={() => setImageInputMode('upload')}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors ${
+                      className={`px-2.5 py-1 rounded-md text-[12px] font-bold transition-colors ${
                         imageInputMode === 'upload'
                           ? 'bg-amber-600 text-white shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
@@ -806,7 +806,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                     <button
                       type="button"
                       onClick={() => setImageInputMode('url')}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors ${
+                      className={`px-2.5 py-1 rounded-md text-[12px] font-bold transition-colors ${
                         imageInputMode === 'url'
                           ? 'bg-amber-600 text-white shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
@@ -827,7 +827,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                       <p className="font-bold text-slate-800">
                         {isProcessingImage ? 'तस्वीर प्रोसेस हो रही है...' : 'डिवाइस से तस्वीर चुनें या यहाँ ड्रैग करें'}
                       </p>
-                      <p className="text-[10px] text-slate-500">
+                      <p className="text-[11px] text-slate-500">
                         JPG, PNG, WebP (ऑटो-कंप्रेस कर हाई-क्वालिटी में सहेजा जाएगा)
                       </p>
                     </div>
@@ -839,7 +839,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                           alt="Preview"
                           className="max-h-48 w-full object-cover"
                         />
-                        <div className="absolute top-2 right-2 bg-white/95 px-2 py-0.5 rounded text-[10px] text-emerald-800 font-bold border border-emerald-300 flex items-center gap-1">
+                        <div className="absolute top-2 right-2 bg-white/95 px-2 py-0.5 rounded text-[11px] text-emerald-800 font-bold border border-emerald-300 flex items-center gap-1">
                           <Check className="w-3 h-3" />
                           <span>तस्वीर लोड हो गई</span>
                         </div>
@@ -883,7 +883,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                     placeholder="उदा: सोहराय महापर्व · Sohrai Festival"
                     className="w-full p-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 text-xs font-semibold"
                   />
-                  <span className="text-[10px] text-slate-500">
+                  <span className="text-[11px] text-slate-500">
                     बैनर पर बड़े अक्षरों में दिखेगा
                   </span>
                 </div>
@@ -900,7 +900,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                     placeholder="उदा: प्रकृति, गौ-वंदना व पूर्वजों के प्रति आभार"
                     className="w-full p-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 text-xs font-medium"
                   />
-                  <span className="text-[10px] text-slate-500">
+                  <span className="text-[11px] text-slate-500">
                     मुख्य विषय का संक्षिप्त सार
                   </span>
                 </div>
@@ -951,13 +951,13 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
 
                   {/* Format template buttons */}
                   <div className="flex items-center gap-1 flex-wrap">
-                    <span className="text-[10px] text-slate-500 font-medium">प्रारूप:</span>
+                    <span className="text-[11px] text-slate-500 font-medium">प्रारूप:</span>
                     {TEMPLATE_DESCRIPTIONS.map((tpl, idx) => (
                       <button
                         key={idx}
                         type="button"
                         onClick={() => setFormDescription(tpl.text)}
-                        className="px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-semibold transition-colors cursor-pointer"
+                        className="px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-semibold transition-colors cursor-pointer"
                         title="यह फॉर्मेट टेक्स्टबॉक्स में डालें"
                       >
                         {tpl.name.split(' ')[0]} {tpl.name.split(' ')[1]}
@@ -974,7 +974,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                   placeholder="इस तस्वीर और संताली संस्कृति से जुड़ी अनोखी बातें यहाँ लिखें..."
                   className="w-full p-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 text-xs font-sans leading-relaxed resize-y"
                 />
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[11px] text-slate-500">
                   💡 टिप: आप बुलेट पॉइंट्स (•), संताली लोक पंक्ति, हिंदी अर्थ या विशिष्ट परंपराओं का अनूठा प्रारूप लिख सकते हैं।
                 </span>
               </div>
@@ -1149,7 +1149,7 @@ export const SantaliHeritageSlideshow: React.FC<SlideshowProps> = ({
                   <span>संपादित करें</span>
                 </button>
               )}
-              <span className="text-[10px] text-amber-400 font-mono">
+              <span className="text-[11px] text-amber-400 font-mono">
                 {currentIndex + 1} / {slides.length}
               </span>
             </div>

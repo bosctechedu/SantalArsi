@@ -166,7 +166,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <Bookmark className="w-4 h-4 text-amber-700 shrink-0" />
                   <span>Santali Cultural Heritage &amp; Language Mission</span>
                 </div>
-                <p className="text-[11px] text-amber-900/80 leading-normal pl-6">
+                <p className="text-[12px] text-amber-900/80 leading-normal pl-6">
                   Empowering the Santali language with modern digital accessibility, keyboards, and lexicon tools.
                 </p>
               </div>
@@ -279,7 +279,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                   POLICIES &amp; COMPLIANCE
                 </h4>
-                <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
                   100% Compliant
                 </span>
               </div>
@@ -291,7 +291,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-800 text-left transition-colors cursor-pointer"
                 >
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  <span className="font-semibold text-[11px]">Disclaimer</span>
+                  <span className="font-semibold text-[12px]">Disclaimer</span>
                 </button>
 
                 <button
@@ -299,7 +299,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 text-left transition-colors cursor-pointer"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span className="font-semibold text-[11px]">Privacy Policy</span>
+                  <span className="font-semibold text-[12px]">Privacy Policy</span>
                 </button>
 
                 <button
@@ -307,7 +307,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 text-slate-800 text-left transition-colors cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5 text-sky-600 shrink-0" />
-                  <span className="font-semibold text-[11px]">Terms of Service</span>
+                  <span className="font-semibold text-[12px]">Terms of Service</span>
                 </button>
 
                 <button
@@ -315,7 +315,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-800 text-left transition-colors cursor-pointer"
                 >
                   <Cookie className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  <span className="font-semibold text-[11px]">Cookie Policy</span>
+                  <span className="font-semibold text-[12px]">Cookie Policy</span>
                 </button>
 
                 <button
@@ -323,7 +323,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-800 text-left transition-colors cursor-pointer"
                 >
                   <Bookmark className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  <span className="font-semibold text-[11px]">Cultural Heritage IP</span>
+                  <span className="font-semibold text-[12px]">Cultural Heritage IP</span>
                 </button>
 
                 <button
@@ -331,7 +331,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 text-slate-800 text-left transition-colors cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5 text-sky-600 shrink-0" />
-                  <span className="font-semibold text-[11px]">Accessibility</span>
+                  <span className="font-semibold text-[12px]">Accessibility</span>
                 </button>
               </div>
 
@@ -342,20 +342,20 @@ export const Footer: React.FC<FooterProps> = ({
                   className="flex items-center gap-1.5 hover:text-emerald-700 transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-emerald-600" />
-                  <span className="text-[11px]">bosctechedu@gmail.com</span>
+                  <span className="text-[12px]">bosctechedu@gmail.com</span>
                 </a>
 
                 {onOpenFeedback && (
                   <button
                     onClick={onOpenFeedback}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-semibold text-emerald-800 transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[12px] font-semibold text-emerald-800 transition-colors cursor-pointer"
                   >
                     <MessageSquareHeart className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Feedback &amp; Suggestions</span>
                   </button>
                 )}
 
-                <span className="text-[11px] font-semibold text-emerald-700">
+                <span className="text-[12px] font-semibold text-emerald-700">
                   BOSC Tech &amp; Edu
                 </span>
               </div>
@@ -377,7 +377,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
             <button
               onClick={() => setActivePolicyModal('disclaimer')}
-              className="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-[11px] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-[12px] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               पूर्ण अस्वीकरण →
             </button>
@@ -387,11 +387,11 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Bottom Copyright & Link Strip */}
         <div className="border-t border-slate-200 bg-slate-50 px-4 lg:px-8 pt-3.5 pb-20 text-xs text-slate-600">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="text-[11px] text-slate-600">
+            <div className="text-[12px] text-slate-600">
               © 2026 <strong className="text-amber-800 font-semibold">Santal आ़रसी</strong>. All rights reserved. | <strong className="text-emerald-700 font-semibold">BOSC Tech &amp; Edu</strong> | <span className="text-amber-700 font-semibold">100% Free &amp; Open Access</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+            <div className="flex flex-wrap items-center gap-3 text-[12px] text-slate-600">
               <button
                 onClick={() => setActivePolicyModal('disclaimer')}
                 className="hover:text-amber-800 transition-colors cursor-pointer"

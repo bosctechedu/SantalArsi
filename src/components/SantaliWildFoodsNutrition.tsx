@@ -424,7 +424,7 @@ export const SantaliWildFoodsNutrition: React.FC = () => {
                       <div>
                         <div className="font-bold text-sm text-slate-900">{green.nameDev}</div>
                         <div className="text-xs text-emerald-800 font-semibold">{green.hindiName}</div>
-                        <div className="text-[11px] font-mono text-slate-500 italic mt-0.5">
+                        <div className="text-[12px] font-mono text-slate-500 italic mt-0.5">
                           {green.botanicalName}
                         </div>
                       </div>
@@ -466,25 +466,25 @@ export const SantaliWildFoodsNutrition: React.FC = () => {
               {/* Nutrition Highlights Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-                  <span className="text-[10px] text-slate-500 font-bold block">आयरन (Iron)</span>
+                  <span className="text-[11px] text-slate-500 font-bold block">आयरन (Iron)</span>
                   <span className="text-xs font-bold text-emerald-700">
                     {selectedGreen.nutritionalHighlights.iron}
                   </span>
                 </div>
                 <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-                  <span className="text-[10px] text-slate-500 font-bold block">कैल्शियम</span>
+                  <span className="text-[11px] text-slate-500 font-bold block">कैल्शियम</span>
                   <span className="text-xs font-bold text-emerald-700">
                     {selectedGreen.nutritionalHighlights.calcium}
                   </span>
                 </div>
                 <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-                  <span className="text-[10px] text-slate-500 font-bold block">फाइबर</span>
+                  <span className="text-[11px] text-slate-500 font-bold block">फाइबर</span>
                   <span className="text-xs font-bold text-emerald-700">
                     {selectedGreen.nutritionalHighlights.fiber}
                   </span>
                 </div>
                 <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-                  <span className="text-[10px] text-slate-500 font-bold block">उपलब्धता ऋतु</span>
+                  <span className="text-[11px] text-slate-500 font-bold block">उपलब्धता ऋतु</span>
                   <span className="text-xs font-bold text-amber-700">
                     {selectedGreen.seasonNameHindi.split(' ')[0]}
                   </span>
@@ -585,7 +585,7 @@ export const SantaliWildFoodsNutrition: React.FC = () => {
                   >
                     <div className="font-bold text-sm text-slate-900">{recipe.titleDev}</div>
                     <div className="text-xs text-amber-800 mt-0.5">{recipe.hindiTitle}</div>
-                    <div className="text-[10px] text-slate-500 mt-2 flex items-center gap-2">
+                    <div className="text-[11px] text-slate-500 mt-2 flex items-center gap-2">
                       <span>⏱️ {recipe.preparationTime}</span>
                       <span>•</span>
                       <span>{recipe.category === 'festive' ? 'महापर्व पकवान' : 'दैनिक आहार'}</span>

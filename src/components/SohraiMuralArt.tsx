@@ -427,7 +427,7 @@ export const SohraiMuralArt: React.FC = () => {
               </span>
               <div>
                 <h3 className="text-sm font-bold text-slate-900">मिट्टी की दीवार कैनवास (Mud Wall Art)</h3>
-                <p className="text-[11px] text-slate-500">दीवार पर प्राकृतिक रंगों से उकेरें अथवा आकृति छापें</p>
+                <p className="text-[12px] text-slate-500">दीवार पर प्राकृतिक रंगों से उकेरें अथवा आकृति छापें</p>
               </div>
             </div>
 
@@ -472,7 +472,7 @@ export const SohraiMuralArt: React.FC = () => {
           <div className="space-y-3 pt-2">
             {/* Row 1: Wall Base Texture Selection */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-slate-600 font-bold text-[11px] flex items-center gap-1">
+              <span className="text-slate-600 font-bold text-[12px] flex items-center gap-1">
                 <Layers className="w-3.5 h-3.5 text-amber-800" /> दीवार पृष्ठभूमि:
               </span>
               {[
@@ -484,7 +484,7 @@ export const SohraiMuralArt: React.FC = () => {
                 <button
                   key={w.color}
                   onClick={() => setWallColor(w.color)}
-                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg border text-[12px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                     wallColor === w.color ? 'border-amber-700 ring-2 ring-amber-500/20 shadow-xs' : 'border-slate-300 bg-white'
                   }`}
                 >
@@ -497,7 +497,7 @@ export const SohraiMuralArt: React.FC = () => {
             {/* Row 2: Traditional Natural Pigments Palette */}
             <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-slate-50 rounded-2xl border border-slate-200">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-slate-600 font-bold text-[11px]">प्राकृतिक रंग (Pigment):</span>
+                <span className="text-slate-600 font-bold text-[12px]">प्राकृतिक रंग (Pigment):</span>
                 {[
                   { name: 'गेरू लाल', color: '#991B1B' },
                   { name: 'खड़िया श्वेत', color: '#FFFFFF' },
@@ -580,7 +580,7 @@ export const SohraiMuralArt: React.FC = () => {
             <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 space-y-4">
               <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
                     {selectedMotif.category}
                   </span>
                   <h2 className="text-xl font-black text-slate-900 mt-1">
@@ -614,7 +614,7 @@ export const SohraiMuralArt: React.FC = () => {
               {/* Symbolism & Deep Context */}
               <div className="space-y-3 text-xs">
                 <div className="bg-amber-50/60 p-3.5 rounded-2xl border border-amber-200/60 space-y-1">
-                  <span className="font-bold text-amber-950 flex items-center gap-1 text-[11px] uppercase">
+                  <span className="font-bold text-amber-950 flex items-center gap-1 text-[12px] uppercase">
                     <Sparkles className="w-3.5 h-3.5 text-amber-700" /> सांस्कृतिक प्रतीकत्व व मान्यता:
                   </span>
                   <p className="text-slate-700 leading-relaxed">
@@ -623,14 +623,14 @@ export const SohraiMuralArt: React.FC = () => {
                 </div>
 
                 <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="font-bold text-slate-600 text-[11px] uppercase">पारंपरिक प्राकृतिक रंग सामग्री:</span>
+                  <span className="font-bold text-slate-600 text-[12px] uppercase">पारंपरिक प्राकृतिक रंग सामग्री:</span>
                   <p className="font-semibold text-slate-800">
                     {selectedMotif.naturalPigment}
                   </p>
                 </div>
 
                 <div className="p-3 bg-rose-50/50 rounded-2xl border border-rose-100 space-y-1">
-                  <span className="font-bold text-rose-900 text-[11px] uppercase">आध्यात्मिक व दार्शनिक भाव:</span>
+                  <span className="font-bold text-rose-900 text-[12px] uppercase">आध्यात्मिक व दार्शनिक भाव:</span>
                   <p className="text-slate-600 leading-relaxed italic">
                     "{selectedMotif.sacredMeaning}"
                   </p>
@@ -644,7 +644,7 @@ export const SohraiMuralArt: React.FC = () => {
             <h4 className="text-xs font-bold text-amber-800 flex items-center gap-1.5 uppercase">
               <Info className="w-4 h-4" /> सोहराय कला की अनूठी कांगई (Comb) तकनीक
             </h4>
-            <p className="text-[11px] text-slate-700 leading-relaxed">
+            <p className="text-[12px] text-slate-700 leading-relaxed">
               सोहराय में पहले पूरी दीवार पर गीली काली मिट्टी या गेरू का लेप लगाया जाता है। इसके बाद सफेद खड़िया मिट्टी से ढककर टूटी हुई कंघी (कांगई) या दातुन की तीली से खुरचकर (Sgraffito विधि) रेखाएं उकेरी जाती हैं, जिससे नीचे का गहरा रंग उभरकर भव्य ज्यामितीय रूप लेता है।
             </p>
           </div>
@@ -658,7 +658,7 @@ export const SohraiMuralArt: React.FC = () => {
             <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
               <span>पारंपरिक सोहराय आकृतियां ({filteredMotifs.length})</span>
               {isAdmin && (
-                <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold border border-amber-300">
+                <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold border border-amber-300">
                   एडमिन मोड सक्रिय
                 </span>
               )}
@@ -707,7 +707,7 @@ export const SohraiMuralArt: React.FC = () => {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-200/80 text-amber-900">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-200/80 text-amber-900">
                       {motif.category}
                     </span>
                     <button
@@ -726,7 +726,7 @@ export const SohraiMuralArt: React.FC = () => {
                     <h4 className="text-sm font-black text-slate-900 group-hover:text-amber-900 transition-colors">
                       {motif.nameDevanagari}
                     </h4>
-                    <p className="text-[11px] font-semibold text-amber-800">
+                    <p className="text-[12px] font-semibold text-amber-800">
                       {motif.nameRoman}
                     </p>
                   </div>
@@ -736,7 +736,7 @@ export const SohraiMuralArt: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px]">
+                <div className="mt-3 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[12px]">
                   <span className="text-slate-500 truncate max-w-[140px]">
                     {motif.naturalPigment.split(' ')[0]}
                   </span>

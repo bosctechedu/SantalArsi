@@ -184,7 +184,7 @@ export const SantaliFavoritesNotebook: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="text-[11px] text-slate-400 hover:text-slate-600 px-1 py-0.5"
+                className="text-[12px] text-slate-400 hover:text-slate-600 px-1 py-0.5"
               >
                 ✕
               </button>
@@ -252,7 +252,7 @@ export const SantaliFavoritesNotebook: React.FC = () => {
                     {getCategoryIcon(item.category)}
                     <span>{item.categoryLabel}</span>
                   </span>
-                  <span className="text-[11px] text-slate-400">{item.savedAt}</span>
+                  <span className="text-[12px] text-slate-400">{item.savedAt}</span>
                 </div>
 
                 <div>

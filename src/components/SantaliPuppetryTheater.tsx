@@ -309,7 +309,7 @@ export const SantaliPuppetryTheater: React.FC = () => {
             {/* Puppet 1: Dancing Maiden */}
             <div className={`flex flex-col items-center transition-transform ${isPlayingRhythm ? 'animate-bounce' : ''}`}>
               <div className="w-6 h-6 rounded-full bg-amber-200 border-2 border-amber-900" />
-              <div className="w-8 h-12 bg-rose-600 rounded-t-lg border border-rose-900 text-white flex items-center justify-center text-[8px] font-bold">
+              <div className="w-8 h-12 bg-rose-600 rounded-t-lg border border-rose-900 text-white flex items-center justify-center text-[10px] font-bold">
                 कुड़ी
               </div>
               <div className="w-2 h-4 bg-stone-700" />
@@ -318,7 +318,7 @@ export const SantaliPuppetryTheater: React.FC = () => {
             {/* Puppet 2: Center Tumdak Drummer */}
             <div className={`flex flex-col items-center transition-transform ${isPlayingRhythm ? 'scale-110' : ''}`}>
               <div className="w-7 h-7 rounded-full bg-amber-300 border-2 border-amber-900" />
-              <div className="w-10 h-10 bg-amber-700 rounded-full border-2 border-amber-400 flex items-center justify-center text-[9px] font-black text-amber-100 shadow-md">
+              <div className="w-10 h-10 bg-amber-700 rounded-full border-2 border-amber-400 flex items-center justify-center text-[10.5px] font-black text-amber-100 shadow-md">
                 तुमदाक्
               </div>
               <div className="w-2 h-5 bg-stone-700" />
@@ -327,14 +327,14 @@ export const SantaliPuppetryTheater: React.FC = () => {
             {/* Puppet 3: Dancing Maiden 2 */}
             <div className={`flex flex-col items-center transition-transform ${isPlayingRhythm ? 'animate-bounce delay-150' : ''}`}>
               <div className="w-6 h-6 rounded-full bg-amber-200 border-2 border-amber-900" />
-              <div className="w-8 h-12 bg-emerald-600 rounded-t-lg border border-emerald-900 text-white flex items-center justify-center text-[8px] font-bold">
+              <div className="w-8 h-12 bg-emerald-600 rounded-t-lg border border-emerald-900 text-white flex items-center justify-center text-[10px] font-bold">
                 कुड़ी
               </div>
               <div className="w-2 h-4 bg-stone-700" />
             </div>
           </div>
 
-          <p className="text-[11px] text-amber-800 font-semibold font-mono tracking-wider mt-2">
+          <p className="text-[12px] text-amber-800 font-semibold font-mono tracking-wider mt-2">
             {isPlayingRhythm
               ? `🎶 ${activeRhythm} सक्रिय: काष्ठ पुतलियों की लयबद्ध जुगलबंदी चल रही है...`
               : 'ऊपर किसी भी धुन पर क्लिक कर कठपुतली नृत्य शुरू करें'}
@@ -358,7 +358,7 @@ export const SantaliPuppetryTheater: React.FC = () => {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 border border-rose-200">
+                  <span className="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 border border-rose-200">
                     {item.badge}
                   </span>
 
@@ -399,7 +399,7 @@ export const SantaliPuppetryTheater: React.FC = () => {
                     {item.nameDevanagari}
                   </h4>
                   <p className="text-xs font-bold text-rose-800">{item.nameRoman}</p>
-                  <p className="text-[11px] text-slate-500 font-semibold">{item.titleHindi}</p>
+                  <p className="text-[12px] text-slate-500 font-semibold">{item.titleHindi}</p>
                 </div>
 
                 <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
@@ -407,7 +407,7 @@ export const SantaliPuppetryTheater: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
+              <div className="pt-2 border-t border-slate-100 text-[12px] text-slate-500 space-y-1">
                 <p><strong>निर्माण:</strong> {item.craftingMaterials}</p>
                 <p className="text-rose-800 font-medium"><strong>संदेश:</strong> {item.culturalMessage}</p>
               </div>

@@ -409,10 +409,10 @@ export const FolkStoriesPlayer: React.FC = () => {
       <div className="bg-gradient-to-r from-amber-800 via-stone-800 to-emerald-900 text-white p-6 rounded-3xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md bg-white/20 text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-md bg-white/20 text-[12px] font-bold uppercase tracking-wider">
               Oral History &amp; Literature
             </span>
-            <span className="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-black uppercase tabular-nums">
+            <span className="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[11px] font-black uppercase tabular-nums">
               {storiesList.length} Audio Stories
             </span>
           </div>
@@ -498,7 +498,7 @@ export const FolkStoriesPlayer: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/60 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/60 px-2 py-0.5 rounded">
                     {story.era}
                   </span>
 
@@ -534,7 +534,7 @@ export const FolkStoriesPlayer: React.FC = () => {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+              <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100 text-[12px] text-slate-500">
                 <span className="flex items-center gap-1">
                   <Clock className="w-3 h-3" />
                   <span>{story.readTime}</span>
@@ -549,7 +549,7 @@ export const FolkStoriesPlayer: React.FC = () => {
       {/* Main Story Narrative Reader */}
       <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-6">
         <div className="border-b border-slate-100 pb-4">
-          <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-[10px] uppercase">
+          <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-[11px] uppercase">
             {selectedStory.category} · {selectedStory.readTime}
           </span>
           <h2 className="text-2xl font-black font-serif text-slate-900 mt-2">
@@ -699,7 +699,7 @@ export const FolkStoriesPlayer: React.FC = () => {
                   value={formParagraphsText}
                   onChange={(e) => setFormParagraphsText(e.target.value)}
                   placeholder="संताली भाषा सावता रेनाक जीवी कान = Santali bhasa sawta renag jiwi kana = संताली भाषा समाज का गौरव है।"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none font-mono text-[11px]"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none font-mono text-[12px]"
                 />
               </div>
 

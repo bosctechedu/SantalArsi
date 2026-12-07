@@ -282,7 +282,7 @@ export const SantaliSendraLobir: React.FC = () => {
         </div>
 
         {isAdmin && (
-          <span className="text-[10px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-300">
+          <span className="text-[11px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-300">
             एडमिन संपादन सक्रिय
           </span>
         )}
@@ -306,7 +306,7 @@ export const SantaliSendraLobir: React.FC = () => {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">
+                    <span className="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">
                       {law.badge}
                     </span>
                     <button
@@ -326,7 +326,7 @@ export const SantaliSendraLobir: React.FC = () => {
                       {law.nameDevanagari}
                     </h4>
                     <p className="text-xs font-bold text-emerald-800">{law.nameRoman}</p>
-                    <p className="text-[11px] text-slate-500 font-semibold">{law.titleHindi}</p>
+                    <p className="text-[12px] text-slate-500 font-semibold">{law.titleHindi}</p>
                   </div>
 
                   <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
@@ -334,7 +334,7 @@ export const SantaliSendraLobir: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[12px]">
                   <span className="text-emerald-900 font-semibold truncate max-w-[170px]">
                     संचालक: {law.presidingAuthority}
                   </span>
@@ -369,7 +369,7 @@ export const SantaliSendraLobir: React.FC = () => {
             <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 space-y-4 sticky top-24">
               <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
+                  <span className="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
                     {selectedLaw.badge}
                   </span>
                   <h2 className="text-xl font-black text-slate-900 mt-1">
@@ -402,13 +402,13 @@ export const SantaliSendraLobir: React.FC = () => {
 
               {/* Authority */}
               <div className="bg-emerald-50/70 p-3 rounded-2xl border border-emerald-100 text-xs">
-                <span className="font-bold text-emerald-900 uppercase text-[10px] block">न्यायिक / अरण्य संचालक:</span>
+                <span className="font-bold text-emerald-900 uppercase text-[11px] block">न्यायिक / अरण्य संचालक:</span>
                 <p className="font-bold text-slate-900">{selectedLaw.presidingAuthority}</p>
               </div>
 
               {/* Detailed Code */}
               <div className="space-y-1">
-                <span className="text-[11px] font-bold text-slate-500 uppercase flex items-center gap-1">
+                <span className="text-[12px] font-bold text-slate-500 uppercase flex items-center gap-1">
                   <Scale className="w-3.5 h-3.5 text-emerald-700" /> नियम व पारंपरिक विधान
                 </span>
                 <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-100">
@@ -418,7 +418,7 @@ export const SantaliSendraLobir: React.FC = () => {
 
               {/* Ecological Wisdom */}
               <div className="space-y-1">
-                <span className="text-[11px] font-bold text-emerald-900 uppercase flex items-center gap-1">
+                <span className="text-[12px] font-bold text-emerald-900 uppercase flex items-center gap-1">
                   <TreePine className="w-3.5 h-3.5 text-emerald-700" /> पारिस्थितिकीय ज्ञान (Ecological Conservation)
                 </span>
                 <p className="text-xs text-emerald-950 bg-emerald-50/60 p-3 rounded-2xl border border-emerald-100">
@@ -429,7 +429,7 @@ export const SantaliSendraLobir: React.FC = () => {
               {/* Punishment / Custom */}
               {selectedLaw.punishmentOrCustom && (
                 <div className="space-y-1">
-                  <span className="text-[11px] font-bold text-rose-900 uppercase flex items-center gap-1">
+                  <span className="text-[12px] font-bold text-rose-900 uppercase flex items-center gap-1">
                     <AlertTriangle className="w-3.5 h-3.5 text-rose-700" /> उल्लंघन पर दंड / सामाजिक व्यवस्था
                   </span>
                   <p className="text-xs text-rose-950 bg-rose-50/50 p-3 rounded-2xl border border-rose-100">

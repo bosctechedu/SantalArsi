@@ -105,7 +105,7 @@ export const SantaliBullockCartCraft: React.FC = () => {
               }`}
             >
               <h3 className="text-sm font-bold text-amber-950">{part.nameDevanagari}</h3>
-              <p className="text-[11px] font-mono text-amber-700 mt-0.5">{part.nameRoman}</p>
+              <p className="text-[12px] font-mono text-amber-700 mt-0.5">{part.nameRoman}</p>
               <p className="text-xs text-stone-600 mt-1">{part.engineeringRole}</p>
             </button>
           ))}
@@ -168,7 +168,7 @@ export const SantaliBullockCartCraft: React.FC = () => {
               </button>
             </div>
             <p className="text-sm font-bold text-amber-950">{DAHAR_SONGS[0].lyricsDev}</p>
-            <p className="text-[11px] font-mono text-amber-700">{DAHAR_SONGS[0].lyricsRom}</p>
+            <p className="text-[12px] font-mono text-amber-700">{DAHAR_SONGS[0].lyricsRom}</p>
             <p className="text-xs text-stone-700">{DAHAR_SONGS[0].meaning}</p>
           </div>
         </div>

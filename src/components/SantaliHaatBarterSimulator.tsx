@@ -394,7 +394,7 @@ export const SantaliHaatBarterSimulator: React.FC = () => {
                   <span className="font-extrabold text-sm text-slate-900 block">
                     {giveQty} {giveItem.unit}
                   </span>
-                  <span className="text-[11px] text-slate-500">{giveItem.nameDev.split('(')[0]}</span>
+                  <span className="text-[12px] text-slate-500">{giveItem.nameDev.split('(')[0]}</span>
                 </div>
 
                 <div className="text-xl font-bold text-amber-600">➔</div>
@@ -404,7 +404,7 @@ export const SantaliHaatBarterSimulator: React.FC = () => {
                   <span className="font-extrabold text-lg text-emerald-700 block">
                     {calculatedGetQty} {getItem.unit}
                   </span>
-                  <span className="text-[11px] text-slate-500">{getItem.nameDev.split('(')[0]}</span>
+                  <span className="text-[12px] text-slate-500">{getItem.nameDev.split('(')[0]}</span>
                 </div>
               </div>
             </div>
@@ -418,7 +418,7 @@ export const SantaliHaatBarterSimulator: React.FC = () => {
             </div>
 
             {/* Units Info Table */}
-            <div className="space-y-1.5 text-[11px] text-slate-600 pt-2 border-t border-amber-200">
+            <div className="space-y-1.5 text-[12px] text-slate-600 pt-2 border-t border-amber-200">
               <div className="font-bold text-slate-800">पारंपरिक माप इकाइयां:</div>
               <div className="grid grid-cols-2 gap-2">
                 <span className="bg-white p-2 rounded-lg border border-slate-200">• १ पाय = ~१.५ किग्रा धान</span>
@@ -452,7 +452,7 @@ export const SantaliHaatBarterSimulator: React.FC = () => {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
                       {dia.context}
                     </span>
                     <h3 className="font-extrabold text-base text-slate-900 group-hover:text-amber-900 mt-1">
@@ -499,7 +499,7 @@ export const SantaliHaatBarterSimulator: React.FC = () => {
 
             <div className="flex items-center gap-4 shrink-0">
               <div className="text-right">
-                <span className="text-[10px] text-slate-500 block">आपके पास बचा धान</span>
+                <span className="text-[11px] text-slate-500 block">आपके पास बचा धान</span>
                 <span className="text-2xl font-black text-amber-700">
                   {gamePaddyPai} पाय धान
                 </span>
@@ -550,7 +550,7 @@ export const SantaliHaatBarterSimulator: React.FC = () => {
                       <div className="font-bold text-sm text-slate-900 mt-2">
                         {item.nameDev.split('(')[0]}
                       </div>
-                      <div className="text-[11px] text-slate-500">{item.hindiName}</div>
+                      <div className="text-[12px] text-slate-500">{item.hindiName}</div>
                     </div>
 
                     <button

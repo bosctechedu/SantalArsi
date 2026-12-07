@@ -168,7 +168,7 @@ export const SantaliTraditionalSports: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${sport.badgeColor}`}>
+                    <span className={`text-[12px] font-bold px-2 py-0.5 rounded-md border ${sport.badgeColor}`}>
                       {sport.typeLabel}
                     </span>
                     <button
@@ -194,7 +194,7 @@ export const SantaliTraditionalSports: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[12px]">
                   <span className="text-slate-600 truncate max-w-[140px]">{sport.equipment.split(',')[0]}</span>
                   <span className="text-emerald-800 font-bold hover:underline">
                     नियम देखें →
@@ -231,11 +231,11 @@ export const SantaliTraditionalSports: React.FC = () => {
           {/* Quick Meta */}
           <div className="grid grid-cols-2 gap-3 bg-emerald-50/50 p-3.5 rounded-2xl border border-emerald-100 text-xs">
             <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase">खिलाड़ियों की संख्या</p>
+              <p className="text-[12px] font-bold text-slate-500 uppercase">खिलाड़ियों की संख्या</p>
               <p className="font-bold text-slate-800 mt-0.5">{selectedSport.playersCount}</p>
             </div>
             <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase">ऋतु / मुख्य अवसर</p>
+              <p className="text-[12px] font-bold text-slate-500 uppercase">ऋतु / मुख्य अवसर</p>
               <p className="font-bold text-slate-800 mt-0.5 truncate">{selectedSport.seasonOrOccasion}</p>
             </div>
           </div>
@@ -273,11 +273,11 @@ export const SantaliTraditionalSports: React.FC = () => {
           {/* Quote */}
           {selectedSport.proverbSantali && (
             <div className="bg-gradient-to-r from-emerald-50 to-teal-50 p-3.5 rounded-2xl border border-emerald-200 space-y-1">
-              <p className="text-[11px] font-bold text-emerald-900 uppercase">पारंपरिक संथाली लोक कहावत</p>
+              <p className="text-[12px] font-bold text-emerald-900 uppercase">पारंपरिक संथाली लोक कहावत</p>
               <p className="text-xs font-bold text-slate-900 italic">
                 "{selectedSport.proverbSantali}"
               </p>
-              <p className="text-[11px] text-slate-600">
+              <p className="text-[12px] text-slate-600">
                 भावार्थ: {selectedSport.proverbHindi}
               </p>
             </div>

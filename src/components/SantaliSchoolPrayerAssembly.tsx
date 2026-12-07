@@ -198,7 +198,7 @@ export const SantaliSchoolPrayerAssembly: React.FC = () => {
       <div className="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
+            <p className="text-[12px] font-bold uppercase tracking-wider text-amber-800">
               {schoolName} · {new Date().toLocaleDateString('hi-IN')}
             </p>
             <h3 className="text-lg font-black text-slate-900 mt-0.5 flex items-center gap-2">
@@ -214,7 +214,7 @@ export const SantaliSchoolPrayerAssembly: React.FC = () => {
 
         <div className="space-y-4">
           <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 block">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-amber-900 block">
               संताली देवनागरी लिपि (असेंबली वाचन पाठ)
             </span>
             <p className="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
@@ -223,7 +223,7 @@ export const SantaliSchoolPrayerAssembly: React.FC = () => {
           </div>
 
           <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-900 block">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-indigo-900 block">
               ओल चिकी लिपि (Ol Chiki Script)
             </span>
             <p className="text-sm sm:text-base font-bold text-indigo-950 leading-relaxed">
@@ -232,7 +232,7 @@ export const SantaliSchoolPrayerAssembly: React.FC = () => {
           </div>
 
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-slate-600 block">
               हिन्दी अर्थ (अर्थ सहित)
             </span>
             <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">

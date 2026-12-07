@@ -306,7 +306,7 @@ export const SantaliTraditionalMeasures: React.FC = () => {
               <h3 className="text-sm font-black text-slate-900">
                 पारंपरिक नाप-तौल परिवर्तक गणक (Traditional Measure Calculator)
               </h3>
-              <p className="text-[11px] text-amber-900 font-semibold">
+              <p className="text-[12px] text-amber-900 font-semibold">
                 पाय, कथा, गौनी अथवा खांडी दर्ज करें और तुरंत आधुनिक किलोग्राम व परिवार उपभोग दिवस देखें
               </p>
             </div>
@@ -351,21 +351,21 @@ export const SantaliTraditionalMeasures: React.FC = () => {
           {/* Real-time Metric Conversion Outputs */}
           <div className="sm:col-span-5 grid grid-cols-3 gap-2">
             <div className="bg-white p-3 rounded-2xl border border-amber-200 text-center shadow-2xs">
-              <span className="text-[10px] font-bold text-slate-500 block uppercase">कुल पाय</span>
+              <span className="text-[11px] font-bold text-slate-500 block uppercase">कुल पाय</span>
               <p className="text-lg font-black text-amber-900">{calculatedTotalPai}</p>
-              <span className="text-[10px] text-amber-700 font-semibold">पाय (Pai)</span>
+              <span className="text-[11px] text-amber-700 font-semibold">पाय (Pai)</span>
             </div>
 
             <div className="bg-white p-3 rounded-2xl border border-amber-200 text-center shadow-2xs">
-              <span className="text-[10px] font-bold text-slate-500 block uppercase">वजन (किग्रा)</span>
+              <span className="text-[11px] font-bold text-slate-500 block uppercase">वजन (किग्रा)</span>
               <p className="text-lg font-black text-emerald-800">~{calculatedTotalKg}</p>
-              <span className="text-[10px] text-emerald-700 font-semibold">किलोग्राम</span>
+              <span className="text-[11px] text-emerald-700 font-semibold">किलोग्राम</span>
             </div>
 
             <div className="bg-white p-3 rounded-2xl border border-amber-200 text-center shadow-2xs">
-              <span className="text-[10px] font-bold text-slate-500 block uppercase">परिवार राशन</span>
+              <span className="text-[11px] font-bold text-slate-500 block uppercase">परिवार राशन</span>
               <p className="text-lg font-black text-rose-800">~{calculatedFamilyDays}</p>
-              <span className="text-[10px] text-rose-700 font-semibold">दिन का भात</span>
+              <span className="text-[11px] text-rose-700 font-semibold">दिन का भात</span>
             </div>
           </div>
         </div>
@@ -418,7 +418,7 @@ export const SantaliTraditionalMeasures: React.FC = () => {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-200">
+                  <span className="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-200">
                     {unit.categoryLabel}
                   </span>
 
@@ -428,7 +428,7 @@ export const SantaliTraditionalMeasures: React.FC = () => {
                         e.stopPropagation();
                         speakWithFemaleVoice(`${unit.nameDevanagari}। ${unit.metricEquivalent}। ${unit.description}। ${unit.culturalUsage}`);
                       }}
-                      className="px-2 py-0.5 rounded text-amber-800 hover:bg-amber-100 transition-colors flex items-center gap-1 text-[11px] font-bold cursor-pointer"
+                      className="px-2 py-0.5 rounded text-amber-800 hover:bg-amber-100 transition-colors flex items-center gap-1 text-[12px] font-bold cursor-pointer"
                       title="पूरा विवरण सुनें"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
@@ -464,7 +464,7 @@ export const SantaliTraditionalMeasures: React.FC = () => {
 
                 {/* Metric Equivalent Highlight */}
                 <div className="bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/80 text-xs">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase block">आधुनिक पैमाना:</span>
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block">आधुनिक पैमाना:</span>
                   <p className="font-bold text-amber-950">{unit.metricEquivalent}</p>
                 </div>
 
@@ -474,7 +474,7 @@ export const SantaliTraditionalMeasures: React.FC = () => {
               </div>
 
               {/* Cultural Context */}
-              <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
+              <div className="pt-2 border-t border-slate-100 text-[12px] text-slate-500 space-y-1">
                 <p><strong>उपयोग:</strong> {unit.culturalUsage}</p>
                 {unit.materialMadeOf && (
                   <p className="text-amber-800"><strong>पात्र सामग्री:</strong> {unit.materialMadeOf}</p>

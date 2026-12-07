@@ -166,13 +166,13 @@ export const SantaliFlashcards: React.FC<{ compact?: boolean }> = ({ compact = f
 
         <div className="flex items-center gap-2.5 shrink-0">
           <div className="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-right">
-            <div className="text-[10px] font-bold uppercase text-amber-800">आज दोहराएँ</div>
+            <div className="text-[11px] font-bold uppercase text-amber-800">आज दोहराएँ</div>
             <div className="text-base font-black font-mono tabular-nums text-amber-950">
               {dueWords.length}
             </div>
           </div>
           <div className="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-right">
-            <div className="text-[10px] font-bold uppercase text-emerald-800">पक्के याद (7d+)</div>
+            <div className="text-[11px] font-bold uppercase text-emerald-800">पक्के याद (7d+)</div>
             <div className="text-base font-black font-mono tabular-nums text-emerald-950">
               {masteredWordsCount}
             </div>
@@ -285,7 +285,7 @@ export const SantaliFlashcards: React.FC<{ compact?: boolean }> = ({ compact = f
             {/* Card Content (Front vs Back) */}
             {!isFlipped ? (
               <div className="my-auto text-center py-8 space-y-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 block">
+                <span className="text-[12px] font-bold uppercase tracking-wider text-amber-700 block">
                   संताली देवनागरी व रोमन (Tap to Reveal Meaning)
                 </span>
                 <h2 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
@@ -302,7 +302,7 @@ export const SantaliFlashcards: React.FC<{ compact?: boolean }> = ({ compact = f
               </div>
             ) : (
               <div className="my-auto text-center py-6 space-y-4 animate-in fade-in duration-150">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block">
+                <span className="text-[12px] font-bold uppercase tracking-wider text-emerald-700 block">
                   हिन्दी व अंग्रेज़ी अर्थ + वाक्य प्रयोग
                 </span>
                 <div className="space-y-1">
@@ -346,7 +346,7 @@ export const SantaliFlashcards: React.FC<{ compact?: boolean }> = ({ compact = f
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <div className="text-[11px] font-semibold text-slate-500 text-center">
+                  <div className="text-[12px] font-semibold text-slate-500 text-center">
                     यह शब्द आपको कितना याद रहा? अगली पुनरावृत्ति चुनें:
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">

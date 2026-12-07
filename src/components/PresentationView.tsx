@@ -74,7 +74,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
               <div className="w-3 h-3 rounded-full bg-amber-400" />
               <div className="w-3 h-3 rounded-full bg-emerald-400" />
             </div>
-            <div className="text-[11px] font-mono text-slate-500 bg-white px-6 py-1 rounded-lg border border-slate-200">
+            <div className="text-[12px] font-mono text-slate-500 bg-white px-6 py-1 rounded-lg border border-slate-200">
               https://horkathasuite.bosc.edu/santali-platform
             </div>
             <div className="w-10" />
@@ -146,14 +146,14 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
                     className={`${item.bg} text-white p-3 rounded-xl text-left shadow-xs flex flex-col justify-between h-24 hover:opacity-90 transition-opacity cursor-pointer`}
                   >
                     <item.icon className="w-5 h-5" />
-                    <span className="font-bold text-[11px] leading-tight">{item.name}</span>
+                    <span className="font-bold text-[12px] leading-tight">{item.name}</span>
                   </button>
                 ))}
               </div>
 
               {/* Signature Interactive Suites Showcase Row */}
               <div className="pt-2 border-t border-slate-200">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900 block mb-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 block mb-2">
                   नव्य संवादात्मक सांस्कृतिक सुइट्स (Latest Interactive Cultural Suites)
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">
@@ -171,7 +171,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
                       className={`${suite.bg} text-white p-2.5 rounded-xl text-left shadow-xs flex flex-col justify-between h-20 hover:opacity-90 transition-opacity`}
                     >
                       <suite.icon className="w-4 h-4 text-white/90" />
-                      <span className="font-bold text-[10px] leading-tight">{suite.name}</span>
+                      <span className="font-bold text-[11px] leading-tight">{suite.name}</span>
                     </button>
                   ))}
                 </div>
@@ -206,8 +206,8 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
                   <CulturalTree variant="emblem" className="w-8 h-8" />
                 </div>
                 <h4 className="text-sm font-bold text-slate-900">Santal आ़रसी</h4>
-                <p className="text-[10px] text-slate-500">v3.7.4 Pro Ultra</p>
-                <p className="text-[10px] text-amber-800 font-semibold">BOSC Tech &amp; Edu</p>
+                <p className="text-[11px] text-slate-500">v3.7.4 Pro Ultra</p>
+                <p className="text-[11px] text-amber-800 font-semibold">BOSC Tech &amp; Edu</p>
               </div>
 
               <div className="w-full space-y-2">
@@ -230,7 +230,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
             <div className="h-full bg-slate-50 rounded-2xl p-3.5 flex flex-col justify-between border border-slate-100">
               <div className="space-y-2.5">
                 <h4 className="text-xs font-bold text-slate-900">Choose Language &amp; Script</h4>
-                <p className="text-[10px] text-slate-500">Select preferred script for better experience</p>
+                <p className="text-[11px] text-slate-500">Select preferred script for better experience</p>
 
                 <div className="space-y-1.5 text-xs">
                   <div className="p-2 bg-white rounded-xl border border-sky-400 font-medium text-sky-900 flex justify-between">
@@ -266,11 +266,11 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
             <div className="h-full bg-slate-50 rounded-2xl p-3 flex flex-col justify-between border border-slate-100">
               <div className="space-y-2">
                 <div className="p-2.5 bg-amber-100/70 rounded-xl border border-amber-200">
-                  <p className="text-[11px] font-bold text-amber-950">Johar! Welcome</p>
-                  <p className="text-[9px] text-amber-800">Santali Language Platform</p>
+                  <p className="text-[12px] font-bold text-amber-950">Johar! Welcome</p>
+                  <p className="text-[10.5px] text-amber-800">Santali Language Platform</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-1.5 text-[10px]">
+                <div className="grid grid-cols-2 gap-1.5 text-[11px]">
                   <button
                     type="button"
                     onClick={(e) => {
@@ -296,13 +296,13 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
                   </div>
                 </div>
 
-                <div className="p-2 bg-rose-500 text-white rounded-xl font-bold text-[10px] flex items-center justify-between">
+                <div className="p-2 bg-rose-500 text-white rounded-xl font-bold text-[11px] flex items-center justify-between">
                   <span>Translator</span>
                   <Languages className="w-3.5 h-3.5" />
                 </div>
               </div>
 
-              <div className="flex justify-around text-[9px] text-slate-400 pt-2 border-t border-slate-200">
+              <div className="flex justify-around text-[10.5px] text-slate-400 pt-2 border-t border-slate-200">
                 <span>Home</span>
                 <span>Learn</span>
                 <button
@@ -329,21 +329,21 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
           >
             <div className="h-full bg-slate-50 rounded-2xl p-2.5 flex flex-col justify-between border border-slate-100">
               <div className="space-y-1.5">
-                <div className="flex gap-1 text-[9px]">
+                <div className="flex gap-1 text-[10.5px]">
                   <span className="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-semibold">संताली देवनागरी</span>
                   <span className="px-2 py-0.5 bg-white text-slate-500 rounded">Roman</span>
                 </div>
                 <div className="p-2 bg-white rounded-xl border border-slate-200 text-xs font-serif font-bold text-slate-800">
                   संताली देवनागरी ते...
                 </div>
-                <div className="flex gap-1 text-[9px] text-slate-500">
+                <div className="flex gap-1 text-[10.5px] text-slate-500">
                   <span className="bg-slate-200 px-1 rounded">जोहार</span>
                   <span className="bg-slate-200 px-1 rounded">सागुनदाराम</span>
                 </div>
               </div>
 
               {/* Virtual keypad preview */}
-              <div className="grid grid-cols-6 gap-1 bg-white p-1.5 rounded-xl border border-slate-200 text-[10px] text-center font-bold">
+              <div className="grid grid-cols-6 gap-1 bg-white p-1.5 rounded-xl border border-slate-200 text-[11px] text-center font-bold">
                 {['क', 'ख', 'ग', 'घ', 'ङ', "क'", "च'", "त'", "प'", 'ऽ', '़', '्'].map((k) => (
                   <span key={k} className="p-1 bg-slate-50 rounded border border-slate-100">{k}</span>
                 ))}
@@ -361,7 +361,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
           >
             <div className="h-full bg-slate-50 rounded-2xl p-3 flex flex-col justify-between border border-slate-100">
               <div className="space-y-2">
-                <div className="p-2 bg-white rounded-xl border border-slate-200 text-[11px] text-slate-400 flex items-center gap-1">
+                <div className="p-2 bg-white rounded-xl border border-slate-200 text-[12px] text-slate-400 flex items-center gap-1">
                   <Search className="w-3 h-3" />
                   <span>Search words...</span>
                 </div>
@@ -371,13 +371,13 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
                     <span className="text-xs font-bold text-slate-900">Johar (जोहार)</span>
                     <Volume2 className="w-3.5 h-3.5 text-amber-700" />
                   </div>
-                  <p className="text-[10px] text-slate-600">Hindi: नमस्ते / प्रणाम</p>
-                  <p className="text-[10px] text-slate-600">English: Greeting / Hello</p>
-                  <p className="text-[9px] text-amber-900 italic">"Johar, am celed menama?"</p>
+                  <p className="text-[11px] text-slate-600">Hindi: नमस्ते / प्रणाम</p>
+                  <p className="text-[11px] text-slate-600">English: Greeting / Hello</p>
+                  <p className="text-[10.5px] text-amber-900 italic">"Johar, am celed menama?"</p>
                 </div>
               </div>
 
-              <div className="w-full py-1.5 bg-amber-600 text-white rounded-xl text-[10px] font-bold text-center">
+              <div className="w-full py-1.5 bg-amber-600 text-white rounded-xl text-[11px] font-bold text-center">
                 Copy / Share
               </div>
             </div>
@@ -399,7 +399,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
                   </div>
                 </div>
 
-                <div className="p-2 bg-amber-50 rounded-xl border border-amber-200 text-[10px] text-slate-800 space-y-0.5">
+                <div className="p-2 bg-amber-50 rounded-xl border border-amber-200 text-[11px] text-slate-800 space-y-0.5">
                   <span className="font-bold text-amber-900 block">पर्व विवरण:</span>
                   <p className="font-bold">5 दिवसीय कृषि व पशु वंदना महापर्व</p>
                   <p className="text-slate-500 italic">सोहराय, बाहा, करम, माघे, एरोक</p>
@@ -407,7 +407,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
               </div>
 
               <div className="flex gap-2">
-                <button className="flex-1 py-1.5 bg-amber-600 text-white rounded-xl text-[10px] font-bold">
+                <button className="flex-1 py-1.5 bg-amber-600 text-white rounded-xl text-[11px] font-bold">
                   पर्व देखें
                 </button>
               </div>
@@ -424,7 +424,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
           >
             <div className="h-full bg-slate-50 rounded-2xl p-3 flex flex-col justify-between border border-slate-100">
               <div className="space-y-2">
-                <div className="flex justify-between items-center text-[10px] font-bold text-emerald-800">
+                <div className="flex justify-between items-center text-[11px] font-bold text-emerald-800">
                   <span>Level 1 - Letters</span>
                   <span>3/10</span>
                 </div>
@@ -432,10 +432,10 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
                 <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-center space-y-1">
                   <span className="font-serif text-3xl font-black text-emerald-950 block">अ</span>
                   <p className="text-xs font-bold text-slate-900">स्वर: अ (a)</p>
-                  <p className="text-[10px] text-slate-600">अड़ांग (आवाज), ओड़ाक (घर)</p>
+                  <p className="text-[11px] text-slate-600">अड़ांग (आवाज), ओड़ाक (घर)</p>
                 </div>
 
-                <div className="p-2 bg-white rounded-xl border border-slate-200 text-[10px]">
+                <div className="p-2 bg-white rounded-xl border border-slate-200 text-[11px]">
                   <span className="font-bold text-amber-800 block">Today's Word:</span>
                   <p>Johar (जोहार) - Traditional Greeting</p>
                 </div>
@@ -457,7 +457,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
           >
             <div className="h-full bg-slate-50 rounded-2xl p-3 flex flex-col justify-between border border-slate-100">
               <div className="space-y-2">
-                <div className="flex justify-between text-[10px] text-slate-500 font-semibold">
+                <div className="flex justify-between text-[11px] text-slate-500 font-semibold">
                   <span>From: Santali</span>
                   <span>To: Hindi</span>
                 </div>
@@ -466,11 +466,11 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
                   जोहार, सागुनदाराम!
                 </div>
 
-                <div className="w-full py-1 bg-rose-600 text-white rounded-lg text-[10px] font-bold text-center">
+                <div className="w-full py-1 bg-rose-600 text-white rounded-lg text-[11px] font-bold text-center">
                   Translate
                 </div>
 
-                <div className="p-2.5 bg-rose-50 rounded-xl border border-rose-200 text-[10px] space-y-1">
+                <div className="p-2.5 bg-rose-50 rounded-xl border border-rose-200 text-[11px] space-y-1">
                   <span className="font-bold text-rose-900 block">Translation Result:</span>
                   <p className="font-bold text-slate-900">नमस्ते, आपका हार्दिक स्वागत है।</p>
                   <p className="font-semibold text-rose-800">जोहार, सागुनदाराम!</p>

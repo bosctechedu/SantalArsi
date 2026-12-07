@@ -226,7 +226,7 @@ export const SantaliQrWordCards: React.FC = () => {
               className="bg-white border-2 border-slate-300 rounded-2xl p-5 shadow-xs flex items-center justify-between gap-4 break-inside-avoid"
             >
               <div className="space-y-1 min-w-0">
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                <div className="flex items-center gap-1.5 text-[12px] font-semibold text-slate-500">
                   <QrCode className="w-3.5 h-3.5 text-amber-700" />
                   <span>संताली देवनागरी लिपि · {w.category || 'vocabulary'}</span>
                 </div>
@@ -258,11 +258,11 @@ export const SantaliQrWordCards: React.FC = () => {
                   className="w-28 h-28 rounded-lg border border-slate-200"
                 />
               ) : (
-                <div className="w-28 h-28 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center text-[10px] text-slate-400">
+                <div className="w-28 h-28 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center text-[11px] text-slate-400">
                   QR...
                 </div>
               )}
-              <span className="text-[10px] font-semibold text-slate-500 mt-1">उच्चारण हेतु स्कैन करें</span>
+              <span className="text-[11px] font-semibold text-slate-500 mt-1">उच्चारण हेतु स्कैन करें</span>
             </div>
             </div>
           );
