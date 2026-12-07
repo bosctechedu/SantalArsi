@@ -1,6 +1,6 @@
 interface KVNamespaceLike {
   get(key: string): Promise<string | null>;
-  put(key: string, value: string): Promise<void>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
   delete?(key: string): Promise<void>;
 }
 
@@ -76,7 +76,9 @@ interface AdminOperatorRecord {
   id: string;
   operatorId: string;
   name: string;
-  passcode: string;
+  passcode: string; // legacy plain text; always '' for new/updated records
+  passcodeHash?: string;
+  passcodeSalt?: string;
   roleLabel: string;
   isActive: boolean;
   createdBy: string;
@@ -190,6 +192,64 @@ async function readAdminToken(
   } catch {
     return null;
   }
+}
+
+// ═══ Login attempt limits (KV counters that expire after 15 minutes) ═══
+const LOGIN_WINDOW_SECONDS = 15 * 60;
+const LOGIN_MAX_PER_IP = 5;
+const LOGIN_MAX_PER_ACCOUNT = 20;
+const LOGIN_LOCK_MESSAGE =
+  'बहुत बार गलत पासवर्ड डाला गया। सुरक्षा के लिए 15 मिनट बाद दोबारा कोशिश करें।';
+
+function loginFailKeys(request: Request, scope: string, account: string): string[] {
+  const ip = (request.headers.get('cf-connecting-ip') || 'unknown').trim();
+  const acc = account.trim().toLowerCase() || 'none';
+  return [`login_fail:${scope}:ip:${ip}:${acc}`, `login_fail:${scope}:acct:${acc}`];
+}
+
+async function readCount(env: CloudflareEnv, key: string): Promise<number> {
+  if (!env.HOR_KATHA_KV) return 0;
+  try {
+    return Number((await env.HOR_KATHA_KV.get(key)) || '0') || 0;
+  } catch {
+    return 0;
+  }
+}
+
+async function isLoginLocked(env: CloudflareEnv, request: Request, scope: string, account: string): Promise<boolean> {
+  const [ipKey, acctKey] = loginFailKeys(request, scope, account);
+  const [ipCount, acctCount] = await Promise.all([readCount(env, ipKey), readCount(env, acctKey)]);
+  return ipCount >= LOGIN_MAX_PER_IP || acctCount >= LOGIN_MAX_PER_ACCOUNT;
+}
+
+async function recordLoginFail(env: CloudflareEnv, request: Request, scope: string, account: string): Promise<void> {
+  if (!env.HOR_KATHA_KV) return;
+  const keys = loginFailKeys(request, scope, account);
+  await Promise.all(
+    keys.map(async (key) => {
+      const next = (await readCount(env, key)) + 1;
+      try {
+        await env.HOR_KATHA_KV!.put(key, String(next), { expirationTtl: LOGIN_WINDOW_SECONDS });
+      } catch {
+        // ignore
+      }
+    })
+  );
+}
+
+async function clearLoginFail(env: CloudflareEnv, request: Request, scope: string, account: string): Promise<void> {
+  if (!env.HOR_KATHA_KV) return;
+  const [ipKey] = loginFailKeys(request, scope, account);
+  try {
+    await env.HOR_KATHA_KV.delete?.(ipKey);
+  } catch {
+    // ignore
+  }
+}
+
+function publicOperator(op: AdminOperatorRecord) {
+  const { passcode: _p, passcodeHash: _h, passcodeSalt: _s, ...rest } = op;
+  return { ...rest, passcode: '' };
 }
 
 async function isSuperAdminReq(request: Request, env: CloudflareEnv): Promise<boolean> {
@@ -1055,7 +1115,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
       return jsonResponse({ error: 'Only Super Admin (bosctechedu@gmail.com) can access operators.' }, 403);
     }
     const store = await loadStore(env);
-    return jsonResponse({ success: true, operators: store.operators || [] });
+    return jsonResponse({ success: true, operators: (store.operators || []).map(publicOperator) });
   }
 
   // STRICTLY Super Admin (bosctechedu@gmail.com) ONLY: Create or Update Operator
@@ -1085,24 +1145,36 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
       const idx = list.findIndex((op) => op.id === id);
       if (idx !== -1) {
         const existing = list[idx];
+        if (passcode && passcode.length < 6) {
+          return jsonResponse({ error: 'पासकोड कम से कम 6 अक्षरों का होना चाहिए।' }, 400);
+        }
         const nextOp: AdminOperatorRecord = {
           ...existing,
           name: name || existing.name,
-          passcode: passcode && passcode.length >= 4 ? passcode : existing.passcode,
           roleLabel: body.roleLabel ? roleLabel : existing.roleLabel,
           isActive,
           updatedAt: Date.now()
         };
+        if (passcode) {
+          const digest = await hashSecretWithSalt(passcode);
+          nextOp.passcode = '';
+          nextOp.passcodeHash = digest.hash;
+          nextOp.passcodeSalt = digest.salt;
+        }
         list[idx] = nextOp;
         store.operators = list;
         await saveStore(env, store);
-        return jsonResponse({ success: true, operator: nextOp, operators: list });
+        return jsonResponse({
+          success: true,
+          operator: publicOperator(nextOp),
+          operators: list.map(publicOperator)
+        });
       }
     }
 
-    if (!operatorId || operatorId.length < 3 || !name || passcode.length < 4) {
+    if (!operatorId || operatorId.length < 3 || !name || passcode.length < 6) {
       return jsonResponse(
-        { error: 'Operator ID (min 3 chars), Name, and Passcode (min 4 chars) are required.' },
+        { error: 'ऑपरेटर ID (कम से कम 3 अक्षर), नाम और पासकोड (कम से कम 6 अक्षर) अनिवार्य हैं।' },
         400
       );
     }
@@ -1112,11 +1184,14 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
     }
 
     const now = Date.now();
+    const passDigest = await hashSecretWithSalt(passcode);
     const created: AdminOperatorRecord = {
       id: id || `op_${now}_${Math.random().toString(36).slice(2, 6)}`,
       operatorId,
       name,
-      passcode,
+      passcode: '',
+      passcodeHash: passDigest.hash,
+      passcodeSalt: passDigest.salt,
       roleLabel,
       isActive,
       createdBy: SUPER_ADMIN_EMAIL,
@@ -1125,7 +1200,11 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
     };
     store.operators = [created, ...list];
     await saveStore(env, store);
-    return jsonResponse({ success: true, operator: created, operators: store.operators });
+    return jsonResponse({
+      success: true,
+      operator: publicOperator(created),
+      operators: store.operators.map(publicOperator)
+    });
   }
 
   // STRICTLY Super Admin (bosctechedu@gmail.com) ONLY: Delete Operator
@@ -1138,7 +1217,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
     const store = await loadStore(env);
     store.operators = (store.operators || []).filter((op) => op.id !== id);
     await saveStore(env, store);
-    return jsonResponse({ success: true, operators: store.operators });
+    return jsonResponse({ success: true, operators: store.operators.map(publicOperator) });
   }
 
   // Operator Login Verification (Admin-created active Operators only)
@@ -1149,13 +1228,32 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
     if (!cleanId || !cleanPass || cleanId === SUPER_ADMIN_EMAIL) {
       return jsonResponse({ error: 'Invalid Operator ID or Passcode.' }, 401);
     }
+    if (await isLoginLocked(env, request, 'operator', cleanId)) {
+      return jsonResponse({ error: LOGIN_LOCK_MESSAGE }, 429);
+    }
     const store = await loadStore(env);
-    const found = (store.operators || []).find(
-      (op) => op.operatorId.toLowerCase() === cleanId && op.passcode === cleanPass
-    );
-    if (!found) {
+    const candidate = (store.operators || []).find((op) => op.operatorId.toLowerCase() === cleanId);
+    let passOk = false;
+    if (candidate?.passcodeHash && candidate.passcodeSalt) {
+      const digest = await hashSecretWithSalt(cleanPass, candidate.passcodeSalt);
+      passOk = constantTimeEqual(digest.hash, candidate.passcodeHash);
+    } else if (candidate?.passcode) {
+      passOk = constantTimeEqual(candidate.passcode, cleanPass);
+      if (passOk) {
+        // Move this old plain-text passcode to a salted hash
+        const digest = await hashSecretWithSalt(cleanPass);
+        candidate.passcode = '';
+        candidate.passcodeHash = digest.hash;
+        candidate.passcodeSalt = digest.salt;
+        await saveStore(env, store);
+      }
+    }
+    if (!candidate || !passOk) {
+      await recordLoginFail(env, request, 'operator', cleanId);
       return jsonResponse({ error: 'Invalid Operator ID or Passcode.' }, 401);
     }
+    await clearLoginFail(env, request, 'operator', cleanId);
+    const found = candidate;
     if (!found.isActive) {
       return jsonResponse(
         { error: 'यह ऑपरेटर खाता मुख्य एडमिन द्वारा अस्थायी रूप से बंद किया गया है।' },
@@ -1470,14 +1568,19 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
     if (cleanEmail !== SUPER_ADMIN_EMAIL || !cleanPassword) {
       return jsonResponse({ error: `केवल ${SUPER_ADMIN_EMAIL} और सही पासवर्ड मान्य है।` }, 401);
     }
+    if (await isLoginLocked(env, request, 'super', SUPER_ADMIN_EMAIL)) {
+      return jsonResponse({ error: LOGIN_LOCK_MESSAGE }, 429);
+    }
 
     const store = await loadStore(env);
     const auth = store.adminAuth;
     if (auth?.passwordHash && auth?.passwordSalt) {
       const candidate = await hashSecretWithSalt(cleanPassword, auth.passwordSalt);
       if (!constantTimeEqual(candidate.hash, auth.passwordHash)) {
+        await recordLoginFail(env, request, 'super', SUPER_ADMIN_EMAIL);
         return jsonResponse({ error: 'अमान्य Super Admin पासवर्ड।' }, 401);
       }
+      await clearLoginFail(env, request, 'super', SUPER_ADMIN_EMAIL);
       return jsonResponse({
         success: true,
         adminToken: await issueAdminToken(env, 'super_admin', SUPER_ADMIN_EMAIL),
@@ -1489,6 +1592,7 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
 
     const defaultPass = (env.DEFAULT_ADMIN_PASSWORD || 'admin123').trim();
     if (!constantTimeEqual(cleanPassword, defaultPass)) {
+      await recordLoginFail(env, request, 'super', SUPER_ADMIN_EMAIL);
       return jsonResponse({ error: 'अमान्य Super Admin पासवर्ड।' }, 401);
     }
 

@@ -413,7 +413,11 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     if (!didMountStorageRef.current) return;
-    safeSaveToStorage('hor_katha_admin_operators_v1', operators);
+    // Never keep operator passcodes in browser storage
+    safeSaveToStorage(
+      'hor_katha_admin_operators_v1',
+      operators.map((o) => ({ ...o, passcode: '' }))
+    );
   }, [operators]);
 
   useEffect(() => {
@@ -612,7 +616,11 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // 2. Admin-created active Operators only (local store check)
     const matchedOp = operators.find(
-      (op) => op.isActive && op.operatorId.toLowerCase() === inputId && op.passcode === inputPass
+      (op) =>
+        op.isActive &&
+        Boolean(op.passcode) &&
+        op.operatorId.toLowerCase() === inputId &&
+        op.passcode === inputPass
     );
     if (matchedOp) {
       setAdminRole('operator');
@@ -1036,10 +1044,10 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         message: 'मुख्य एडमिन ईमेल (bosctechedu@gmail.com) को ऑपरेटर ID के रूप में नहीं बनाया जा सकता।'
       };
     }
-    if (cleanOpId.length < 3 || !cleanName || cleanPass.length < 4) {
+    if (cleanOpId.length < 3 || !cleanName || cleanPass.length < 6) {
       return {
         success: false,
-        message: 'ऑपरेटर ID (कम से कम 3 अक्षर), नाम और पासवर्ड (कम से कम 4 अक्षर) अनिवार्य हैं।'
+        message: 'ऑपरेटर ID (कम से कम 3 अक्षर), नाम और पासवर्ड (कम से कम 6 अक्षर) अनिवार्य हैं।'
       };
     }
     if (operators.some((op) => op.operatorId.toLowerCase() === cleanOpId.toLowerCase())) {
@@ -1113,7 +1121,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       ...existing,
       ...updates,
       passcode:
-        updates.passcode && updates.passcode.trim().length >= 4
+        updates.passcode && updates.passcode.trim().length >= 6
           ? updates.passcode.trim()
           : existing.passcode,
       updatedAt: Date.now()

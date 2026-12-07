@@ -4846,7 +4846,7 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                     </div>
                     <div>
                       <label className="text-[12px] font-bold text-slate-600 block mb-1">
-                        पासकोड / पिन (न्यूनतम 4 अक्षर) *
+                        पासकोड / पिन (न्यूनतम 6 अक्षर) *
                       </label>
                       <input
                         type="text"
@@ -4970,14 +4970,14 @@ export const AdminMasterStudio: React.FC<{ onClose?: () => void; initialTab?: Ad
                               type="text"
                               value={editingOpNewPass}
                               onChange={(e) => setEditingOpNewPass(e.target.value)}
-                              placeholder="नया पासकोड (न्यूनतम 4 अक्षर)..."
+                              placeholder="नया पासकोड (न्यूनतम 6 अक्षर)..."
                               className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-slate-50"
                             />
                             <button
                               type="button"
                               onClick={async () => {
-                                if (editingOpNewPass.trim().length < 4) {
-                                  showNotification('पासकोड कम से कम 4 अक्षरों का होना चाहिए।');
+                                if (editingOpNewPass.trim().length < 6) {
+                                  showNotification('पासकोड कम से कम 6 अक्षरों का होना चाहिए।');
                                   return;
                                 }
                                 await updateOperator(op.id, { passcode: editingOpNewPass.trim() });
