@@ -75,7 +75,7 @@ function isAdminSession(): boolean {
 }
 
 let toastTimer = 0;
-function showToast(text: string, ok: boolean): void {
+function showToast(text: string, ok: boolean, action?: { label: string; run: () => void }): void {
   if (typeof document === 'undefined') return;
   let el = document.getElementById('bosc-shared-toast');
   if (!el) {
@@ -85,16 +85,119 @@ function showToast(text: string, ok: boolean): void {
     el.style.cssText =
       'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483000;' +
       'padding:8px 14px;border-radius:10px;font:600 13px system-ui,sans-serif;color:#fff;' +
-      'box-shadow:0 6px 20px rgba(0,0,0,.18);pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center';
+      'box-shadow:0 6px 20px rgba(0,0,0,.18);transition:opacity .25s;max-width:92vw;text-align:center;' +
+      'display:flex;align-items:center;gap:10px';
     document.body.appendChild(el);
   }
-  el.textContent = text;
+  el.textContent = '';
+  const span = document.createElement('span');
+  span.textContent = text;
+  el.appendChild(span);
+  if (action) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = action.label;
+    btn.style.cssText =
+      'background:#fff;color:#065f46;border:0;border-radius:8px;padding:4px 10px;font:700 12px system-ui,sans-serif;cursor:pointer';
+    btn.onclick = () => {
+      if (el) {
+        el.style.opacity = '0';
+        el.style.pointerEvents = 'none';
+      }
+      action.run();
+    };
+    el.appendChild(btn);
+  }
+  el.style.pointerEvents = action ? 'auto' : 'none';
   el.style.background = ok ? '#047857' : '#b91c1c';
   el.style.opacity = '1';
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => {
-    if (el) el.style.opacity = '0';
-  }, ok ? 1800 : 5000);
+    if (el) {
+      el.style.opacity = '0';
+      el.style.pointerEvents = 'none';
+    }
+  }, action ? 8000 : ok ? 1800 : 5000);
+}
+
+/** Friendly Hindi name for a shared dataset key */
+export function sharedKeyLabel(key: string): string {
+  const named: Record<string, string> = {
+    hor_katha_inline_overrides: 'पेज पर बदला गया लिखा text',
+    hor_katha_custom_blocks: 'जोड़े गए content blocks',
+    hor_katha_hidden_blocks: 'छिपाए गए blocks',
+    hor_katha_image_overrides: 'बदली गई फ़ोटो',
+    hor_katha_hero_config: 'Home banner',
+    hor_katha_quiz_db: 'Quiz प्रश्न',
+    hor_katha_word_patches_v1: 'शब्दकोश के शब्द'
+  };
+  if (named[key]) return named[key];
+  return key.replace(/^hor_katha_/, '').replace(/_(db|v\d+)$/g, '').replace(/_/g, ' ');
+}
+
+function applyRestoredRaw(key: string, raw: string, updatedAt: number): void {
+  applyingServerData = true;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && parsed.__boscReset === true) localStorage.removeItem(key);
+    else localStorage.setItem(key, raw);
+  } catch {
+    // ignore
+  } finally {
+    applyingServerData = false;
+  }
+  const meta = getMeta();
+  meta[key] = updatedAt;
+  writeJson(META_KEY, meta);
+  window.dispatchEvent(new CustomEvent('bosc-shared-content-updated'));
+}
+
+/** Undo: { at } = that version, nothing = the version before the last save; original = app's own content */
+export async function restoreSharedKey(key: string, opts: { at?: number; original?: boolean } = {}): Promise<boolean> {
+  try {
+    window.clearTimeout(timers[key]);
+    setPending(getPending().filter((k) => k !== key));
+    const res = await fetch('/api/admin/shared-restore', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, ...opts })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data?.success) {
+      showToast(data?.error || 'वापस नहीं हो सका, दोबारा कोशिश करें।', false);
+      return false;
+    }
+    applyRestoredRaw(key, String(data.raw), Number(data.updatedAt) || Date.now());
+    showToast(opts.original ? '✓ मूल रूप में वापस, सबके लिए' : '✓ पिछला रूप वापस, सबके लिए', true);
+    return true;
+  } catch {
+    showToast('इंटरनेट नहीं है, वापस नहीं हो सका।', false);
+    return false;
+  }
+}
+
+export async function fetchSharedHistory(key: string): Promise<{ at: number; size: number; original: boolean }[]> {
+  try {
+    const res = await fetch(`/api/admin/shared-history?key=${encodeURIComponent(key)}`, { cache: 'no-store' });
+    const data = await res.json().catch(() => ({}));
+    return res.ok && Array.isArray(data?.history) ? data.history : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchSharedIndex(): Promise<Record<string, number>> {
+  try {
+    const res = await fetch('/api/shared-content', { cache: 'no-store' });
+    const data = await res.json().catch(() => ({}));
+    return data?.keys || {};
+  } catch {
+    return {};
+  }
+}
+
+export function isAdminActive(): boolean {
+  return isAdminSession();
 }
 
 // Replace large inline data:image strings with uploaded server image URLs
@@ -158,7 +261,12 @@ async function pushKey(key: string, silent = false): Promise<boolean> {
     meta[key] = Number(data.updatedAt) || Date.now();
     writeJson(META_KEY, meta);
     setPending(getPending().filter((k) => k !== key));
-    if (!silent) showToast('✓ सबके लिए सेव हो गया', true);
+    if (!silent && !data.unchanged) {
+      showToast('✓ सबके लिए सेव हो गया', true, {
+        label: '↶ Undo',
+        run: () => void restoreSharedKey(key)
+      });
+    }
     return true;
   } catch {
     if (!silent) showToast('सबके लिए सेव नहीं हुआ, इंटरनेट आने पर फिर से कोशिश होगी।', false);
@@ -223,8 +331,12 @@ export async function syncSharedContent(): Promise<boolean> {
       for (const item of results) {
         if (!item) continue;
         try {
-          JSON.parse(item.raw);
-          localStorage.setItem(item.k, item.raw);
+          const parsed = JSON.parse(item.raw);
+          if (parsed && typeof parsed === 'object' && parsed.__boscReset === true) {
+            localStorage.removeItem(item.k);
+          } else {
+            localStorage.setItem(item.k, item.raw);
+          }
           meta[item.k] = serverKeys[item.k];
           any = true;
         } catch {

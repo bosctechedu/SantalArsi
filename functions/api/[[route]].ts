@@ -145,6 +145,41 @@ function isSharedContentKey(key: string): boolean {
   ].includes(key);
 }
 
+const SHARED_HISTORY_PREFIX = 'shared_hist:';
+const SHARED_RESET_RAW = '{"__boscReset":true}';
+const SHARED_HISTORY_MAX = 20;
+const SHARED_HISTORY_MAX_BYTES = 18 * 1024 * 1024;
+
+type SharedHistoryEntry = { at: number; raw: string | null };
+
+async function loadSharedHistory(env: CloudflareEnv, key: string): Promise<SharedHistoryEntry[]> {
+  if (!env.HOR_KATHA_KV) return [];
+  try {
+    const raw = await env.HOR_KATHA_KV.get(SHARED_HISTORY_PREFIX + key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+// Keeps the value that is about to be replaced (null / reset = app's original content)
+async function pushSharedHistory(env: CloudflareEnv, key: string, previousRaw: string | null): Promise<void> {
+  if (!env.HOR_KATHA_KV) return;
+  const prev = previousRaw === SHARED_RESET_RAW ? null : previousRaw;
+  const hist = await loadSharedHistory(env, key);
+  const next: SharedHistoryEntry[] = [{ at: Date.now(), raw: prev }];
+  let bytes = prev ? prev.length : 0;
+  for (const h of hist) {
+    if (next.length >= SHARED_HISTORY_MAX) break;
+    const size = h.raw ? h.raw.length : 0;
+    if (bytes + size > SHARED_HISTORY_MAX_BYTES) break;
+    bytes += size;
+    next.push(h);
+  }
+  await env.HOR_KATHA_KV.put(SHARED_HISTORY_PREFIX + key, JSON.stringify(next));
+}
+
 async function loadSharedIndex(env: CloudflareEnv): Promise<{ version: number; keys: Record<string, number> }> {
   if (!env.HOR_KATHA_KV) return { version: 0, keys: {} };
   try {
@@ -687,6 +722,12 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
     if (!isSharedContentKey(key)) return jsonResponse({ error: 'यह डेटा साझा नहीं किया जा सकता।' }, 400);
     const raw = JSON.stringify(body.value === undefined ? null : body.value);
     if (raw.length > 20 * 1024 * 1024) return jsonResponse({ error: 'डेटा बहुत बड़ा है।' }, 413);
+    const previous = await env.HOR_KATHA_KV.get(SHARED_CONTENT_PREFIX + key);
+    if (previous === raw) {
+      const idx = await loadSharedIndex(env);
+      return jsonResponse({ success: true, key, updatedAt: idx.keys[key] || Date.now(), version: idx.version, unchanged: true });
+    }
+    await pushSharedHistory(env, key, previous);
     await env.HOR_KATHA_KV.put(SHARED_CONTENT_PREFIX + key, raw);
     const index = await loadSharedIndex(env);
     const now = Date.now();
@@ -694,6 +735,56 @@ export async function onRequest(context: PagesEventContext): Promise<Response> {
     index.version = now;
     await env.HOR_KATHA_KV.put(SHARED_INDEX_KEY, JSON.stringify(index));
     return jsonResponse({ success: true, key, updatedAt: now, version: index.version });
+  }
+
+  // Change history of one shared key (newest first) — for Undo / पहले जैसा करें
+  if (path === '/api/admin/shared-history' && method === 'GET') {
+    const store = await loadStore(env);
+    if (!(await isEditorialAdminReq(request, store, env))) {
+      return jsonResponse({ error: 'लॉगिन की अवधि समाप्त हो गई है। कृपया दोबारा Admin लॉगिन करें।' }, 403);
+    }
+    const key = String(url.searchParams.get('key') || '');
+    if (!isSharedContentKey(key)) return jsonResponse({ error: 'गलत key' }, 400);
+    const hist = await loadSharedHistory(env, key);
+    return jsonResponse({
+      success: true,
+      key,
+      history: hist.map((h) => ({ at: h.at, size: h.raw === null ? 0 : h.raw.length, original: h.raw === null }))
+    });
+  }
+
+  // Restore: { key, at } = go back to that saved version; { key, original: true } = app's own original content
+  if (path === '/api/admin/shared-restore' && method === 'POST') {
+    const store = await loadStore(env);
+    if (!(await isEditorialAdminReq(request, store, env))) {
+      return jsonResponse({ error: 'लॉगिन की अवधि समाप्त हो गई है। कृपया दोबारा Admin लॉगिन करें।' }, 403);
+    }
+    if (!env.HOR_KATHA_KV) return jsonResponse({ error: 'Server storage उपलब्ध नहीं है।' }, 503);
+    const body = await parseJsonBody(request);
+    const key = String(body.key || '');
+    if (!isSharedContentKey(key)) return jsonResponse({ error: 'गलत key' }, 400);
+    const current = await env.HOR_KATHA_KV.get(SHARED_CONTENT_PREFIX + key);
+    let target: string | null = null;
+    if (body.original === true) {
+      target = null;
+    } else {
+      const hist = await loadSharedHistory(env, key);
+      const at = Number(body.at);
+      const entry = at ? hist.find((h) => h.at === at) : hist[0];
+      if (!entry) return jsonResponse({ error: 'पिछला बदलाव नहीं मिला।' }, 404);
+      target = entry.raw;
+    }
+    const stored = target === null ? SHARED_RESET_RAW : target;
+    if (current !== stored) {
+      await pushSharedHistory(env, key, current);
+      await env.HOR_KATHA_KV.put(SHARED_CONTENT_PREFIX + key, stored);
+    }
+    const index = await loadSharedIndex(env);
+    const now = Date.now();
+    index.keys[key] = now;
+    index.version = now;
+    await env.HOR_KATHA_KV.put(SHARED_INDEX_KEY, JSON.stringify(index));
+    return jsonResponse({ success: true, key, updatedAt: now, raw: stored });
   }
 
   if (path === '/api/admin/content-img' && method === 'POST') {

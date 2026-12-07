@@ -6,6 +6,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { isChunkLoadError, recoverFromChunkError } from './utils/chunkRecovery';
 import { installAdminTokenFetch } from './utils/adminTokenFetch';
 import { startSharedContentSync } from './utils/sharedContent';
+import { SharedHistoryButton } from './components/SharedHistoryButton';
 import { useEffect, useState } from 'react';
 
 installAdminTokenFetch();
@@ -19,7 +20,12 @@ function SharedContentRoot() {
     window.addEventListener('bosc-shared-content-updated', onUpdate);
     return () => window.removeEventListener('bosc-shared-content-updated', onUpdate);
   }, []);
-  return <App key={rev} />;
+  return (
+    <>
+      <App key={rev} />
+      <SharedHistoryButton />
+    </>
+  );
 }
 
 if (typeof window !== 'undefined') {
