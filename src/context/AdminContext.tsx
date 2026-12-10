@@ -1258,7 +1258,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             const extra: SantaliWord[] = [];
             const rows: string[][] = Array.isArray(data?.rows) ? data.rows : [];
             for (let i = 0; i < rows.length; i++) {
-              const [w, dv, ipa, pos, hi, en, exS, exH] = rows[i];
+              const [w, dv, ipa, pos, hi, en, exS, exH, hiA] = rows[i];
               const k = (w || '').trim().toLowerCase();
               if (!k || seen.has(k)) continue;
               seen.add(k);
@@ -1269,6 +1269,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 phonetic: ipa || '',
                 partOfSpeech: pos || '',
                 meaningHindi: hi || '',
+                meaningHindiAuto: hiA === '1' && !!hi,
                 meaningEnglish: en || '',
                 exampleSantali: exS || '',
                 exampleHindi: exH && /[\u0900-\u097F]/.test(exH) ? exH : '',

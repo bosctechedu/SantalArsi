@@ -7,6 +7,8 @@ export interface SantaliWord {
   phonetic: string;
   partOfSpeech: string;
   meaningHindi: string;
+  /** हिन्दी अर्थ English अर्थ से अनुवाद किया गया है (जाँच बाकी) */
+  meaningHindiAuto?: boolean;
   meaningEnglish: string;
   exampleSantali: string;
   exampleHindi: string;

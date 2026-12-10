@@ -765,6 +765,9 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                   <p className="text-sm font-semibold text-slate-800">
                     {selectedWord.meaningHindi || <span className="text-slate-400 font-normal">अभी हिन्दी अर्थ नहीं जोड़ा गया</span>}
                   </p>
+                  {selectedWord.meaningHindi && selectedWord.meaningHindiAuto && (
+                    <span className="mt-1 inline-block text-[10.5px] font-semibold text-slate-500 bg-slate-100 rounded px-1.5 py-0.5" title="यह हिन्दी अर्थ English अर्थ से अनुवाद किया गया है">English से अनुवाद</span>
+                  )}
                 </div>
               </div>
 
