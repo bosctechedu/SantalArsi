@@ -4,6 +4,7 @@ import { useAdmin } from '../context/AdminContext';
 import { useUserAuth } from '../context/UserAuthContext';
 import { OfflineIndicator } from './OfflineIndicator';
 import { HeaderReaderControls } from './GlobalTextReaderBar';
+import { UpdateInfoButton } from './UpdateInfoModal';
 import {
   Monitor,
   Smartphone,
@@ -112,6 +113,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 Santali Platform · 154 Modules · Offline Ready
               </span>
             </div>
+            <UpdateInfoButton />
           </div>
         </div>
 
