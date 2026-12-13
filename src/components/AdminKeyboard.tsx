@@ -97,6 +97,25 @@ function mapHardware(lang: Lang, e: KeyboardEvent, el: Field): string | null {
   return out;
 }
 
+// Field-aware language: Hindi/Devanagari fields get Devanagari, English/Roman/Phonetic fields stay plain.
+function fieldHint(el: Field): string {
+  const h = el as HTMLElement;
+  const forced = h.getAttribute('data-kb'); if (forced) return 'kb:' + forced;
+  let txt = (h.getAttribute('aria-label') || '') + ' ' + (h.getAttribute('name') || '');
+  const id = h.id; if (id) { const l = document.querySelector(`label[for="${CSS.escape(id)}"]`); if (l) txt += ' ' + l.textContent; }
+  const box = h.parentElement; const lab = box?.querySelector('label') || box?.parentElement?.querySelector(':scope > label');
+  if (lab) txt += ' ' + lab.textContent;
+  return txt;
+}
+function effectiveLang(sel: Lang, el: Field): Lang {
+  const t = fieldHint(el);
+  if (t.startsWith('kb:')) return t.slice(3) as Lang;
+  if (/english|roman|phonetic|email|password|url|link|example/i.test(t)) return 'english';
+  if (/हिन्दी|हिंदी|hindi/i.test(t)) return 'hindi-dev';
+  if (/देवनागरी|devanagari/i.test(t)) return sel === 'hindi-dev' ? 'hindi-dev' : 'santali-dev';
+  return sel;
+}
+
 export function AdminKeyboard() {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('sa_admin_kb_lang') as Lang) || 'olchiki');
@@ -123,7 +142,9 @@ export function AdminKeyboard() {
       if (e.ctrlKey || e.metaKey || e.isComposing) return;
       const t = e.target as Element;
       if (!isTypable(t)) return;
-      const out = mapHardware(lang, e, t);
+      const L = effectiveLang(lang, t);
+      if (L === 'english') return;
+      const out = mapHardware(L, e, t);
       if (!out) return;
       e.preventDefault();
       e.stopPropagation();
