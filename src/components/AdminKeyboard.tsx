@@ -64,6 +64,39 @@ function edit(el: Field, key: string) {
   requestAnimationFrame(() => { try { el.setSelectionRange(pos, pos); } catch { /* ignore */ } });
 }
 
+
+// Physical key (e.code) -> US-QWERTY char, so mapping works on any OS keyboard layout.
+const US: Record<string, [string, string]> = {
+  Backquote: ['`', '~'], Minus: ['-', '_'], Equal: ['=', '+'], BracketLeft: ['[', '{'], BracketRight: [']', '}'],
+  Backslash: ['\\', '|'], Semicolon: [';', ':'], Quote: ["'", '"'], Comma: [',', '<'], Period: ['.', '>'], Slash: ['/', '?'],
+  Digit1: ['1', '!'], Digit2: ['2', '@'], Digit3: ['3', '#'], Digit4: ['4', '$'], Digit5: ['5', '%'],
+  Digit6: ['6', '^'], Digit7: ['7', '&'], Digit8: ['8', '*'], Digit9: ['9', '('], Digit0: ['0', ')'],
+};
+function usChar(e: KeyboardEvent): string | null {
+  const c = e.code;
+  if (/^Key[A-Z]$/.test(c)) { const l = c.slice(3); return e.shiftKey !== e.getModifierState('CapsLock') ? l : l.toLowerCase(); }
+  const u = US[c]; return u ? u[e.shiftKey ? 1 : 0] : null;
+}
+const MATRA_TO_VOWEL: Record<string, string> = { 'ा': 'आ', 'ि': 'इ', 'ी': 'ई', 'ु': 'उ', 'ू': 'ऊ', 'े': 'ए', 'ै': 'ऐ', 'ो': 'ओ', 'ौ': 'औ', 'ृ': 'ऋ' };
+const isDevConsonant = (ch: string) => /[\u0915-\u0939\u0958-\u095F\u093C]/.test(ch);
+function prevChar(el: Field): string {
+  if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+    const s = el.selectionStart ?? el.value.length; return el.value.slice(Math.max(0, s - 1), s);
+  }
+  return '';
+}
+function mapHardware(lang: Lang, e: KeyboardEvent, el: Field): string | null {
+  const ch = usChar(e); if (!ch) return null;
+  const hw = (kb as any).hw;
+  if (lang === 'roman') return e.altKey ? (hw.ro[ch] ?? null) : null;
+  if (e.altKey) return null;
+  if (lang === 'olchiki') return hw.ol[ch] ?? null;
+  let out: string | undefined = hw.dev[ch];
+  if (!out) return null;
+  if (MATRA_TO_VOWEL[out] && !isDevConsonant(prevChar(el))) out = MATRA_TO_VOWEL[out];
+  return out;
+}
+
 export function AdminKeyboard() {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('sa_admin_kb_lang') as Lang) || 'olchiki');
@@ -82,6 +115,24 @@ export function AdminKeyboard() {
     return () => document.removeEventListener('focusin', onFocus);
   }, []);
   useEffect(() => { localStorage.setItem('sa_admin_kb_lang', lang); }, [lang]);
+
+  // Hardware keyboard -> selected language (while the panel is open)
+  useEffect(() => {
+    if (!open || lang === 'english') return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.isComposing) return;
+      const t = e.target as Element;
+      if (!isTypable(t)) return;
+      const out = mapHardware(lang, e, t);
+      if (!out) return;
+      e.preventDefault();
+      e.stopPropagation();
+      target.current = t;
+      edit(t, out);
+    };
+    document.addEventListener('keydown', onKey, true);
+    return () => document.removeEventListener('keydown', onKey, true);
+  }, [open, lang]);
 
   const press = (k: string) => {
     if (k === 'SHIFT') { setShift(s => !s); return; }
@@ -120,7 +171,7 @@ export function AdminKeyboard() {
             <span className="mx-1 text-slate-400">|</span>
             <button type="button" onMouseDown={keep} onClick={() => setView(v => v === 'keys' ? 'chars' : 'keys')}
               className="rounded bg-white px-2 py-1 text-sm text-slate-800 dark:bg-slate-800 dark:text-slate-100">{view === 'keys' ? 'सभी अक्षर' : 'कीबोर्ड'}</button>
-            <span className="ml-auto text-xs text-slate-500">HorKathaSuite Keyboard</span>
+            <span className="ml-auto text-xs text-slate-500">{lang === 'english' ? 'HorKathaSuite Keyboard' : lang === 'roman' ? 'Laptop keyboard: Alt + key = ā ṛ ñ …' : 'Laptop keyboard से भी इसी भाषा में type होगा'}</span>
             <button type="button" onMouseDown={keep} onClick={() => setOpen(false)} className="rounded bg-rose-600 px-2 py-1 text-sm text-white">✕</button>
           </div>
           {view === 'keys' ? (
