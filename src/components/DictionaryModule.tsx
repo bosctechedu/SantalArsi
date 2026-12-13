@@ -22,6 +22,8 @@ import {
   Mic
 } from 'lucide-react';
 
+const FORM_CATEGORY_IDS = ['relation', 'fruit', 'animal', 'food', 'body', 'nature', 'household', 'culture', 'action', 'others'];
+
 export const DICTIONARY_CATEGORY_TABS = [
   { id: 'all', labelSantali: 'सानाम', labelHindi: 'सभी', labelEnglish: 'All', icon: '🌟' },
   { id: 'relation', labelSantali: 'साग़य', labelHindi: 'नाते-रिश्ते', labelEnglish: 'Relations', icon: '👨‍👩‍👧‍👦' },
@@ -202,7 +204,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
       exampleSantali: formExampleSantali.trim() || `${formRoman} do adi bhage.`,
       exampleEnglish: formExampleEnglish.trim() || 'Usage example in sentence.',
       exampleHindi: formExampleHindi.trim() || 'वाक्य में प्रयोग।',
-      category: formCategory
+      category: formCategory.trim() || 'others'
     };
 
     if (modalMode === 'add') {
@@ -899,8 +901,8 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                     Category (वर्ग)
                   </label>
                   <select
-                    value={formCategory}
-                    onChange={(e) => setFormCategory(e.target.value)}
+                    value={FORM_CATEGORY_IDS.includes(formCategory) ? formCategory : '__custom'}
+                    onChange={(e) => setFormCategory(e.target.value === '__custom' ? '' : e.target.value)}
                     className="w-full p-2 border border-slate-300 rounded-lg"
                   >
                     <option value="relation">Relations (नाते-रिश्ते / साग़य)</option>
@@ -912,7 +914,19 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                     <option value="household">Household &amp; Tools (घरेलू वस्तुएं / ओड़ाक् सापाब)</option>
                     <option value="culture">Culture &amp; Festivals (संस्कृति / लाकचार)</option>
                     <option value="action">Actions &amp; Verbs (क्रिया / कामी)</option>
+                    <option value="others">Others (अन्य)</option>
+                    <option value="__custom">Custom… (मनचाहा लिखें)</option>
                   </select>
+                  {!FORM_CATEGORY_IDS.includes(formCategory) && (
+                    <input
+                      type="text"
+                      value={formCategory}
+                      onChange={(e) => setFormCategory(e.target.value)}
+                      placeholder="अपना वर्ग लिखें, जैसे: खेल / Sports"
+                      autoFocus
+                      className="w-full mt-2 p-2 border border-slate-300 rounded-lg"
+                    />
+                  )}
                 </div>
               </div>
 
