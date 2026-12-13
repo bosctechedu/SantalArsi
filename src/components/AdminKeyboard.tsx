@@ -120,7 +120,7 @@ export function AdminKeyboard() {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('sa_admin_kb_lang') as Lang) || 'olchiki');
   const [shift, setShift] = useState(false);
-  const [view, setView] = useState<'keys' | 'chars'>('keys');
+  const [view, setView] = useState<'keys' | 'chars' | 'mods' | 'guide'>('keys');
   const target = useRef<Field | null>(null);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -161,6 +161,22 @@ export function AdminKeyboard() {
       const t = e.target as Element;
       if (!isTypable(t)) return;
       const L = effectiveLang(lang, t);
+      if ((e.key === ' ' || e.key === 'Enter') && (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement)) {
+        const pos = t.selectionStart ?? 0;
+        if (pos === (t.selectionEnd ?? 0)) {
+          const m = t.value.slice(0, pos).match(/(^|\s)(\/[a-z]{2,4})$/);
+          const rep = m && (kb as any).shortcodes?.[m[2]]?.[L === 'english' ? 'english' : L];
+          if (m && rep) {
+            e.preventDefault(); e.stopPropagation();
+            const st = pos - m[2].length;
+            const out = rep.endsWith(' ') ? rep : rep + (e.key === ' ' ? ' ' : '');
+            setNativeValue(t, t.value.slice(0, st) + out + t.value.slice(pos));
+            requestAnimationFrame(() => { try { t.setSelectionRange(st + out.length, st + out.length); } catch { /* */ } });
+            if (e.key === 'Enter' && !rep.endsWith(' ')) return;
+            return;
+          }
+        }
+      }
       if (L === 'english') return;
       const out = mapHardware(L, e, t);
       if (!out) return;
@@ -221,8 +237,10 @@ export function AdminKeyboard() {
                 className={`rounded px-2 py-1 text-sm ${lang === l.id ? 'bg-indigo-600 text-white' : 'bg-white text-slate-800 dark:bg-slate-800 dark:text-slate-100'}`}>{l.label}</button>
             ))}
             <span className="mx-1 text-slate-400">|</span>
-            <button type="button" onMouseDown={keep} onClick={() => setView(v => v === 'keys' ? 'chars' : 'keys')}
-              className="rounded bg-white px-2 py-1 text-sm text-slate-800 dark:bg-slate-800 dark:text-slate-100">{view === 'keys' ? 'सभी अक्षर' : 'कीबोर्ड'}</button>
+            {([['keys', 'कीबोर्ड'], ['chars', 'सभी अक्षर'], ['mods', 'चिह्न व मात्राएँ'], ['guide', 'Mapping Guide']] as const).map(([v, t]) => (
+              <button key={v} type="button" onMouseDown={keep} onClick={() => setView(v)}
+                className={`rounded px-2 py-1 text-sm ${view === v ? 'bg-amber-500 text-white' : 'bg-white text-slate-800 dark:bg-slate-800 dark:text-slate-100'}`}>{t}</button>
+            ))}
             <span className="ml-auto text-xs text-slate-500">{lang === 'english' ? 'HorKathaSuite Keyboard' : lang === 'roman' ? 'Laptop keyboard: Alt + key = ā ṛ ñ …' : 'Laptop keyboard से भी इसी भाषा में type होगा'}</span>
             <button type="button" onMouseDown={keep} onClick={() => setOpen(false)} className="rounded bg-rose-600 px-2 py-1 text-sm text-white">✕</button>
           </div>
@@ -238,6 +256,39 @@ export function AdminKeyboard() {
                   ))}
                 </div>
               ))}
+            </div>
+          ) : view === 'mods' ? (
+            <div>
+              <div className="mb-1 text-sm font-semibold text-slate-700 dark:text-slate-200">{(kb as any).modTitles?.[lang]}</div>
+              <div className="flex flex-wrap gap-1" style={{ fontFamily: font }}>
+                {(((kb as any).modifiers?.[lang] || []) as { c: string; l: string; h: string }[]).map((m, i) => (
+                  <button key={i} type="button" onMouseDown={keep} onClick={() => press(m.c)} title={m.h}
+                    className="min-w-[2.6rem] rounded border border-slate-300 bg-white px-2 py-1 text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+                    <span className="block text-lg leading-tight">{m.l}</span>
+                    {m.h && <span className="block text-[10px] leading-tight text-slate-500">{m.h}</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : view === 'guide' ? (
+            <div className="grid gap-2 md:grid-cols-2">
+              <div>
+                <div className="mb-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Mapping Guide:</div>
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm" style={{ fontFamily: font }}>
+                  {(((kb as any).guides?.[lang] || []) as { k: string; v: string }[]).map((g, i) => (
+                    <div key={i} className="contents"><span className="font-mono text-indigo-700 dark:text-indigo-300">{g.k}</span><span className="text-slate-800 dark:text-slate-100">{g.v}</span></div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="mb-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Shortcodes (लिखें, फिर Space):</div>
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm" style={{ fontFamily: font }}>
+                  {Object.entries((kb as any).shortcodes || {}).filter(([, v]: any) => v[lang]).map(([code, v]: any) => (
+                    <div key={code} className="contents"><span className="font-mono text-indigo-700 dark:text-indigo-300">{code}</span>
+                      <button type="button" onMouseDown={keep} onClick={() => press(v[lang])} className="text-left text-slate-800 hover:underline dark:text-slate-100">{v[lang]}</button></div>
+                  ))}
+                </div>
+              </div>
             </div>
           ) : (
             <div className="flex flex-wrap gap-1" style={{ fontFamily: font }}>
