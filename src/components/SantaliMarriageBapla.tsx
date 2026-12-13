@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { speakWithFemaleVoice } from '../utils/speech';
 import { safeLoadFromStorage } from '../utils/storage';
+import { BAPLA_18_GROUPS, BAPLA_OFFICIALS, BAPLA_RITES, BAPLA_TERMS, GlossItem } from '../data/baplaGlossary';
 import {
   Heart,
   Sparkles,
@@ -149,7 +150,7 @@ export const SantaliMarriageBapla: React.FC = () => {
     safeLoadFromStorage('hor_katha_cms_bapla', DEFAULT_BAPLA_TYPES)
   );
   const [selectedBapla, setSelectedBapla] = useState<BaplaType>(baplaList[0]);
-  const [activeStepTab, setActiveStepTab] = useState<'types' | 'rituals' | 'songs'>('types');
+  const [activeStepTab, setActiveStepTab] = useState<'types' | 'rituals' | 'songs' | 'glossary'>('types');
 
   const weddingSteps = [
     {
@@ -218,7 +219,8 @@ export const SantaliMarriageBapla: React.FC = () => {
         {[
           { id: 'types', label: '८ पवित्र विवाह पद्धतियां (8 Bapla Types)', icon: Compass },
           { id: 'rituals', label: 'विवाह के ५ चरण (Step-by-Step Rites)', icon: Layers },
-          { id: 'songs', label: 'विवाह लोकगीत (Bapla Seren)', icon: Heart }
+          { id: 'songs', label: 'विवाह लोकगीत (Bapla Seren)', icon: Heart },
+          { id: 'glossary', label: 'संपूर्ण सूची: 18 प्रकार व शब्दावली', icon: Info }
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeStepTab === tab.id;
@@ -446,6 +448,41 @@ export const SantaliMarriageBapla: React.FC = () => {
               </p>
             </div>
           ))}
+        </div>
+      )}
+
+      {activeStepTab === 'glossary' && (
+        <div className="space-y-6">
+          {(() => {
+            let n = 0;
+            const Card = ({ it, num }: { it: GlossItem; num?: number }) => (
+              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-1">
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="text-sm font-bold text-slate-900">{num ? `${num}. ` : ''}{it.dev}</h4>
+                  <button type="button" onClick={() => speakWithFemaleVoice(it.dev)} className="text-amber-700 hover:text-amber-900" aria-label="सुनें"><Volume2 className="w-4 h-4" /></button>
+                </div>
+                <p className="text-[11px] font-semibold text-amber-700">{it.roman}</p>
+                <p className="text-xs text-slate-600 leading-relaxed">{it.desc}</p>
+              </div>
+            );
+            const Section = ({ title, items, numbered }: { title: string; items: GlossItem[]; numbered?: boolean }) => (
+              <div className="space-y-3">
+                <h3 className="text-sm font-black text-slate-800">{title}</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {items.map((it, i) => <Card key={it.roman + i} it={it} num={numbered ? ++n : i + 1} />)}
+                </div>
+              </div>
+            );
+            return (
+              <>
+                <h2 className="text-base font-black text-slate-900">1. संथाल विवाह के 18 प्रकार (बापला)</h2>
+                {BAPLA_18_GROUPS.map(g => <Section key={g.title} title={g.title} items={g.items} numbered />)}
+                <Section title="2. प्रमुख सामाजिक पदाधिकारी और भूमिकाएं" items={BAPLA_OFFICIALS} />
+                <Section title="3. विवाह की प्रमुख रस्में (क्रमशः)" items={BAPLA_RITES} />
+                <Section title="4. अन्य महत्वपूर्ण पारंपरिक शब्द" items={BAPLA_TERMS} />
+              </>
+            );
+          })()}
         </div>
       )}
     </div>
