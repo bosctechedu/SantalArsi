@@ -1,0 +1,153 @@
+import { useEffect, useRef, useState } from 'react';
+import kb from '../data/hksKeyboard.json';
+
+// HorKathaSuite keyboard (5 languages) for admin editing.
+// Types into the last focused input / textarea / contenteditable.
+type Lang = 'english' | 'roman' | 'hindi-dev' | 'santali-dev' | 'olchiki';
+const LANGS: { id: Lang; label: string }[] = [
+  { id: 'olchiki', label: 'ᱚᱞ ᱪᱤᱠᱤ' },
+  { id: 'santali-dev', label: 'संताली (दे)' },
+  { id: 'hindi-dev', label: 'हिन्दी' },
+  { id: 'roman', label: 'Roman' },
+  { id: 'english', label: 'English' },
+];
+const SKIP = new Set(['TAB', 'CAPS', 'CTRL', 'ALT', 'LANG_SWITCH', 'UP', 'DOWN', 'ESC']);
+const LABEL: Record<string, string> = { BACKSPACE: '⌫', ENTER: '↵', SHIFT: '⇧', SPACE: 'Space', LEFT: '◀', RIGHT: '▶' };
+
+type Field = HTMLInputElement | HTMLTextAreaElement | HTMLElement;
+const TEXT_TYPES = new Set(['text', 'search', 'url', 'email', '']);
+
+function isTypable(el: Element | null): el is Field {
+  if (!el) return false;
+  if (el instanceof HTMLTextAreaElement) return !el.readOnly && !el.disabled;
+  if (el instanceof HTMLInputElement) return TEXT_TYPES.has(el.type) && !el.readOnly && !el.disabled;
+  return (el as HTMLElement).isContentEditable;
+}
+
+function setNativeValue(el: HTMLInputElement | HTMLTextAreaElement, value: string) {
+  const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  Object.getOwnPropertyDescriptor(proto, 'value')?.set?.call(el, value);
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+function edit(el: Field, key: string) {
+  el.focus();
+  if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) {
+    if (key === 'BACKSPACE') document.execCommand('delete');
+    else document.execCommand('insertText', false, key === 'ENTER' ? '\n' : key);
+    return;
+  }
+  const s = el.selectionStart ?? el.value.length;
+  const e = el.selectionEnd ?? el.value.length;
+  const v = el.value;
+  if (key === 'LEFT' || key === 'RIGHT') {
+    const p = Math.max(0, Math.min(v.length, (key === 'LEFT' ? s - 1 : e + 1)));
+    el.setSelectionRange(p, p);
+    return;
+  }
+  let nv: string, pos: number;
+  if (key === 'BACKSPACE') {
+    if (s !== e) { nv = v.slice(0, s) + v.slice(e); pos = s; }
+    else if (s > 0) {
+      // remove whole surrogate pair / combining mark sequence safely
+      const back = Array.from(v.slice(0, s));
+      back.pop();
+      const head = back.join('');
+      nv = head + v.slice(s); pos = head.length;
+    } else return;
+  } else {
+    const ins = key === 'ENTER' ? (el instanceof HTMLTextAreaElement ? '\n' : '') : key;
+    if (!ins) return;
+    nv = v.slice(0, s) + ins + v.slice(e); pos = s + ins.length;
+  }
+  setNativeValue(el, nv);
+  requestAnimationFrame(() => { try { el.setSelectionRange(pos, pos); } catch { /* ignore */ } });
+}
+
+export function AdminKeyboard() {
+  const [open, setOpen] = useState(false);
+  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('sa_admin_kb_lang') as Lang) || 'olchiki');
+  const [shift, setShift] = useState(false);
+  const [view, setView] = useState<'keys' | 'chars'>('keys');
+  const target = useRef<Field | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onFocus = (ev: FocusEvent) => {
+      const t = ev.target as Element;
+      if (panel.current?.contains(t)) return;
+      if (isTypable(t)) target.current = t;
+    };
+    document.addEventListener('focusin', onFocus);
+    return () => document.removeEventListener('focusin', onFocus);
+  }, []);
+  useEffect(() => { localStorage.setItem('sa_admin_kb_lang', lang); }, [lang]);
+
+  const press = (k: string) => {
+    if (k === 'SHIFT') { setShift(s => !s); return; }
+    const el = target.current;
+    if (!el || !document.contains(el)) return;
+    edit(el, k === 'SPACE' ? ' ' : k);
+    if (shift && !['BACKSPACE', 'LEFT', 'RIGHT'].includes(k)) setShift(false);
+  };
+  const keep = (e: React.MouseEvent | React.PointerEvent) => e.preventDefault();
+
+  const rows = (kb.layouts as any)[lang][shift ? 'shift' : 'normal'] as string[][];
+  const chars = (kb.chars as any)[lang] as string[];
+  const font = lang === 'olchiki' ? "'Noto Sans Ol Chiki', sans-serif" : undefined;
+
+  return (
+    <>
+      <button
+        type="button"
+        onMouseDown={keep}
+        onClick={() => setOpen(o => !o)}
+        title="HorKathaSuite Keyboard (Admin)"
+        aria-label="Admin keyboard"
+        className="fixed bottom-4 left-4 z-[9999] h-12 w-12 rounded-full bg-indigo-600 text-white text-2xl shadow-lg hover:bg-indigo-700"
+      >⌨️</button>
+      {open && (
+        <div
+          ref={panel}
+          onMouseDown={keep}
+          className="fixed bottom-0 left-0 right-0 z-[9998] max-h-[55vh] overflow-auto border-t border-slate-300 bg-slate-100 p-2 shadow-2xl dark:bg-slate-900 dark:border-slate-700"
+        >
+          <div className="mb-2 flex flex-wrap items-center gap-1">
+            {LANGS.map(l => (
+              <button key={l.id} type="button" onMouseDown={keep} onClick={() => setLang(l.id)}
+                className={`rounded px-2 py-1 text-sm ${lang === l.id ? 'bg-indigo-600 text-white' : 'bg-white text-slate-800 dark:bg-slate-800 dark:text-slate-100'}`}>{l.label}</button>
+            ))}
+            <span className="mx-1 text-slate-400">|</span>
+            <button type="button" onMouseDown={keep} onClick={() => setView(v => v === 'keys' ? 'chars' : 'keys')}
+              className="rounded bg-white px-2 py-1 text-sm text-slate-800 dark:bg-slate-800 dark:text-slate-100">{view === 'keys' ? 'सभी अक्षर' : 'कीबोर्ड'}</button>
+            <span className="ml-auto text-xs text-slate-500">HorKathaSuite Keyboard</span>
+            <button type="button" onMouseDown={keep} onClick={() => setOpen(false)} className="rounded bg-rose-600 px-2 py-1 text-sm text-white">✕</button>
+          </div>
+          {view === 'keys' ? (
+            <div className="space-y-1" style={{ fontFamily: font }}>
+              {rows.map((row, i) => (
+                <div key={i} className="flex justify-center gap-1">
+                  {row.filter(k => !SKIP.has(k)).map((k, j) => (
+                    <button key={j} type="button" onMouseDown={keep} onClick={() => press(k)}
+                      className={`min-w-[2.2rem] rounded border border-slate-300 bg-white px-2 py-2 text-base text-slate-900 active:bg-indigo-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 ${k === 'SPACE' ? 'flex-1 max-w-[18rem]' : ''} ${k === 'SHIFT' && shift ? 'bg-indigo-200 dark:bg-indigo-700' : ''}`}>
+                      {LABEL[k] ?? k}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-1" style={{ fontFamily: font }}>
+              {[...chars, 'BACKSPACE', 'SPACE'].map((c, i) => (
+                <button key={i} type="button" onMouseDown={keep} onClick={() => press(c)}
+                  className="min-w-[2.2rem] rounded border border-slate-300 bg-white px-2 py-2 text-base text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">{LABEL[c] ?? c}</button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
+export default AdminKeyboard;

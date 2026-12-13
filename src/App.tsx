@@ -195,6 +195,7 @@ const SantaliMaternalChildHealth = lazy(() => import('./components/SantaliMatern
 const SantaliReportCardMaker = lazy(() => import('./components/SantaliReportCardMaker').then(m => ({ default: m.SantaliReportCardMaker })));
 const SantaliLiteraryPioneers = lazy(() => import('./components/SantaliLiteraryPioneers').then(m => ({ default: m.SantaliLiteraryPioneers })));
 const SantaliGrammarCourse = lazy(() => import('./components/SantaliGrammarCourse').then(m => ({ default: m.SantaliGrammarCourse })));
+const AdminKeyboard = lazy(() => import('./components/AdminKeyboard'));
 const AdminMasterStudio = lazy(() => import('./components/AdminMasterStudio').then(m => ({ default: m.AdminMasterStudio })));
 const MobileSimulator = lazy(() => import('./components/MobileSimulator').then(m => ({ default: m.MobileSimulator })));
 const PresentationView = lazy(() => import('./components/PresentationView').then(m => ({ default: m.PresentationView })));
@@ -2004,6 +2005,7 @@ function AppContent() {
 
       {/* Global Live Text Reader Bar & Automatic Word-Label Enhancer */}
       <GlobalTextReaderBar activeTab={activeTab} />
+      {isAdmin && (<Suspense fallback={null}><AdminKeyboard /></Suspense>)}
     </div>
   );
 }
