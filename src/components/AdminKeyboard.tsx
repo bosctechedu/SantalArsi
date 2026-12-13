@@ -104,13 +104,13 @@ export function AdminKeyboard() {
         onClick={() => setOpen(o => !o)}
         title="HorKathaSuite Keyboard (Admin)"
         aria-label="Admin keyboard"
-        className="fixed bottom-4 left-4 z-[9999] h-12 w-12 rounded-full bg-indigo-600 text-white text-2xl shadow-lg hover:bg-indigo-700"
+        className="fixed bottom-16 left-3 z-[2147483000] h-12 w-12 rounded-full bg-indigo-600 text-white text-2xl shadow-lg hover:bg-indigo-700"
       >⌨️</button>
       {open && (
         <div
           ref={panel}
           onMouseDown={keep}
-          className="fixed bottom-0 left-0 right-0 z-[9998] max-h-[55vh] overflow-auto border-t border-slate-300 bg-slate-100 p-2 shadow-2xl dark:bg-slate-900 dark:border-slate-700"
+          className="fixed bottom-0 left-0 right-0 z-[2147482900] max-h-[55vh] overflow-auto border-t border-slate-300 bg-slate-100 p-2 shadow-2xl dark:bg-slate-900 dark:border-slate-700"
         >
           <div className="mb-2 flex flex-wrap items-center gap-1">
             {LANGS.map(l => (
