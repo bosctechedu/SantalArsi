@@ -135,6 +135,24 @@ export function AdminKeyboard() {
   }, []);
   useEffect(() => { localStorage.setItem('sa_admin_kb_lang', lang); }, [lang]);
 
+  // Reserve space for the open panel so modals/page content are not hidden under it
+  const [panelH, setPanelH] = useState(0);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!open || !panel.current) { setPanelH(0); root.classList.remove('sa-kb-open'); root.style.removeProperty('--sa-kb-h'); return; }
+    const el = panel.current;
+    const apply = () => { const h = el.offsetHeight; setPanelH(h); root.style.setProperty('--sa-kb-h', h + 'px'); };
+    apply(); root.classList.add('sa-kb-open');
+    const ro = new ResizeObserver(apply); ro.observe(el);
+    let st = document.getElementById('sa-kb-style');
+    if (!st) {
+      st = document.createElement('style'); st.id = 'sa-kb-style';
+      st.textContent = 'html.sa-kb-open body{padding-bottom:var(--sa-kb-h)!important}html.sa-kb-open .fixed.inset-0{bottom:var(--sa-kb-h)!important}html.sa-kb-open .fixed.inset-0 .max-h-\\[90vh\\]{max-height:calc(100vh - var(--sa-kb-h) - 2rem)!important}';
+      document.head.appendChild(st);
+    }
+    return () => { ro.disconnect(); root.classList.remove('sa-kb-open'); root.style.removeProperty('--sa-kb-h'); };
+  }, [open]);
+
   // Hardware keyboard -> selected language (while the panel is open)
   useEffect(() => {
     if (!open || lang === 'english') return;
@@ -176,6 +194,7 @@ export function AdminKeyboard() {
         onClick={() => setOpen(o => !o)}
         title="HorKathaSuite Keyboard (Admin)"
         aria-label="Admin keyboard"
+        style={open && panelH ? { bottom: panelH + 8 } : undefined}
         className="fixed bottom-16 left-3 z-[2147483000] p-0 bg-transparent border-0 drop-shadow-lg transition-transform hover:scale-110 active:scale-95"
       >
         <svg width="56" height="38" viewBox="0 0 56 38" aria-hidden="true">
