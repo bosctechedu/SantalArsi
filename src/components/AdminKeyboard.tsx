@@ -155,8 +155,20 @@ export function AdminKeyboard() {
         onClick={() => setOpen(o => !o)}
         title="HorKathaSuite Keyboard (Admin)"
         aria-label="Admin keyboard"
-        className="fixed bottom-16 left-3 z-[2147483000] h-12 w-12 rounded-full bg-indigo-600 text-white text-2xl shadow-lg hover:bg-indigo-700"
-      >⌨️</button>
+        className="fixed bottom-16 left-3 z-[2147483000] p-0 bg-transparent border-0 drop-shadow-lg transition-transform hover:scale-110 active:scale-95"
+      >
+        <svg width="56" height="38" viewBox="0 0 56 38" aria-hidden="true">
+          <defs>
+            <linearGradient id="sakbg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#7c3aed" /><stop offset="50%" stopColor="#ec4899" /><stop offset="100%" stopColor="#f59e0b" />
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="54" height="36" rx="7" fill="url(#sakbg)" stroke="#fff" strokeWidth="2" />
+          {[0, 1, 2, 3, 4, 5].map(i => <rect key={'a' + i} x={6 + i * 7.5} y="7" width="5.5" height="5.5" rx="1.3" fill={['#fde68a', '#a7f3d0', '#bfdbfe', '#fbcfe8', '#ddd6fe', '#fed7aa'][i]} />)}
+          {[0, 1, 2, 3, 4].map(i => <rect key={'b' + i} x={9.5 + i * 7.5} y="15" width="5.5" height="5.5" rx="1.3" fill={['#bfdbfe', '#fbcfe8', '#fde68a', '#a7f3d0', '#ddd6fe'][i]} />)}
+          <rect x="13" y="24" width="30" height="6" rx="2" fill="#ffffff" />
+        </svg>
+      </button>
       {open && (
         <div
           ref={panel}
