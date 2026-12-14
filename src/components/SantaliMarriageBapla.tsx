@@ -217,7 +217,7 @@ export const SantaliMarriageBapla: React.FC = () => {
       {/* Navigation Sub-Tabs */}
       <div className="flex flex-wrap items-center gap-2 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-xs">
         {[
-          { id: 'types', label: '८ पवित्र विवाह पद्धतियां (8 Bapla Types)', icon: Compass },
+          { id: 'types', label: '18 बापला प्रकार (8 मुख्य + सम्पूर्ण सूची)', icon: Compass },
           { id: 'rituals', label: 'विवाह के ५ चरण (Step-by-Step Rites)', icon: Layers },
           { id: 'songs', label: 'विवाह लोकगीत (Bapla Seren)', icon: Heart }
         ].map((tab) => {
