@@ -219,8 +219,7 @@ export const SantaliMarriageBapla: React.FC = () => {
         {[
           { id: 'types', label: '८ पवित्र विवाह पद्धतियां (8 Bapla Types)', icon: Compass },
           { id: 'rituals', label: 'विवाह के ५ चरण (Step-by-Step Rites)', icon: Layers },
-          { id: 'songs', label: 'विवाह लोकगीत (Bapla Seren)', icon: Heart },
-          { id: 'glossary', label: 'संपूर्ण सूची: 18 प्रकार व शब्दावली', icon: Info }
+          { id: 'songs', label: 'विवाह लोकगीत (Bapla Seren)', icon: Heart }
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeStepTab === tab.id;
@@ -451,8 +450,9 @@ export const SantaliMarriageBapla: React.FC = () => {
         </div>
       )}
 
-      {activeStepTab === 'glossary' && (
-        <div className="space-y-6">
+      {/* 18 प्रकार व शब्दावली — 8 Bapla Types tab में ही (merged) */}
+      {activeStepTab === 'types' && (
+        <div className="space-y-6 pt-4 border-t border-slate-200">
           {(() => {
             let n = 0;
             const Card = ({ it, num }: { it: GlossItem; num?: number }) => (
