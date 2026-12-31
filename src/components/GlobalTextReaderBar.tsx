@@ -531,14 +531,14 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
       if (!t || !t.closest) return;
       if (
         t.closest(
-          'a, button, input, select, textarea, label, [contenteditable="true"], [data-reader-bar="true"], [data-admin-ui="true"], [data-reader-skip="true"]'
+          'a, button, input, select, textarea, label, [role="button"], [role="link"], [role="tab"], [contenteditable="true"], [data-reader-bar="true"], [data-admin-ui="true"], [data-reader-skip="true"]'
         )
       ) {
         return;
       }
-      const el = t.closest(
-        'h1, h2, h3, h4, h5, h6, p, li, td, th, dd, dt, figcaption, small, b, blockquote'
-      ) as HTMLElement | null;
+      // Prefer the whole line (p/li/heading/cell); fall back to small/b only when nothing larger matches
+      const el = (t.closest('h1, h2, h3, h4, h5, h6, p, li, td, th, dd, dt, figcaption, blockquote') ||
+        t.closest('small, b')) as HTMLElement | null;
       if (!el) return;
 
       let txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
@@ -580,6 +580,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
     if (speech.isSpeaking && speech.fullText) {
       const meta = READING_LANG_OPTIONS.find((o) => o.id === mode);
       setReadingModeLabel(meta ? meta.shortLabel : '3 भाषा वाचन');
+      tapSpeakingRef.current = false;
       speakWithFemaleVoice(speech.fullText, {
         autoDetectLanguage: true,
         readingLangMode: mode,
@@ -593,6 +594,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
     if (!lastClickedSectionText) return;
     setReaderNotice(null);
     setReadingModeLabel(`केवल सेक्शन: ${lastClickedSectionTitle}`);
+    tapSpeakingRef.current = false;
     speakWithFemaleVoice(lastClickedSectionText, {
       autoDetectLanguage: true,
       readingLangMode,
@@ -606,6 +608,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
     if (!sel) return;
     setReaderNotice(null);
     setReadingModeLabel('चयनित पाठ (Selected Text)');
+    tapSpeakingRef.current = false;
     speakWithFemaleVoice(sel, {
       autoDetectLanguage: true,
       readingLangMode,
@@ -625,6 +628,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
 
     const modeMeta = READING_LANG_OPTIONS.find((m) => m.id === readingLangMode);
     setReadingModeLabel(modeMeta ? modeMeta.shortLabel : '3 भाषा (HI+EN+Santali Roman)');
+    tapSpeakingRef.current = false;
     speakWithFemaleVoice(fullText, {
       autoDetectLanguage: true,
       readingLangMode,
@@ -639,6 +643,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
     setRate(model.rate);
 
     if (speech.isSpeaking && speech.fullText) {
+      tapSpeakingRef.current = false;
       speakWithFemaleVoice(speech.fullText, {
         autoDetectLanguage: true,
         readingLangMode,
@@ -655,6 +660,7 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
     setRate(model.rate);
     setReaderNotice(null);
     setReadingModeLabel(`3-भाषा परीक्षण: ${model.name.split(' ')[0]}`);
+    tapSpeakingRef.current = false;
     speakWithFemaleVoice(
       `जोहार! संताली पारसी आ़डी नापाय काना, आबोन जोतो होड़ संताली बोन पढ़ावा। हिन्दी हमारी गौरवशाली भाषा है। And now I am reading clear, natural English smoothly for you.`,
       {
