@@ -1250,7 +1250,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         // Real SantalSabad dictionary (28k+ real entries) loaded from a separate static file
         let baseLexicon = curated;
         try {
-          const res = await fetch('/lexicon/santalsabad-v1.json');
+          const res = await fetch('/lexicon/santalsabad-v1.json?v=' + LEXICON_CACHE_VERSION);
           if (res.ok) {
             const data = await res.json();
             if (!isMounted) return;

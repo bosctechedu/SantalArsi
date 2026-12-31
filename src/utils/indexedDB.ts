@@ -71,7 +71,7 @@ export const getOfflineDB = (): Promise<IDBDatabase | null> => {
   return dbInitPromise;
 };
 
-export const LEXICON_CACHE_VERSION = 'v8_hindi_auto_20261213c';
+export const LEXICON_CACHE_VERSION = 'v9_ss_plus352_20261231';
 
 /**
  * Bulk saves words to IndexedDB in non-blocking async chunks so UI stays 60fps smooth.
