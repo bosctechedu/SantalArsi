@@ -506,3 +506,6 @@ main[data-workspace-main="true"] textarea::placeholder {
 .sa-tkpop .tko small{display:block;font-weight:400;color:#5c6170;font-size:12px}
 .sa-tkpop .tkm{margin-top:10px;padding-top:10px;border-top:1px dashed #d6deeb;font-size:12.5px;color:#4a5468}
 .sa-tkpop .tkm a{color:#1f5fae;font-weight:700}
+
+/* SantalSabad-style tap-to-read highlight */
+.tapread{background:#fff6cc!important;box-shadow:0 0 0 3px #fde68a;border-radius:6px;transition:background .2s}

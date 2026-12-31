@@ -264,7 +264,16 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
   const [readingModeLabel, setReadingModeLabel] = useState<string>('3 भाषा वाचन');
   const [lastClickedSectionTitle, setLastClickedSectionTitle] = useState<string>('');
   const [lastClickedSectionText, setLastClickedSectionText] = useState<string>('');
-  const [tapToReadMode, setTapToReadMode] = useState<boolean>(false);
+  const [tapToReadMode, setTapToReadMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('sa_tap') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [tapToast, setTapToast] = useState<string | null>(null);
+  const tapSpeakingRef = useRef<boolean>(false);
+  const tapFirstRunRef = useRef<boolean>(true);
   const [selectedPageText, setSelectedPageText] = useState<string>('');
   const [readerNotice, setReaderNotice] = useState<string | null>(null);
   const drawerWrapperRef = useRef<HTMLDivElement>(null);
@@ -480,64 +489,70 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
     return () => document.removeEventListener('pointerdown', onPointerDown, true);
   }, []);
 
-  // Interactive Tap-to-Read Any Content Block Mode
+  // SantalSabad-style Tap-to-Read: tap any single line (heading, paragraph, list item, table cell) to hear it
+  useEffect(() => {
+    try {
+      localStorage.setItem('sa_tap', tapToReadMode ? '1' : '0');
+    } catch {
+      // ignore
+    }
+    if (tapFirstRunRef.current) {
+      tapFirstRunRef.current = false;
+      return;
+    }
+    setTapToast(tapToReadMode ? 'टैप-पढ़ें चालू: किसी भी लाइन पर क्लिक कीजिए' : 'टैप-पढ़ें बंद');
+    const t = setTimeout(() => setTapToast(null), 2200);
+    return () => clearTimeout(t);
+  }, [tapToReadMode]);
+
+  const clearTapHighlight = useCallback(() => {
+    if (highlightedElRef.current) {
+      highlightedElRef.current.classList.remove('tapread');
+      highlightedElRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!speech.isSpeaking && !speech.isPaused) {
+      clearTapHighlight();
+      tapSpeakingRef.current = false;
+    }
+  }, [speech.isSpeaking, speech.isPaused, clearTapHighlight]);
+
   useEffect(() => {
     if (!tapToReadMode) {
-      if (highlightedElRef.current) {
-        highlightedElRef.current.style.outline = '';
-        highlightedElRef.current.style.outlineOffset = '';
-        highlightedElRef.current = null;
-      }
+      clearTapHighlight();
       return;
     }
 
-    const findReadableBlock = (target: EventTarget | null): HTMLElement | null => {
-      const el = target as HTMLElement | null;
-      if (!el) return null;
-      if (el.closest('[data-reader-bar="true"]') || el.closest('[data-admin-ui="true"]')) return null;
-      const mainRoot = getWorkspaceRoot();
-      if (!mainRoot.contains(el)) return null;
-
-      const candidate = el.closest(
-        'article, section, .rounded-2xl, .rounded-3xl, .rounded-xl, tr, li, blockquote, p, h1, h2, h3, h4'
-      ) as HTMLElement | null;
-      if (!candidate || candidate === mainRoot) return null;
-      return candidate;
-    };
-
-    const onMouseOver = (e: MouseEvent) => {
-      const block = findReadableBlock(e.target);
-      if (highlightedElRef.current && highlightedElRef.current !== block) {
-        highlightedElRef.current.style.outline = '';
-        highlightedElRef.current.style.outlineOffset = '';
-      }
-      if (block) {
-        block.style.outline = '2px dashed #d97706';
-        block.style.outlineOffset = '2px';
-        highlightedElRef.current = block;
-      }
-    };
-
     const onClickCapture = (e: MouseEvent) => {
-      const block = findReadableBlock(e.target);
-      if (!block) return;
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+      const t = e.target as HTMLElement | null;
+      if (!t || !t.closest) return;
+      if (
+        t.closest(
+          'a, button, input, select, textarea, label, [contenteditable="true"], [data-reader-bar="true"], [data-admin-ui="true"], [data-reader-skip="true"]'
+        )
+      ) {
+        return;
+      }
+      const el = t.closest(
+        'h1, h2, h3, h4, h5, h6, p, li, td, th, dd, dt, figcaption, small, b, blockquote'
+      ) as HTMLElement | null;
+      if (!el) return;
 
-      e.preventDefault();
-      e.stopPropagation();
+      let txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt.length > 600) txt = txt.slice(0, 600);
+      if (!txt) return;
 
-      const blockText = collectAllLanguageTextFromContainer(block, 240);
-      const fallbackRaw = (block.innerText || block.textContent || '').replace(/\s+/g, ' ').trim();
-      const toSpeak = blockText.length >= 2 ? blockText : fallbackRaw;
-      if (!toSpeak) return;
-
-      const headingEl = block.querySelector('h1, h2, h3, h4');
-      const heading = (headingEl?.textContent || toSpeak).replace(/\s+/g, ' ').trim().slice(0, 38);
-      setReadingModeLabel(`चयनित ब्लॉक: ${heading}`);
-      setLastClickedSectionText(toSpeak);
-      setLastClickedSectionTitle(heading || 'चयनित ब्लॉक');
+      clearTapHighlight();
+      el.classList.add('tapread');
+      highlightedElRef.current = el;
+      tapSpeakingRef.current = true;
+      setReadingModeLabel(`टैप-पढ़ें: ${txt.slice(0, 38)}`);
       setReaderNotice(null);
 
-      speakWithFemaleVoice(toSpeak, {
+      speakWithFemaleVoice(txt, {
         autoDetectLanguage: true,
         readingLangMode,
         voiceProfileId: activeProfile.id,
@@ -549,21 +564,14 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
       if (e.key === 'Escape') setTapToReadMode(false);
     };
 
-    document.addEventListener('mouseover', onMouseOver, true);
     document.addEventListener('click', onClickCapture, true);
     document.addEventListener('keydown', onKeyDown);
 
     return () => {
-      document.removeEventListener('mouseover', onMouseOver, true);
       document.removeEventListener('click', onClickCapture, true);
       document.removeEventListener('keydown', onKeyDown);
-      if (highlightedElRef.current) {
-        highlightedElRef.current.style.outline = '';
-        highlightedElRef.current.style.outlineOffset = '';
-        highlightedElRef.current = null;
-      }
     };
-  }, [tapToReadMode, readingLangMode, activeProfile.id, rate]);
+  }, [tapToReadMode, readingLangMode, activeProfile.id, rate, clearTapHighlight]);
 
   const handleChangeReadingLang = (mode: ReadingLanguageMode) => {
     setReadingLanguageMode(mode);
@@ -734,10 +742,11 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
             ? 'bg-amber-600 text-white border-amber-700 ring-2 ring-amber-300'
             : 'bg-white hover:bg-amber-50 text-slate-800 border-slate-300'
         }`}
-        title="इसे ऑन करके पेज के किसी भी कार्ड, पैराग्राफ या पंक्ति पर क्लिक करें — वह तुरंत पढ़ा जाएगा!"
+        title={tapToReadMode ? 'टैप-पढ़ें: चालू (बंद करने के लिए दबाएँ)' : 'टैप-पढ़ें: किसी भी लाइन पर क्लिक करें, तुरंत सुनें'}
+        aria-pressed={tapToReadMode}
       >
         <MousePointerClick className="w-3.5 h-3.5 shrink-0" />
-        <span className="hidden sm:inline">{tapToReadMode ? 'टैप-वाचन चालू (Esc)' : 'ब्लॉक चुनकर पढ़ें'}</span>
+        <span className="hidden sm:inline">{tapToReadMode ? '👆 टैप-पढ़ें चालू' : '👆 टैप-पढ़ें'}</span>
         <span className="sm:hidden">{tapToReadMode ? 'ऑन' : 'टैप-पढ़ें'}</span>
       </button>
 
@@ -1027,22 +1036,18 @@ export const HeaderReaderControls: React.FC<{ activeTab: string }> = ({ activeTa
         </div>
       )}
 
-      {/* Tap-to-Read Active Hint Pill */}
-      {tapToReadMode && !speech.isSpeaking && !speech.isPaused && (
-        <div className="fixed left-1/2 -translate-x-1/2 top-20 z-40 bg-amber-50 border-2 border-amber-500 text-amber-950 rounded-full px-4 py-1.5 shadow-lg text-xs font-bold flex items-center gap-2">
-          <MousePointerClick className="w-4 h-4 text-amber-700 animate-bounce" />
-          <span>पेज के किसी भी कार्ड, शीर्षक या पैराग्राफ पर क्लिक करें — वह तुरंत पढ़ा जाएगा!</span>
-          <button
-            onClick={() => setTapToReadMode(false)}
-            className="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[11px] cursor-pointer"
-          >
-            बंद करें
-          </button>
+      {/* Tap-to-Read toggle toast (SantalSabad style) */}
+      {tapToast && (
+        <div
+          data-reader-bar="true"
+          className="fixed left-1/2 -translate-x-1/2 bottom-24 z-50 bg-slate-900/90 text-white rounded-full px-4 py-2 shadow-lg text-xs font-bold"
+        >
+          {tapToast}
         </div>
       )}
 
       {/* Live Spoken Words Toast Card (Shows active spoken text, < Prev / Next >, Progress, & Language Switch) */}
-      {(speech.isSpeaking || speech.isPaused) && (
+      {(speech.isSpeaking || speech.isPaused) && !tapSpeakingRef.current && (
         <div className="fixed right-3 sm:right-6 top-28 z-40 w-[calc(100vw-1.5rem)] sm:w-[410px] bg-white/98 backdrop-blur-md text-slate-900 rounded-2xl border-2 border-amber-500 shadow-2xl p-3 space-y-2">
           <div className="flex items-center justify-between gap-2 text-[12px] font-bold text-amber-900">
             <span className="flex items-center gap-1.5 truncate">
