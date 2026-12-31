@@ -89,7 +89,7 @@ export const DEFAULT_BAPLA_TYPES: BaplaType[] = [
   },
   {
     id: 'nir_bolok_bapla',
-    nameDevanagari: 'निर बोलोोक बापला',
+    nameDevanagari: 'निर बोलोक बापला',
     nameRoman: 'Nir Bolok Bapla',
     nameHindi: 'निर्बलोक विवाह (धैर्य व अडिग संकल्प द्वारा सामाजिक स्वीकृति)',
     typeCategory: 'customary',
