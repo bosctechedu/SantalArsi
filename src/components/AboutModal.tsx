@@ -31,7 +31,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           <div>
             <h3 className="text-lg font-bold text-slate-900">Santal आ़रसी</h3>
             <p className="text-xs text-amber-800 font-semibold">
-              v3.7.4 Pro Ultra · BOSC Tech &amp; Edu
+              v3.7.5 Pro Ultra · BOSC Tech &amp; Edu
             </p>
           </div>
         </div>

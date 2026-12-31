@@ -440,7 +440,7 @@ export const MobileSimulator: React.FC = () => {
                     Santal आ़रसी
                   </h1>
                   <p className="text-xs text-slate-500 font-medium">
-                    v3.7.4 Pro Ultra
+                    v3.7.5 Pro Ultra
                   </p>
                   <p className="text-xs font-semibold text-amber-800">
                     BOSC Tech &amp; Edu
@@ -543,7 +543,7 @@ export const MobileSimulator: React.FC = () => {
                     </div>
                   </div>
                   <span className="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">
-                    v3.7.4
+                    v3.7.5
                   </span>
                 </div>
 

@@ -151,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({
                     Santal आ़रसी
                   </h3>
                   <p className="text-xs text-emerald-700 font-semibold">
-                    v3.7.4 Pro Ultra · BOSC Tech &amp; Edu
+                    v3.7.5 Pro Ultra · BOSC Tech &amp; Edu
                   </p>
                 </div>
               </div>

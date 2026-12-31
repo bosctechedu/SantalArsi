@@ -267,7 +267,7 @@ export const LegalPoliciesModal: React.FC<LegalPoliciesModalProps> = ({
             </div>
             <div>
               <p className="text-[12px] font-bold text-emerald-700 uppercase tracking-widest leading-none">
-                Santal आ़रसी LEGAL &amp; GOVERNANCE · v3.7.4 Pro Ultra
+                Santal आ़रसी LEGAL &amp; GOVERNANCE · v3.7.5 Pro Ultra
               </p>
               <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight mt-1">
                 Official Compliance &amp; Policies

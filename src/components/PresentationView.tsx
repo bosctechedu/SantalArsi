@@ -43,7 +43,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
           </div>
           <div>
             <h1 className="text-base sm:text-lg font-bold text-slate-900">
-              Santal आ़रसी v3.7.4 Pre Ultra — BOSC Tech &amp; Edu
+              Santal आ़रसी v3.7.5 Pre Ultra — BOSC Tech &amp; Edu
             </h1>
             <p className="text-xs text-slate-600">
               Santali Language &amp; Learning Platform · Full Visual Design System
@@ -61,7 +61,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
         <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
           <Monitor className="w-5 h-5 text-sky-600" />
           <h2 className="text-sm sm:text-base font-bold text-slate-900">
-            Desktop Website Views (Santal आ़रसी v3.7.4 Pre Ultra — BOSC Tech &amp; Edu)
+            Desktop Website Views (Santal आ़रसी v3.7.5 Pre Ultra — BOSC Tech &amp; Edu)
           </h2>
         </div>
 
@@ -206,7 +206,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
                   <CulturalTree variant="emblem" className="w-8 h-8" />
                 </div>
                 <h4 className="text-sm font-bold text-slate-900">Santal आ़रसी</h4>
-                <p className="text-[11px] text-slate-500">v3.7.4 Pro Ultra</p>
+                <p className="text-[11px] text-slate-500">v3.7.5 Pro Ultra</p>
                 <p className="text-[11px] text-amber-800 font-semibold">BOSC Tech &amp; Edu</p>
               </div>
 
@@ -490,7 +490,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
         </div>
       </section>
 
-      {/* SECTION 3: Bottom Presentation Strip (Santal आ़रसी v3.7.4 Pro Ultra - BOSC Tech & Edu) */}
+      {/* SECTION 3: Bottom Presentation Strip (Santal आ़रसी v3.7.5 Pro Ultra - BOSC Tech & Edu) */}
       <footer className="p-6 bg-white text-slate-900 rounded-3xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center">
@@ -499,7 +499,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({
           <div>
             <h3 className="text-base font-bold text-slate-900 tracking-tight">Santal आ़रसी</h3>
             <p className="text-xs text-slate-500">
-              v3.7.4 Pro Ultra · BOSC Tech &amp; Edu
+              v3.7.5 Pro Ultra · BOSC Tech &amp; Edu
             </p>
           </div>
         </div>

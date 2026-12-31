@@ -106,7 +106,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                   Santal आ़रसी
                 </span>
                 <span className="text-[10.5px] font-bold tracking-wider uppercase text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded whitespace-nowrap">
-                  v3.7.4 Pro
+                  v3.7.5 Pro
                 </span>
               </div>
               <span className="text-[11px] text-slate-500 hidden sm:inline">
