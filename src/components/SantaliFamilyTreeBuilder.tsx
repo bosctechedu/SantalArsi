@@ -149,7 +149,7 @@ export const SantaliFamilyTreeBuilder: React.FC = () => {
     ctx.fillStyle = '#334155';
     ctx.font = '600 22px sans-serif';
     ctx.fillText(
-      `पारिस: ${tree.parisClan}  ·  मूल गाँव: ${tree.ancestralVillage}  ·  ${toOlChikiAuto(tree.familyTitle)}`,
+      `पारिस: ${((document.querySelector('[data-paris-select="true"]') as HTMLSelectElement | null)?.selectedOptions?.[0]?.textContent || tree.parisClan).trim()}  ·  मूल गाँव: ${tree.ancestralVillage}  ·  ${toOlChikiAuto(tree.familyTitle)}`,
       canvas.width / 2,
       126
     );
@@ -290,6 +290,7 @@ export const SantaliFamilyTreeBuilder: React.FC = () => {
             <div>
               <label className="font-semibold text-slate-700 block mb-1">पारिस (संताली गोत्र)</label>
               <select
+                data-paris-select="true"
                 value={tree.parisClan}
                 onChange={(e) => setTree((p) => ({ ...p, parisClan: e.target.value }))}
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900"
