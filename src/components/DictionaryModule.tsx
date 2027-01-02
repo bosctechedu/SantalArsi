@@ -333,7 +333,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                 className="text-xs font-bold text-white bg-emerald-600 rounded px-1.5 py-0.5 tabular-nums cursor-pointer"
                 title="BOSC Tech & Edu के अपने लिखे/जोड़े शब्द"
               >
-                [BT&amp;E] {btneCount.toLocaleString()}
+                <span className="text-yellow-300">★★★</span> [BT&amp;E] {btneCount.toLocaleString()}
               </button>
             )}
             <span className="text-xs text-slate-400" aria-hidden="true">·</span>
@@ -439,7 +439,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
               { id: 'core', label: 'मूल शब्द (Root)' },
               { id: 'numbers', label: 'गिनती (1-2500)' },
               { id: 'derived', label: 'व्याकरण व संयुक्त' },
-              ...(btneCount > 0 ? [{ id: 'btne', label: `[BT&E] मेरे शब्द (${btneCount})` }] : [])
+              ...(btneCount > 0 ? [{ id: 'btne', label: `★★★ [BT&E] मेरे शब्द (${btneCount})` }] : [])
             ].map((t) => (
               <button
                 key={t.id}
@@ -631,7 +631,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                           ({word.wordRoman})
                         </span>
                         {word.btne && (
-                          <span className="text-[10px] font-bold text-white bg-emerald-600 rounded px-1 py-0.5" title="BOSC Tech & Edu">[BT&amp;E]</span>
+                          <span className="text-[10px] font-bold text-white bg-emerald-600 rounded px-1 py-0.5" title="BOSC Tech & Edu"><span className="text-yellow-300">★★★</span> [BT&amp;E]</span>
                         )}
                         <span className="text-[11px] font-mono text-slate-400">
                           {word.phonetic}
@@ -713,7 +713,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                       {selectedWord.category || 'General'}
                     </span>
                     {selectedWord.btne && (
-                      <span className="text-[11px] font-bold text-white bg-emerald-600 px-2 py-0.5 rounded-md" title="BOSC Tech & Edu ने लिखा/जोड़ा">[BT&amp;E]</span>
+                      <span className="text-[11px] font-bold text-white bg-emerald-600 px-2 py-0.5 rounded-md" title="BOSC Tech & Edu ने लिखा/जोड़ा"><span className="text-yellow-300">★★★</span> [BT&amp;E]</span>
                     )}
                     <span className="text-[11px] font-mono text-slate-500">
                       {selectedWord.partOfSpeech || 'Noun'}
