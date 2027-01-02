@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef } from 'react';
 import { Volume2 } from 'lucide-react';
 import { useAdmin, CustomContentBlock } from '../context/AdminContext';
+import { safeSetText } from '../utils/safeSetText';
 import { speakWithFemaleVoice } from '../utils/speech';
 
 const LazyUniversalLiveEditor = lazy(() =>
@@ -217,7 +218,7 @@ const PublicOverridesApplier: React.FC<{ activeTab: string }> = ({ activeTab }) 
           }
           const ov = contentOverrides[key];
           if (ov !== undefined) {
-            if (el.textContent !== ov) el.textContent = ov;
+            if (el.textContent !== ov) safeSetText(el, ov);
             el.dataset.horOverridden = 'true';
           }
         }

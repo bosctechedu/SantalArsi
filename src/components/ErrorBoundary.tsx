@@ -19,7 +19,8 @@ export class ErrorBoundary extends Component<Props, State> {
   };
 
   public static getDerivedStateFromError(error: Error): State {
-    if (isChunkLoadError(error)) {
+    const domGlitch = /removeChild|insertBefore|not a child of this node/i.test(String(error?.message || ''));
+    if (isChunkLoadError(error) || domGlitch) {
       // New version was deployed: refresh quietly instead of showing the recovery card
       if (recoverFromChunkError()) return { hasError: true, error, updating: true };
     }

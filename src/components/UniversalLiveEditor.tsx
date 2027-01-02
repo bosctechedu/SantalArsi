@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
+import { safeSetText } from '../utils/safeSetText';
 import { useAdmin, CustomContentBlock } from '../context/AdminContext';
 import { speakWithFemaleVoice } from '../utils/speech';
 import {
@@ -344,11 +345,11 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
         const overrideVal = contentOverrides[key];
         if (overrideVal !== undefined) {
           if (el.textContent !== overrideVal) {
-            el.textContent = overrideVal;
+            safeSetText(el, overrideVal);
           }
           el.dataset.horOverridden = 'true';
         } else if (el.dataset.horOverridden === 'true' && el.dataset.horOrigText) {
-          el.textContent = el.dataset.horOrigText;
+          safeSetText(el, el.dataset.horOrigText);
           delete el.dataset.horOverridden;
         }
       } else {
@@ -776,7 +777,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
         : trimmed;
     } else if (clickedTarget.targetEl) {
       if (isPureTextElement(clickedTarget.targetEl) || clickedTarget.targetEl.children.length === 0) {
-        clickedTarget.targetEl.textContent = trimmed;
+        safeSetText(clickedTarget.targetEl, trimmed);
         clickedTarget.targetEl.dataset.horOverridden = 'true';
       } else {
         const firstTextNode = Array.from(clickedTarget.targetEl.childNodes).find(
@@ -785,7 +786,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
         if (firstTextNode) {
           firstTextNode.textContent = trimmed;
         } else {
-          clickedTarget.targetEl.textContent = trimmed;
+          safeSetText(clickedTarget.targetEl, trimmed);
         }
         clickedTarget.targetEl.dataset.horOverridden = 'true';
       }
@@ -804,7 +805,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
         ? formatTextNodeWithOriginalSpacing(meta, clickedTarget.originalText)
         : clickedTarget.originalText;
     } else if (clickedTarget.targetEl && clickedTarget.originalText) {
-      clickedTarget.targetEl.textContent = clickedTarget.originalText;
+      safeSetText(clickedTarget.targetEl, clickedTarget.originalText);
       delete clickedTarget.targetEl.dataset.horOverridden;
     }
     setClickedTarget(null);
@@ -1238,7 +1239,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
       const meta = trackedTextNodes.get(item.textNode);
       item.textNode.nodeValue = meta ? formatTextNodeWithOriginalSpacing(meta, nextText) : nextText;
     } else if (item.el) {
-      item.el.textContent = nextText;
+      safeSetText(item.el, nextText);
       item.el.dataset.horOverridden = 'true';
     }
     saveContentOverride(item.key, nextText);
@@ -1285,7 +1286,7 @@ export const UniversalLiveEditor: React.FC<UniversalLiveEditorProps> = ({
             const meta = trackedTextNodes.get(m.textNode);
             m.textNode.nodeValue = meta ? formatTextNodeWithOriginalSpacing(meta, nextText) : nextText;
           } else if (m.el) {
-            m.el.textContent = nextText;
+            safeSetText(m.el, nextText);
             m.el.dataset.horOverridden = 'true';
           }
           changedCount += m.matchCount;
