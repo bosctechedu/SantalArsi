@@ -92,7 +92,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
   const [formExampleEnglish, setFormExampleEnglish] = useState('');
 
   const [displayLimit, setDisplayLimit] = useState(60);
-  const [entryTypeFilter, setEntryTypeFilter] = useState<'all' | 'core' | 'numbers' | 'derived'>('all');
+  const [entryTypeFilter, setEntryTypeFilter] = useState<'all' | 'core' | 'numbers' | 'derived' | 'btne'>('all');
   const [alphaFilter, setAlphaFilter] = useState<string>('ALL');
   const deferredSearchQuery = useDeferredValue(searchQuery);
 
@@ -259,6 +259,8 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
     return { categoryBuckets: buckets, categoryCounts: counts, indexedWords: searchMap };
   }, [words]);
 
+  const btneCount = useMemo(() => words.reduce((n, w) => (w.btne ? n + 1 : n), 0), [words]);
+
   const filteredWords = useMemo(() => {
     const favSet = activeCategory === 'favorites' ? new Set(favorites) : null;
     const baseList =
@@ -284,6 +286,7 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
         if (entryTypeFilter === 'core' && (isNum || isGen)) continue;
         if (entryTypeFilter === 'numbers' && !isNum) continue;
         if (entryTypeFilter === 'derived' && !isGen) continue;
+        if (entryTypeFilter === 'btne' && !w.btne) continue;
       }
 
       if (hasAlpha) {
@@ -320,6 +323,19 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
             <span className="text-xs font-semibold text-amber-900 tabular-nums">
               {words.length.toLocaleString()} Words
             </span>
+            {btneCount > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEntryTypeFilter('btne');
+                  setDisplayLimit(60);
+                }}
+                className="text-xs font-bold text-white bg-emerald-600 rounded px-1.5 py-0.5 tabular-nums cursor-pointer"
+                title="BOSC Tech & Edu के अपने लिखे/जोड़े शब्द"
+              >
+                [BT&amp;E] {btneCount.toLocaleString()}
+              </button>
+            )}
             <span className="text-xs text-slate-400" aria-hidden="true">·</span>
             <span className="text-xs text-emerald-700 font-medium" title="All words stored in browser IndexedDB for offline access">
               IndexedDB Offline Ready
@@ -422,13 +438,14 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
               { id: 'all', label: 'सभी शब्द' },
               { id: 'core', label: 'मूल शब्द (Root)' },
               { id: 'numbers', label: 'गिनती (1-2500)' },
-              { id: 'derived', label: 'व्याकरण व संयुक्त' }
+              { id: 'derived', label: 'व्याकरण व संयुक्त' },
+              ...(btneCount > 0 ? [{ id: 'btne', label: `[BT&E] मेरे शब्द (${btneCount})` }] : [])
             ].map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => {
-                  setEntryTypeFilter(t.id as 'all' | 'core' | 'numbers' | 'derived');
+                  setEntryTypeFilter(t.id as 'all' | 'core' | 'numbers' | 'derived' | 'btne');
                   setDisplayLimit(60);
                 }}
                 className={`px-2.5 py-1 text-[12px] font-semibold rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
@@ -613,6 +630,9 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                         <span className="text-xs text-slate-500">
                           ({word.wordRoman})
                         </span>
+                        {word.btne && (
+                          <span className="text-[10px] font-bold text-white bg-emerald-600 rounded px-1 py-0.5" title="BOSC Tech & Edu">[BT&amp;E]</span>
+                        )}
                         <span className="text-[11px] font-mono text-slate-400">
                           {word.phonetic}
                         </span>
@@ -692,6 +712,9 @@ export const DictionaryModule: React.FC<DictionaryModuleProps> = ({
                     <span className="text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
                       {selectedWord.category || 'General'}
                     </span>
+                    {selectedWord.btne && (
+                      <span className="text-[11px] font-bold text-white bg-emerald-600 px-2 py-0.5 rounded-md" title="BOSC Tech & Edu ने लिखा/जोड़ा">[BT&amp;E]</span>
+                    )}
                     <span className="text-[11px] font-mono text-slate-500">
                       {selectedWord.partOfSpeech || 'Noun'}
                     </span>

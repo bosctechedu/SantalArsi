@@ -295,11 +295,11 @@ function applyWordPatches(list: SantaliWord[], patches: WordPatches): SantaliWor
   const addedIds = new Set(patches.added.map((w) => w.id));
   let out = list.filter((w) => !deleted.has(w.id) && !addedIds.has(w.id));
   if (hasUpdates) {
-    out = out.map((w) => (patches.updated[w.id] ? { ...w, ...patches.updated[w.id] } : w));
+    out = out.map((w) => (patches.updated[w.id] ? { ...w, ...patches.updated[w.id], btne: true } : w));
   }
   const added = patches.added
     .filter((w) => !deleted.has(w.id))
-    .map((w) => (patches.updated[w.id] ? { ...w, ...patches.updated[w.id] } : w));
+    .map((w) => ({ ...(patches.updated[w.id] ? { ...w, ...patches.updated[w.id] } : w), btne: true }));
   return added.length > 0 ? [...added, ...out] : out;
 }
 
@@ -1305,7 +1305,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const addWord = (newWordData: Omit<SantaliWord, 'id'>) => {
     const newWord: SantaliWord = {
       ...newWordData,
-      id: 'word_' + Date.now()
+      id: 'word_' + Date.now(),
+      btne: true
     };
     setWords((prev) => [newWord, ...prev]);
     saveSingleWordToIndexedDB(newWord);
@@ -1318,7 +1319,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setWords((prev) => {
       const updated = prev.map((w) => {
         if (w.id === id) {
-          const mod = { ...w, ...updatedFields };
+          const mod = { ...w, ...updatedFields, btne: true };
           saveSingleWordToIndexedDB(mod);
           return mod;
         }
