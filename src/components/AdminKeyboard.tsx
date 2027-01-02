@@ -83,12 +83,22 @@ function prevChar(el: Field): string {
   if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
     const s = el.selectionStart ?? el.value.length; return el.value.slice(Math.max(0, s - 1), s);
   }
+  // contenteditable: read the char just before the caret
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount && sel.isCollapsed) {
+    const n = sel.anchorNode; const o = sel.anchorOffset;
+    if (n && n.nodeType === 3 && o > 0) return (n.textContent || '').slice(o - 1, o);
+  }
   return '';
 }
 function mapHardware(lang: Lang, e: KeyboardEvent, el: Field): string | null {
   const ch = usChar(e); if (!ch) return null;
   const hw = (kb as any).hw;
-  if (lang === 'roman') return e.altKey ? (hw.ro[ch] ?? null) : null;
+  if (lang === 'roman' || lang === 'english') {
+    if (e.altKey) return lang === 'roman' ? (hw.ro[ch] ?? null) : null;
+    // Force Latin by physical key, even if the OS has a Hindi/other layout active
+    return e.key !== ch ? ch : null;
+  }
   if (e.altKey) return null;
   if (lang === 'olchiki') return hw.ol[ch] ?? null;
   let out: string | undefined = hw.dev[ch];
@@ -110,7 +120,10 @@ function fieldHint(el: Field): string {
 function effectiveLang(sel: Lang, el: Field): Lang {
   const t = fieldHint(el);
   if (t.startsWith('kb:')) return t.slice(3) as Lang;
+  // Roman/English chosen by the user: always respect it (never switch to Devanagari)
+  if (sel === 'roman' || sel === 'english') return sel;
   if (/english|roman|phonetic|email|password|url|link|example/i.test(t)) return 'english';
+  if (sel === 'olchiki') return sel;
   if (/हिन्दी|हिंदी|hindi/i.test(t)) return 'hindi-dev';
   if (/देवनागरी|devanagari/i.test(t)) return sel === 'hindi-dev' ? 'hindi-dev' : 'santali-dev';
   return sel;
@@ -155,7 +168,7 @@ export function AdminKeyboard() {
 
   // Hardware keyboard -> selected language (while the panel is open)
   useEffect(() => {
-    if (!open || lang === 'english') return;
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.isComposing) return;
       const t = e.target as Element;
@@ -177,7 +190,6 @@ export function AdminKeyboard() {
           }
         }
       }
-      if (L === 'english') return;
       const out = mapHardware(L, e, t);
       if (!out) return;
       e.preventDefault();
