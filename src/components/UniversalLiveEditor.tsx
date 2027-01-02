@@ -96,7 +96,7 @@ const CONTENT_LEAF_TAGS = new Set([
   'BUTTON'
 ]);
 
-const SKIP_TEXT_PARENTS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'PATH', 'INPUT', 'TEXTAREA', 'SELECT', 'OPTION']);
+const SKIP_TEXT_PARENTS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'PATH', 'INPUT', 'TEXTAREA', 'SELECT']); // OPTION text is admin-editable (dropdown lists)
 
 function stableTextHash(str: string): string {
   let hash = 5381;
@@ -130,7 +130,9 @@ function isInsideSkippedAdminContainer(node: Node | null): boolean {
   if (el.closest('[data-admin-ui="true"]')) return true;
   if (el.closest('[data-custom-blocks="true"]')) return true;
   if (el.closest('[data-reader-bar="true"]')) return true;
-  if (el.closest('input, textarea, select, option')) return true;
+  if (el.closest('input, textarea')) return true;
+  // Dropdown option text (e.g. पारिस list) stays editable; the <select> box itself is skipped
+  if (!el.closest('option') && el.closest('select')) return true;
   if (el.closest('svg, script, style, noscript')) return true;
   return false;
 }
@@ -168,6 +170,8 @@ function getRegionLabel(region: string, activeTab: string): string {
 
 function isElementVisiblyRendered(el: HTMLElement): boolean {
   if (el.style.display === 'none' || el.dataset.horHidden === 'true') return false;
+  // <option> has no box of its own; use its <select>
+  if (el.tagName === 'OPTION') { const sel = el.closest('select'); return !!sel && sel.getClientRects().length > 0; }
   if (el.getClientRects().length === 0) return false;
   return true;
 }

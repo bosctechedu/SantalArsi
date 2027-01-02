@@ -1,6 +1,7 @@
 // "नया अपडेट" बटन के लिए वर्ज़न और बदलावों की सूची (नई entry सबसे ऊपर जोड़ें)
 export const APP_VERSION = 'v3.7.5';
 export const APP_UPDATES: [string, string][] = [
+  ['2027-01-02', 'Admin: dropdown सूची (जैसे वंशावली चार्ट की पारिस सूची) के नाम भी अब Inspector / Find-Replace से बदले जा सकते हैं'],
   ['2027-01-02', 'Admin कीबोर्ड: Roman/English चुनने पर अब देवनागरी नहीं आएगा; हर keyboard (USB या laptop) पर एक ही key से एक ही अक्षर'],
   ['2026-12-31', 'वर्ज़न v3.7.5'],
   ['2026-12-31', 'शब्दकोश: SantalSabad के 352 नए शब्द जोड़े (हिन्दी व English अर्थ सहित)'],

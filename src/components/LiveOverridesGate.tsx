@@ -63,8 +63,7 @@ const SKIP_TEXT_PARENTS = new Set([
   'PATH',
   'INPUT',
   'TEXTAREA',
-  'SELECT',
-  'OPTION'
+  'SELECT'
 ]);
 
 function stableTextHash(str: string): string {
@@ -95,7 +94,8 @@ function isInsideSkippedAdminContainer(node: Node | null): boolean {
   if (el.closest('[data-admin-ui="true"]')) return true;
   if (el.closest('[data-custom-blocks="true"]')) return true;
   if (el.closest('[data-reader-bar="true"]')) return true;
-  if (el.closest('input, textarea, select, option')) return true;
+  if (el.closest('input, textarea')) return true;
+  if (!el.closest('option') && el.closest('select')) return true;
   if (el.closest('svg, script, style, noscript')) return true;
   return false;
 }
