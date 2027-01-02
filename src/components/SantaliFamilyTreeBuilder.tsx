@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useUserAuth } from '../context/UserAuthContext';
+import { useAdmin } from '../context/AdminContext';
+import { safeLoadFromStorage, safeSaveToStorage } from '../utils/storage';
 import { speakWithFemaleVoice } from '../utils/speech';
 import { toDevanagariAuto, toOlChikiAuto } from '../utils/olChikiTranslit';
 import {
@@ -43,6 +45,8 @@ const SANTALI_CLANS = [
   'बेदिया (Bedia)'
 ];
 
+const CLANS_KEY = 'hor_katha_cms_family_clans';
+
 const DEFAULT_TREE: FamilyTreeData = {
   familyTitle: 'मरांडी परिवार वंशावली',
   parisClan: 'मरांडी (Marndi)',
@@ -66,6 +70,21 @@ function getTreeKey(email?: string | null) {
 export const SantaliFamilyTreeBuilder: React.FC = () => {
   const { currentUser } = useUserAuth();
   const storageKey = getTreeKey(currentUser?.email);
+  const { isAdmin } = useAdmin();
+
+  // Admin-editable पारिस list (shared with all visitors via hor_katha_cms_ key)
+  const [clans, setClans] = useState<string[]>(() => safeLoadFromStorage<string[]>(CLANS_KEY, SANTALI_CLANS));
+  const [showClanEditor, setShowClanEditor] = useState(false);
+  const [newClan, setNewClan] = useState('');
+  useEffect(() => {
+    const reload = () => setClans(safeLoadFromStorage<string[]>(CLANS_KEY, SANTALI_CLANS));
+    window.addEventListener('bosc-shared-content-updated', reload);
+    return () => window.removeEventListener('bosc-shared-content-updated', reload);
+  }, []);
+  const saveClans = (next: string[]) => {
+    setClans(next);
+    safeSaveToStorage(CLANS_KEY, next);
+  };
 
   const [tree, setTree] = useState<FamilyTreeData>(() => {
     try {
@@ -295,12 +314,77 @@ export const SantaliFamilyTreeBuilder: React.FC = () => {
                 onChange={(e) => setTree((p) => ({ ...p, parisClan: e.target.value }))}
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900"
               >
-                {SANTALI_CLANS.map((c) => (
+                {(clans.includes(tree.parisClan) ? clans : [tree.parisClan, ...clans]).map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>
                 ))}
               </select>
+              {isAdmin && (
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowClanEditor((v) => !v)}
+                    className="text-[11px] font-semibold text-emerald-700 underline"
+                  >
+                    {showClanEditor ? 'पारिस सूची बंद करें' : 'पारिस सूची संपादित करें (Admin)'}
+                  </button>
+                  {showClanEditor && (
+                    <div className="mt-2 space-y-1.5 p-2 rounded-lg border border-emerald-200 bg-emerald-50/40">
+                      {clans.map((c, i) => (
+                        <div key={i} className="flex gap-1.5">
+                          <input
+                            type="text"
+                            defaultValue={c}
+                            onBlur={(e) => {
+                              const v = e.target.value.trim();
+                              if (!v || v === c) return;
+                              const next = clans.map((x, j) => (j === i ? v : x));
+                              saveClans(next);
+                              if (tree.parisClan === c) setTree((p) => ({ ...p, parisClan: v }));
+                            }}
+                            className="flex-1 px-2 py-1 rounded border border-slate-300 bg-white text-slate-900"
+                          />
+                          <button
+                            type="button"
+                            title="हटाएं"
+                            onClick={() => {
+                              if (clans.length <= 1) return;
+                              if (!confirm(`"${c}" को सूची से हटाएं?`)) return;
+                              saveClans(clans.filter((_, j) => j !== i));
+                            }}
+                            className="px-2 rounded border border-red-200 text-red-600 bg-white"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                      <div className="flex gap-1.5 pt-1">
+                        <input
+                          type="text"
+                          value={newClan}
+                          onChange={(e) => setNewClan(e.target.value)}
+                          placeholder="नया पारिस, जैसे: किस्कू (Kisku)"
+                          className="flex-1 px-2 py-1 rounded border border-slate-300 bg-white text-slate-900"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const v = newClan.trim();
+                            if (!v || clans.includes(v)) return;
+                            saveClans([...clans, v]);
+                            setNewClan('');
+                          }}
+                          className="px-2 rounded bg-emerald-700 text-white"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                      <p className="text-[10px] text-slate-500">बदलाव बॉक्स से बाहर क्लिक करते ही सेव होता है और सभी visitors को दिखेगा।</p>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
             <div>
               <label className="font-semibold text-slate-700 block mb-1">मूल गाँव / अतु व जिला</label>
